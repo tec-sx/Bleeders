@@ -49,10 +49,10 @@ return 0;
 FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
 {
     UiPlatform.Start<InterfaceApplication>();
-    host.Game.AddStages(host.Device, host.Content);
+    StageSystem stages = host.Game.AddStages(host.Device, host.Content);
     GameInterface gameInterface = new(host.Game);
     host.Game.FrameSystems.Add(gameInterface);
-    GameUi gameUi = new(host.Device, host.Window, format, gameInterface.View);
+    GameUi gameUi = new(host.Device, host.Window, format, gameInterface.View) { Stages = stages };
     DebugUi debugUi = CreateDebugUi(format, renderer);
     host.Input.PointerCaptures.Add(gameUi);
     host.Input.PointerCaptures.Add(debugUi);
