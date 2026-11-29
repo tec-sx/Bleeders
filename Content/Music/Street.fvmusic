@@ -5,11 +5,18 @@
   "beatsPerBar": 4,
   "phraseBars": 4,
   "gain": 0.8,
-  "continuePoints": [ { "name": "Start", "bar": 1 }, { "name": "Second phrase", "bar": 5 }, { "name": "Third phrase", "bar": 9 } ],
-  "tracks": [
-    { "name": "Bass", "loop": "Music/BassLoop.ogg" },
-    { "name": "Drums", "loop": "Music/DrumsLoop.ogg", "fillIn": "Music/DrumsFillIn.ogg", "fillOut": "Music/DrumsFillOut.ogg", "byRequest": true },
-    { "name": "Dusk Pad", "loop": "Music/DuskPad.ogg", "start": "Phrase", "stop": "Phrase", "fadeIn": 2, "fadeOut": 2,
+  "cues": [
+    { "name": "Street", "color": [0.85, 0.55, 0.3], "bar": 1, "bars": 8, "enter": "SamePosition" },
+    { "name": "Inn", "color": [0.55, 0.45, 0.85], "bar": 9, "bars": 8, "triggers": ["Music.Street.Inn"], "enter": "SamePosition" }
+  ],
+  "layers": [
+    { "name": "Bass", "clips": [ { "sound": "Music/BassLoop.ogg", "bar": 1, "bars": 16 } ] },
+    { "name": "Drums", "clips": [ { "sound": "Music/DrumsLoop.ogg", "bar": 9, "bars": 8 } ],
+      "fills": [ { "cue": "Inn", "kind": "In", "sound": "Music/DrumsFillIn.ogg" }, { "cue": "Inn", "kind": "Out", "sound": "Music/DrumsFillOut.ogg" } ] },
+    { "name": "Dusk Pad", "clips": [ { "sound": "Music/DuskPad.ogg", "bar": 1, "bars": 16 } ], "fadeIn": 2, "fadeOut": 2,
       "when": { "conditions": [ { "$type": "fact", "fact": "Time.Hour", "compare": "GreaterOrEqual", "value": 18 } ] } }
+  ],
+  "shots": [
+    { "name": "KeyFound", "sound": "Music/KeyFound.ogg" }
   ]
 }

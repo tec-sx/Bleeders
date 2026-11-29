@@ -4,10 +4,11 @@
   "tempo": 96,
   "tempoFromBelow": true,
   "gain": 0.8,
-  "sections": [ { "name": "Intro", "bars": 2 }, { "name": "Verse", "bars": 4 } ],
-  "fillIn": "Music/HubFillIn.ogg",
-  "fillOut": "Music/HubFillOut.ogg",
-  "tracks": [
-    { "name": "Song", "loop": "Music/HubSong.ogg" }
+  "cues": [
+    { "name": "Hub", "bar": 1, "bars": 8 }
+  ],
+  "layers": [
+    { "name": "Song", "clips": [ { "sound": "Music/HubSong.ogg", "bar": 1, "bars": 8 } ],
+      "fills": [ { "cue": "Hub", "kind": "In", "sound": "Music/HubFillIn.ogg" }, { "cue": "Hub", "kind": "Out", "sound": "Music/HubFillOut.ogg" } ] }
   ]
 }

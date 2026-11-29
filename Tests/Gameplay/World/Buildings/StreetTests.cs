@@ -47,16 +47,18 @@ public sealed class StreetTests : IDisposable
     public void PlaysTheDrumsInTheInnAndTakesThemOutOnTheStreet()
     {
         _builder.Audio.Settings.Ambience.Value = 0;
-        _builder.Story.Run(0.1f);
-        _builder.Hear(6);
+        _builder.Listen(6);
+        string? cueInside = _builder.Music.GetCue();
         bool drumsInside = _builder.Music.IsLayerOn("Drums");
         float inside = _builder.Hear();
 
         bool arrived = _builder.WalkTo(new Vector3(8, 0, 6));
-        _builder.Story.Run(0.1f);
+        _builder.Listen(6);
 
         arrived.Should().BeTrue();
         _builder.Music.GetCurrent().Should().Be("Music/Street.fvmusic");
+        cueInside.Should().Be("Inn", "the inn's room asks for the street music's Inn cue");
+        _builder.Music.GetCue().Should().Be("Street");
         drumsInside.Should().BeTrue();
         inside.Should().BeGreaterThan(0.01f);
         _builder.Music.IsLayerOn("Drums").Should().BeFalse();

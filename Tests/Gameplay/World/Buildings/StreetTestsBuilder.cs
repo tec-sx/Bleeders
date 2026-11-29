@@ -63,5 +63,17 @@ internal sealed class StreetTestsBuilder : IDisposable
         return heard.Max(MathF.Abs);
     }
 
+    /// <summary>Plays the game and its sound together for <paramref name="seconds"/>, a frame of each in turn, as a game with speakers does.</summary>
+    public void Listen(float seconds)
+    {
+        NullAudioDevice device = new(Audio.Mixer);
+        TimeSpan frame = TimeSpan.FromSeconds(1.0 / 60);
+        for (float played = 0; played < seconds; played += (float)frame.TotalSeconds)
+        {
+            Story.Run((float)frame.TotalSeconds);
+            device.Render(frame);
+        }
+    }
+
     public void Dispose() => Story.Dispose();
 }
