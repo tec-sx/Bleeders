@@ -5,7 +5,7 @@
   "bus": "Ambience",
   "layers": [
     { "name": "Bed", "clips": [ { "sound": "Music/StreetBed.ogg", "bar": 1, "bars": 1 } ], "gain": 0.7, "fadeIn": 1 },
-    { "name": "Dogs", "scatter": "Sounds/DogBark.fvsound", "everyMin": 20, "everyMax": 60, "nearDistance": 15, "farDistance": 40,
-      "when": { "conditions": [ { "$type": "fact", "fact": "Time.Hour", "compare": "GreaterOrEqual", "value": 18 } ] } }
+    { "name": "Dogs", "scatters": true, "scatterSounds": [ "Sounds/DogBark.fvsound" ], "everyMin": 20, "everyMax": 60, "nearDistance": 15, "farDistance": 40,
+      "clips": [ { "bar": 19, "bars": 6 } ] }
   ]
 }
