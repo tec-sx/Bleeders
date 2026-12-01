@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Text.Json;
 
 using Arch.Core;
@@ -7,6 +8,9 @@ using FlickerVoid.Engine.Flow;
 using FlickerVoid.Engine.Flow.Graphs;
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Interaction.Interactors;
+using FlickerVoid.Engine.Platform.Input;
+using FlickerVoid.Engine.Platform.Windowing;
+using FlickerVoid.Engine.Rendering;
 using FlickerVoid.Engine.Runtime.Content;
 using FlickerVoid.Engine.Runtime.Data;
 using FlickerVoid.Engine.Runtime.Loop;
@@ -17,6 +21,8 @@ using Bleeders.Gameplay;
 using Bleeders.Interface.Hud;
 
 using Microsoft.Extensions.Logging.Abstractions;
+
+using Silk.NET.Maths;
 
 namespace Bleeders.Interface.Tests.Hud;
 
@@ -29,6 +35,7 @@ internal sealed class HudViewModelTestsBuilder : IDisposable
     private readonly string _folder;
     private DataAssets? _data;
     private int _extraQuests;
+    private bool _window;
 
     public HudViewModelTestsBuilder()
     {
@@ -73,11 +80,29 @@ internal sealed class HudViewModelTestsBuilder : IDisposable
         return this;
     }
 
+    /// <summary>Plays the game in a window, which gives the protagonist's scanner a pointer, so the HUD has a scan card.</summary>
+    public HudViewModelTestsBuilder WithWindow()
+    {
+        _window = true;
+        return this;
+    }
+
     public HudViewModel Build()
     {
         for (int index = 1; index <= _extraQuests; index++)
         {
             WithFile($"Quests/Extra{index}.fvdata", $$"""{ "type": "quest", "id": "Quest.Extra{{index}}", "display": { "name": { "key": "Test.Extra{{index}}", "text": "Extra {{index}}" } } }""");
+        }
+
+        if (_window)
+        {
+            IGameWindow window = Substitute.For<IGameWindow>();
+            window.Size.Returns(new Vector2D<int>(100, 100));
+            IInputState input = Substitute.For<IInputState>();
+            input.MousePosition.Returns(new Vector2(50, 50));
+            Game.Services.AddService(window);
+            Game.Services.AddService(input);
+            Game.AddRendering();
         }
 
         ContentManager content = new(_folder);

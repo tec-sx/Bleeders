@@ -74,6 +74,18 @@ public sealed class HudViewTests : IDisposable
         Views.Problems.Should().BeEmpty();
     }
 
+    [Fact]
+    public void ShowsTheScanCardWithoutAProblem()
+    {
+        _builder.WithWindow();
+        XamlView view = Show();
+        HudViewModel hud = (HudViewModel)view.Content.DataContext;
+        view.Update(_input, 0);
+
+        hud.Scan.Should().NotBeNull();
+        Views.Problems.Should().BeEmpty();
+    }
+
     private XamlView Show()
     {
         Views.Start();
