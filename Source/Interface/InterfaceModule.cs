@@ -12,5 +12,6 @@ public sealed class InterfaceModule : IGameModule
         game.AddTurntables();
         game.Localization.Declare(InterfaceTexts.All);
         game.Localization.Declare(MenuTexts.All);
+        game.Localization.Declare(Samples.All);
     }
 }

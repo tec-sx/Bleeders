@@ -23,6 +23,9 @@ public sealed class HubViewModel : MenuViewModel
     /// <summary>The reason the hub holds the game paused.</summary>
     public static readonly Tag PauseReason = new("Pause.Hub");
 
+    /// <summary>The screen it is, held as the app fact <c>App.Screen.Hub</c> while it is open.</summary>
+    public static readonly Tag HubScreen = new("Screen.Hub");
+
     /// <summary>The cue pushed over the level's music while the hub is open.</summary>
     public const string Music = "Music/Hub.fvmusic";
 
@@ -46,6 +49,8 @@ public sealed class HubViewModel : MenuViewModel
     }
 
     public override Tag InputContext => MenuInput.HubContext;
+
+    protected override Tag Screen => HubScreen;
 
     public ItemsViewModel Items { get; }
 

@@ -2,6 +2,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MainMenu/Flow/FlowView.xaml" />
     <ResourceDictionary Source="/Hub/Inventory/ItemsView.xaml" />
     <ResourceDictionary Source="/Hub/Inventory/GearView.xaml" />
     <ResourceDictionary Source="/Hub/Character/IdentityView.xaml" />

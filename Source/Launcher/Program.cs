@@ -13,17 +13,18 @@ using FlickerVoid.Engine.Ui.Stages;
 using FlickerVoid.Engine.Ui.Xaml;
 using Bleeders.Gameplay;
 using Bleeders.Interface;
+using Bleeders.Interface.MainMenu.Flow;
 using Bleeders.Launcher;
 
 using Microsoft.Extensions.Logging;
 
-// Runs the game in a window on its startup scene, with its interface over it; Escape closes the hub, else the game, F5 saves to the quick slot and F9 loads it. "--scene <file>" runs another scene (the editor's Play does),
+// Runs the game in a window on its title, with its interface over it; Escape closes the hub, else opens the pause menu, F5 saves to the quick slot and F9 loads it. "--scene <file>" runs another scene (the editor's Play does),
 // "--mood <file>" lights it with a lighting mood, "--frames <count>" closes it after that many frames, "--saves <folder>" keeps save slots there,
 // "--validation" checks Vulkan calls and "--debug" starts with the debug interface shown (F1 toggles it; its Game menu has the Story and Rules panels).
 HostOptions options;
 try
 {
-    options = HostOptions.Parse(args, "Scenes/Main.fvscene");
+    options = HostOptions.Parse(args, GameFlow.TitleScene);
 }
 catch (ArgumentException exception)
 {

@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using FlickerVoid.Engine.Gameplay.Facts;
 using FlickerVoid.Engine.Gameplay.Localization;
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Platform.Input;
@@ -21,10 +22,13 @@ public abstract partial class MenuViewModel : ObservableObject
     private const string PathSeparator = "  /  ";
 
     private readonly KeyHints _keys;
+    private readonly IFactDatabase _facts;
+    private Tag _screenShown;
 
     protected MenuViewModel(Game game, LocalizedText title, params IReadOnlyList<MenuNode> pages)
     {
         Localizer = game.Localization;
+        _facts = game.Facts;
         _keys = new KeyHints(game.Services.GetService<InputActions>(), Localizer);
         Root = new MenuNode(title, Localizer, null, pages);
         foreach (MenuContent content in Contents(Root))
@@ -71,6 +75,9 @@ public abstract partial class MenuViewModel : ObservableObject
 
     protected TextLocalizer Localizer { get; }
 
+    /// <summary>The screen it is, held as an app fact while it is open, such as <c>Screen.Hub</c> as <c>App.Screen.Hub</c>.</summary>
+    protected abstract Tag Screen { get; }
+
     /// <summary>What Back does where the menu is, as its hint says; none leaves the hint out.</summary>
     protected virtual LocalizedText? BackLabel => MenuTexts.Close;
 
@@ -82,6 +89,8 @@ public abstract partial class MenuViewModel : ObservableObject
         }
 
         IsOpen = true;
+        _screenShown = Screen;
+        AppFacts.Hold(_facts, _screenShown, held: true);
         Opened();
         Root.Show();
         Describe();
@@ -209,6 +218,7 @@ public abstract partial class MenuViewModel : ObservableObject
         Question?.Decline();
         Root.Hide();
         IsOpen = false;
+        AppFacts.Hold(_facts, _screenShown, held: false);
         Closed();
     }
 

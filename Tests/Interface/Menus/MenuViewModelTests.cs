@@ -1,3 +1,4 @@
+using FlickerVoid.Engine.Gameplay.Tags;
 using Bleeders.Interface.Menus;
 
 using Silk.NET.Input;
@@ -24,6 +25,20 @@ public sealed class MenuViewModelTests : IDisposable
         _builder.Content(0, 1).IsShown.Should().BeFalse();
         menu.Openings.Should().Be(1);
         menu.Closings.Should().Be(1);
+    }
+
+    [Fact]
+    public void HoldsItsScreenAsAnAppFactWhileOpen()
+    {
+        StandInMenu menu = _builder.Build();
+        Tag fact = new("App.Screen.StandIn");
+
+        menu.Open();
+        int open = _builder.Game.Facts.GetFact(fact);
+        menu.Close();
+
+        open.Should().Be(1);
+        _builder.Game.Facts.IsFactDefined(fact).Should().BeFalse();
     }
 
     [Fact]

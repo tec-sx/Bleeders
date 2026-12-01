@@ -60,19 +60,54 @@ public sealed class GameInterfaceTests : IDisposable
     }
 
     [Fact]
-    public void BackClosesTheHubWhenItIsOpenAndOtherwiseTheWindow()
+    public void BackClosesTheHubWhenItIsOpenAndOtherwiseOpensAndClosesThePauseMenu()
     {
         GameInterface gameInterface = _builder.Build();
         _builder.Press(Key.Tab);
 
         _builder.Press(Key.Escape);
         bool hubOpen = gameInterface.Hub.IsOpen;
-        bool closedWithHub = _builder.WindowClosed;
+        bool pausedWithTheHub = gameInterface.MainMenu.IsOpen;
+        _builder.Press(Key.Escape);
+        bool pauseMenuOpen = gameInterface.MainMenu.IsOpen;
         _builder.Press(Key.Escape);
 
         hubOpen.Should().BeFalse();
-        closedWithHub.Should().BeFalse();
-        _builder.WindowClosed.Should().BeTrue();
+        pausedWithTheHub.Should().BeFalse();
+        pauseMenuOpen.Should().BeTrue();
+        gameInterface.MainMenu.IsOpen.Should().BeFalse();
+        _builder.Game.IsPaused.Should().BeFalse();
+        _builder.WindowClosed.Should().BeFalse();
+    }
+
+    [Fact]
+    public void ThePauseMenuTakesTheKeysWhileOpenSoTheHubStaysShut()
+    {
+        GameInterface gameInterface = _builder.Build();
+        _builder.Press(Key.Escape);
+
+        _builder.Press(Key.Tab);
+
+        gameInterface.MainMenu.IsOpen.Should().BeTrue();
+        gameInterface.Hub.IsOpen.Should().BeFalse();
+        _builder.Game.IsPaused.Should().BeTrue();
+    }
+
+    [Fact]
+    public void ThePauseMenuOpensOnResumeAndTheKeysTakeTheChoiceInFocus()
+    {
+        GameInterface gameInterface = _builder.Build();
+        XamlView view = _builder.ShowView(gameInterface);
+
+        _builder.Press(Key.Escape);
+        object? opened = Focused(view);
+        _builder.Press(Key.S);
+        object? moved = Focused(view);
+        _builder.Press(Key.Enter);
+
+        opened.Should().BeSameAs(gameInterface.MainMenu.Flow.Actions[0]);
+        moved.Should().BeSameAs(gameInterface.MainMenu.Flow.Actions[1]);
+        gameInterface.MainMenu.Question.Should().NotBeNull("leaving the game asks first");
     }
 
     [Fact]
