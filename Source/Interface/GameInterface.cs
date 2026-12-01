@@ -1,8 +1,6 @@
 using Arch.Core;
 using Arch.System;
 
-using Avalonia.Controls;
-
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Physics;
 using FlickerVoid.Engine.Platform.Input;
@@ -17,7 +15,7 @@ namespace Bleeders.Interface;
 /// <summary>
 /// Bleeders' interface over a game: the HUD, and the hub over it while open, with a frame system that opens and closes the hub
 /// (Hub toggles it, Next and Previous Page switch pages, Back closes it and otherwise the game's window), shows the prompt for what
-/// the pointer is over and turns the minimap. Draw <see cref="View"/> with the engine's <c>GameUi</c>.
+/// the pointer is over and turns the minimap. Start <see cref="InterfaceViews"/> first, and draw <see cref="View"/> with the engine's <c>GameUi</c>.
 /// </summary>
 public sealed class GameInterface : ISystem<GameTime>
 {
@@ -29,7 +27,7 @@ public sealed class GameInterface : ISystem<GameTime>
     private readonly PointerPicker? _picker;
     private readonly InputActions? _actions;
     private readonly IGameWindow? _window;
-    private readonly HudView _hudView;
+    private readonly Noesis.FrameworkElement _hudView;
 
     public GameInterface(Game game)
     {
@@ -39,16 +37,19 @@ public sealed class GameInterface : ISystem<GameTime>
 
         Hud = new HudViewModel(game);
         Hub = new HubViewModel(game);
-        _hudView = new HudView { DataContext = Hud };
-        HubView hubView = new() { DataContext = Hub };
-        View = new Panel { Children = { _hudView, hubView } };
+        _hudView = InterfaceViews.Load("Hud/HudView.xaml", Hud);
+        Noesis.FrameworkElement hubView = InterfaceViews.Load("Hub/HubView.xaml", Hub);
+        Noesis.Grid view = new();
+        view.Children.Add(_hudView);
+        view.Children.Add(hubView);
+        View = view;
     }
 
     public HudViewModel Hud { get; }
 
     public HubViewModel Hub { get; }
 
-    public Control View { get; }
+    public Noesis.FrameworkElement View { get; }
 
     public void Initialize()
     {
@@ -61,7 +62,11 @@ public sealed class GameInterface : ISystem<GameTime>
     public void Update(in GameTime t)
     {
         ReadInput();
-        _hudView.IsVisible = !Hub.IsOpen;
+        Noesis.Visibility hudVisibility = Hub.IsOpen ? Noesis.Visibility.Collapsed : Noesis.Visibility.Visible;
+        if (_hudView.Visibility != hudVisibility)
+        {
+            _hudView.Visibility = hudVisibility;
+        }
         Entity hovered = Entity.Null;
         if (_picker is not null && _picker.TryPick(out RayHit hit))
         {

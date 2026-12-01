@@ -1,16 +1,10 @@
 using System.Numerics;
 
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.VisualTree;
-
 using FlickerVoid.Engine.Platform.Input;
-using FlickerVoid.Engine.Ui.Surfaces;
+using FlickerVoid.Engine.Ui.Xaml;
 using Bleeders.Interface.Hud;
-
 using Bleeders.Interface.Hud.Conversations;
 
-using Button = Avalonia.Controls.Button;
 using MouseButton = Silk.NET.Input.MouseButton;
 
 namespace Bleeders.Interface.Tests.Hud;
@@ -22,25 +16,25 @@ public sealed class HudViewTests : IDisposable
 
     private readonly HudViewModelTestsBuilder _builder = new();
     private readonly InputState _input = new();
-    private UiSurface? _surface;
+    private XamlView? _view;
 
     public void Dispose()
     {
-        _surface?.Dispose();
+        _view?.Dispose();
         _builder.Dispose();
     }
 
     [Fact]
     public void TheDialogueBoxTakesClicksAndTheRestOfTheHudLeavesThemToTheWorld()
     {
-        UiSurface surface = Show();
+        XamlView view = Show();
         _builder.StartQuest("Quest.Cellar");
         _builder.Talk();
 
-        Point(Width / 2, Height - 60, surface);
-        bool overDialogue = surface.CapturesPointer;
-        Point(100, 50, surface);
-        bool overQuests = surface.CapturesPointer;
+        Point(Width / 2, Height - 60, view);
+        bool overDialogue = view.CapturesPointer;
+        Point(100, 50, view);
+        bool overQuests = view.CapturesPointer;
 
         overDialogue.Should().BeTrue();
         overQuests.Should().BeFalse("the quest tracker only shows");
@@ -49,39 +43,50 @@ public sealed class HudViewTests : IDisposable
     [Fact]
     public void ClickingAChoicePicksIt()
     {
-        UiSurface surface = Show();
+        XamlView view = Show();
         _builder.Talk();
-        HudViewModel hud = (HudViewModel)surface.Content.DataContext!;
+        HudViewModel hud = (HudViewModel)view.Content.DataContext;
         hud.Dialogue.AdvanceCommand.Execute(null);
         _builder.Game.Events.Dispatch();
-        surface.Update(_input);
+        view.Update(_input, 0);
 
-        Button first = surface.Content.GetVisualDescendants().OfType<Button>().First(button => button.DataContext is DialogueChoiceViewModel);
-        Avalonia.Point centre = first.TranslatePoint(new Avalonia.Point(first.Bounds.Width / 2, first.Bounds.Height / 2), surface.Content)!.Value;
-        Point((float)centre.X, (float)centre.Y, surface);
+        Noesis.Button first = Views.Find<Noesis.Button>(view.Content, button => button.DataContext is DialogueChoiceViewModel);
+        Noesis.Point centre = Views.CentreOf(first);
+        Point(centre.X, centre.Y, view);
         _input.PressButton(MouseButton.Left);
-        surface.Update(_input);
+        view.Update(_input, 0);
         _input.EndFrame();
         _input.ReleaseButton(MouseButton.Left);
-        surface.Update(_input);
+        view.Update(_input, 0);
         _builder.Game.Events.Dispatch();
 
         hud.Dialogue.Line.Should().Be("Find my key.");
     }
 
-    private UiSurface Show()
+    [Fact]
+    public void ShowsQuestsTheMinimapAndTheDialogueWithoutAProblem()
     {
-        UiPlatform.Start<InterfaceApplication>();
-        HudViewModel hud = _builder.Build();
-        HudView view = new() { DataContext = hud };
-        _surface = new UiSurface(view, Width, Height);
-        return _surface;
+        XamlView view = Show();
+        _builder.StartQuest("Quest.Cellar");
+        _builder.Talk();
+        view.Update(_input, 0);
+
+        Views.Problems.Should().BeEmpty();
     }
 
-    private void Point(float x, float y, UiSurface surface)
+    private XamlView Show()
+    {
+        Views.Start();
+        HudViewModel hud = _builder.Build();
+        Noesis.FrameworkElement content = InterfaceViews.Load("Hud/HudView.xaml", hud);
+        _view = new XamlView(content, Width, Height);
+        return _view;
+    }
+
+    private void Point(float x, float y, XamlView view)
     {
         _input.MoveMouse(new Vector2(x, y));
-        surface.Update(_input);
+        view.Update(_input, 0);
         _input.EndFrame();
     }
 }

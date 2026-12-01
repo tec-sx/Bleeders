@@ -1,15 +1,10 @@
 using System.Numerics;
 
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.VisualTree;
-
 using FlickerVoid.Engine.Platform.Input;
-using FlickerVoid.Engine.Ui.Surfaces;
+using FlickerVoid.Engine.Ui.Xaml;
 using Bleeders.Interface.Hub;
 using Bleeders.Interface.Hub.Journal;
 
-using Button = Avalonia.Controls.Button;
 using MouseButton = Silk.NET.Input.MouseButton;
 
 namespace Bleeders.Interface.Tests.Hub;
@@ -21,24 +16,24 @@ public sealed class HubViewTests : IDisposable
 
     private readonly HubViewModelTestsBuilder _builder = new();
     private readonly InputState _input = new();
-    private UiSurface? _surface;
+    private XamlView? _view;
 
     public void Dispose()
     {
-        _surface?.Dispose();
+        _view?.Dispose();
         _builder.Dispose();
     }
 
     [Fact]
     public void TakesEveryClickOnlyWhileOpen()
     {
-        UiSurface surface = Show(out HubViewModel hub);
+        XamlView view = Show(out HubViewModel hub);
 
-        Point(640, 400, surface);
-        bool closed = surface.CapturesPointer;
+        Point(640, 400, view);
+        bool closed = view.CapturesPointer;
         hub.Toggle();
-        Point(640, 401, surface);
-        bool open = surface.CapturesPointer;
+        Point(640, 401, view);
+        bool open = view.CapturesPointer;
 
         closed.Should().BeFalse();
         open.Should().BeTrue();
@@ -47,35 +42,49 @@ public sealed class HubViewTests : IDisposable
     [Fact]
     public void ClickingATabShowsItsPage()
     {
-        UiSurface surface = Show(out HubViewModel hub);
+        XamlView view = Show(out HubViewModel hub);
         hub.Toggle();
-        surface.Update(_input);
+        view.Update(_input, 0);
 
-        Button journal = surface.Content.GetVisualDescendants().OfType<Button>().First(button => button.DataContext is JournalPageViewModel);
-        Avalonia.Point centre = journal.TranslatePoint(new Avalonia.Point(journal.Bounds.Width / 2, journal.Bounds.Height / 2), surface.Content)!.Value;
-        Point((float)centre.X, (float)centre.Y, surface);
+        Noesis.Button journal = Views.Find<Noesis.Button>(view.Content, button => button.DataContext is JournalPageViewModel);
+        Noesis.Point centre = Views.CentreOf(journal);
+        Point(centre.X, centre.Y, view);
         _input.PressButton(MouseButton.Left);
-        surface.Update(_input);
+        view.Update(_input, 0);
         _input.EndFrame();
         _input.ReleaseButton(MouseButton.Left);
-        surface.Update(_input);
+        view.Update(_input, 0);
 
         hub.SelectedPage.Should().BeSameAs(hub.Journal);
     }
 
-    private UiSurface Show(out HubViewModel hub)
+    [Fact]
+    public void ShowsEveryPageWithoutAProblem()
     {
-        UiPlatform.Start<InterfaceApplication>();
-        hub = _builder.Build();
-        HubView view = new() { DataContext = hub };
-        _surface = new UiSurface(view, Width, Height);
-        return _surface;
+        XamlView view = Show(out HubViewModel hub);
+        hub.Toggle();
+        view.Update(_input, 0);
+        hub.NextPageCommand.Execute(null);
+        view.Update(_input, 0);
+        hub.NextPageCommand.Execute(null);
+        view.Update(_input, 0);
+
+        Views.Problems.Should().BeEmpty();
     }
 
-    private void Point(float x, float y, UiSurface surface)
+    private XamlView Show(out HubViewModel hub)
+    {
+        Views.Start();
+        hub = _builder.Build();
+        Noesis.FrameworkElement content = InterfaceViews.Load("Hub/HubView.xaml", hub);
+        _view = new XamlView(content, Width, Height);
+        return _view;
+    }
+
+    private void Point(float x, float y, XamlView view)
     {
         _input.MoveMouse(new Vector2(x, y));
-        surface.Update(_input);
+        view.Update(_input, 0);
         _input.EndFrame();
     }
 }

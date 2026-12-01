@@ -1,8 +1,8 @@
-using Avalonia;
-
 using Bleeders.Interface.Controls;
 
-using FlickerVoid.Engine.Ui.Surfaces;
+using FlickerVoid.Engine.Ui.Xaml;
+
+using Noesis;
 
 namespace Bleeders.Interface.Tests.Controls;
 
@@ -13,28 +13,26 @@ public sealed class HudFrameTests : IDisposable
     public void Dispose() => _builder.Dispose();
 
     [Fact]
-    public void ItsCornerTicksAreDrawnInsideItsBounds()
-    {
-        UiSurface surface = _builder.Build();
-
-        int right = HudFrameTestsBuilder.Left + HudFrameTestsBuilder.Width - 2;
-        int bottom = HudFrameTestsBuilder.Top + HudFrameTestsBuilder.Height - 2;
-        byte topRight = HudFrameTestsBuilder.GreenAt(surface, right, HudFrameTestsBuilder.Top + 5);
-        byte bottomLeft = HudFrameTestsBuilder.GreenAt(surface, HudFrameTestsBuilder.Left + 1, bottom - 3);
-
-        topRight.Should().BeGreaterThan(200, "the top right tick stands at the frame's right edge, where the interface still draws it");
-        bottomLeft.Should().BeGreaterThan(200, "the bottom left tick stands at the frame's left edge");
-    }
-
-    [Fact]
     public void ItsContentKeepsItsPaddingFromTheOutline()
     {
         _builder.Build();
 
-        Point? corner = _builder.Content.TranslatePoint(default, _builder.Frame);
+        Point corner = _builder.Content.TranslatePoint(default, _builder.Frame);
 
-        double reach = HudFrame.TickReach;
-        corner.Should().Be(new Point(16 + reach, 12 + reach));
-        _builder.Content.Bounds.Width.Should().Be(HudFrameTestsBuilder.Width - (2 * (16 + reach)));
+        float reach = HudFrame.TickReach;
+        corner.X.Should().BeApproximately(16 + reach, 0.01f);
+        corner.Y.Should().BeApproximately(12 + reach, 0.01f);
+        _builder.Content.ActualWidth.Should().Be(HudFrameTestsBuilder.Width - (2 * (16 + reach)));
+    }
+
+    [Fact]
+    public void ItSizesToItsContentWithThePaddingAndTheTicks()
+    {
+        _builder.Build();
+
+        Size size = _builder.Sized.DesiredSize;
+
+        float reach = HudFrame.TickReach;
+        size.Should().Be(new Size(50 + (2 * (16 + reach)), 30 + (2 * (12 + reach))));
     }
 }

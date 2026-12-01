@@ -9,9 +9,8 @@ using FlickerVoid.Engine.Rendering;
 using FlickerVoid.Engine.Rendering.Pipeline;
 using FlickerVoid.Engine.Story.Knowledge;
 using FlickerVoid.Engine.Story.Quests;
-using FlickerVoid.Engine.Ui;
 using FlickerVoid.Engine.Ui.Stages;
-using FlickerVoid.Engine.Ui.Surfaces;
+using FlickerVoid.Engine.Ui.Xaml;
 using Bleeders.Gameplay;
 using Bleeders.Interface;
 using Bleeders.Launcher;
@@ -48,7 +47,7 @@ return 0;
 // The game's interface, with the debug interface over it; clicks on either never reach the world, nor keys typed into the debug interface.
 FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
 {
-    UiPlatform.Start<InterfaceApplication>();
+    InterfaceViews.Start(loggerFactory.CreateLogger("Interface"));
     StageSystem stages = host.Game.AddStages(host.Device, host.Content);
     GameInterface gameInterface = new(host.Game);
     host.Game.FrameSystems.Add(gameInterface);

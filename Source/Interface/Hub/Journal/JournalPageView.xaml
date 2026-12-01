@@ -1,0 +1,76 @@
+<!-- The journal: active quests with their objectives, finished quests, and what the protagonist knows, side by side. A template for the
+     JournalPageViewModel. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:journal="clr-namespace:Bleeders.Interface.Hub.Journal;assembly=Bleeders.Interface"
+                    xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
+  <DataTemplate x:Key="JournalEntry">
+    <StackPanel Margin="0,3,0,8" Spacing="1">
+      <TextBlock Style="{StaticResource Heading}" Text="{Binding Name}" />
+      <TextBlock Style="{StaticResource Muted}" Text="{Binding Description}"
+                 Visibility="{Binding Description, Converter={StaticResource Visible}}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="{x:Type journal:JournalPageViewModel}">
+    <Grid VerticalAlignment="Top">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="24" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Quests}" />
+        <controls:HudFrame>
+          <Grid>
+            <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NoQuests}"
+                       Visibility="{Binding ActiveQuests.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
+            <ItemsControl ItemsSource="{Binding ActiveQuests}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,3,0,10" Spacing="2">
+                    <TextBlock Style="{StaticResource Heading}" Text="{Binding Name}" />
+                    <TextBlock Style="{StaticResource Muted}" Text="{Binding Description}"
+                               Visibility="{Binding Description, Converter={StaticResource Visible}}" />
+                    <ItemsControl ItemsSource="{Binding Objectives}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <StackPanel Orientation="Horizontal" Spacing="8" Margin="4,2,0,0">
+                            <Rectangle Width="6" Height="6" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding}" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </controls:HudFrame>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="6">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Finished}" />
+        <controls:HudFrame>
+          <Grid>
+            <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NothingFinished}"
+                       Visibility="{Binding FinishedQuests.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
+            <ItemsControl ItemsSource="{Binding FinishedQuests}" ItemTemplate="{StaticResource JournalEntry}" />
+          </Grid>
+        </controls:HudFrame>
+      </StackPanel>
+      <StackPanel Grid.Column="4" Spacing="6">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Knowledge}" />
+        <controls:HudFrame>
+          <Grid>
+            <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NothingLearned}"
+                       Visibility="{Binding Knowledge.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
+            <ItemsControl ItemsSource="{Binding Knowledge}" ItemTemplate="{StaticResource JournalEntry}" />
+          </Grid>
+        </controls:HudFrame>
+      </StackPanel>
+    </Grid>
+  </DataTemplate>
+</ResourceDictionary>

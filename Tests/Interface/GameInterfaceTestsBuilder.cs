@@ -12,7 +12,6 @@ using FlickerVoid.Engine.Runtime.Data;
 using FlickerVoid.Engine.Runtime.Loop;
 using FlickerVoid.Engine.Runtime.Scenes;
 using FlickerVoid.Engine.Runtime.Serialization;
-using FlickerVoid.Engine.Ui.Surfaces;
 using Bleeders.Gameplay;
 
 using Microsoft.Extensions.Logging.Abstractions;
@@ -41,7 +40,7 @@ internal sealed class GameInterfaceTestsBuilder : IDisposable
 
     public GameInterface Build()
     {
-        UiPlatform.Start<InterfaceApplication>();
+        Views.Start();
         _window.When(window => window.Close()).Do(_ => WindowClosed = true);
         Game.Services.AddService(_window);
         string folder = FindContent();

@@ -1,0 +1,65 @@
+<!-- The hub menu: the yellow bar with its skewed strips, the page tabs and Close at the top, the selected page below and a yellow bar
+     closing the bottom. Its dark background takes every click, so nothing reaches the world while it is open. Its data context is a
+     HubViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#EE060608" Visibility="{Binding IsOpen, Converter={StaticResource Visible}}">
+  <Grid.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Hub/Inventory/InventoryPageView.xaml" />
+        <ResourceDictionary Source="/Hub/Character/CharacterPageView.xaml" />
+        <ResourceDictionary Source="/Hub/Journal/JournalPageView.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Grid.Resources>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="64" />
+    <RowDefinition Height="*" />
+    <RowDefinition Height="28" />
+  </Grid.RowDefinitions>
+
+  <Grid Grid.Row="0" Margin="0,14,0,0">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    <Grid Grid.Column="0" Margin="300,0,0,0" ClipToBounds="True">
+      <Rectangle Fill="{StaticResource AccentBrush}" Width="333" HorizontalAlignment="Left" RenderTransformOrigin="0.5,0.5">
+        <Rectangle.OpacityMask>
+          <ImageBrush ImageSource="/Images/FadingStrips.png" Stretch="Fill" />
+        </Rectangle.OpacityMask>
+        <Rectangle.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform ScaleX="-1" />
+            <SkewTransform AngleX="-30" />
+          </TransformGroup>
+        </Rectangle.RenderTransform>
+      </Rectangle>
+      <Rectangle Fill="{StaticResource AccentBrush}" Margin="300,0,0,0" />
+    </Grid>
+    <ItemsControl Grid.Column="1" ItemsSource="{Binding Pages}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Button Style="{StaticResource Tab}" CommandParameter="{Binding}"
+                  Command="{Binding DataContext.SelectPageCommand, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}">
+            <TextBlock Style="{StaticResource TabText}" Text="{Binding Title}" />
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Button Grid.Column="2" Style="{StaticResource Close}" Command="{Binding CloseCommand}">
+      <Path Data="M0,0 L16,16 M16,0 L0,16" Stroke="{StaticResource InkBrush}" StrokeThickness="2" />
+    </Button>
+  </Grid>
+
+  <ContentControl Grid.Row="1" Content="{Binding ShownPage}" Margin="48,24,48,16" />
+
+  <Rectangle Grid.Row="2" Fill="{StaticResource AccentBrush}" Margin="48,0" />
+</Grid>

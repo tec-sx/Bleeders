@@ -1,16 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Bleeders' interface: the HUD and the hub as Avalonia views over view models of the game's systems, drawn over the scene. -->
+  <!-- Bleeders' interface: the HUD and the hub as XAML views (NoesisGUI) over view models of the game's systems, drawn over the scene. -->
   <PropertyGroup>
     <IsAotCompatible>true</IsAotCompatible>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" />
-    <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
+  <!-- Views, the theme, fonts and images ship inside the assembly, named by their path from the project (Assets' from Assets). -->
   <ItemGroup>
-    <AvaloniaResource Include="Assets/**" />
+    <EmbeddedResource Include="**/*.xaml" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets/**" Exclude="Assets/**/*.txt" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(FlickerVoidEngine)Source/Engine/Ui/FlickerVoid.Engine.Ui.csproj" />
