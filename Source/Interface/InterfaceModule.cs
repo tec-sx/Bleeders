@@ -20,6 +20,7 @@ public sealed class InterfaceModule : IGameModule
         game.Localization.Declare(SettingTexts.All);
         game.Localization.Declare(SaveTexts.All);
         game.Localization.Declare(MapTexts.All);
+        game.Localization.Declare(AbilityTexts.All);
         game.Localization.Declare(Samples.All);
     }
 }

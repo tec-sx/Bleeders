@@ -21,7 +21,6 @@ public static class SaveTexts
 
     public static LocalizedText Untitled { get; } = new("Menu.Saves.Untitled", "A SAVED GAME", "The title on the card of a save that tells nothing of itself; in capitals.");
 
-    public static LocalizedText PageOf { get; } = new("Menu.Saves.PageOf", "{0}  /  {1}", "Between the arrows under the cards: {0} is the page of cards shown, {1} how many there are.");
 
     public static LocalizedText Load { get; } = new("Menu.Saves.Action.Load", "LOAD", "A button, an answer and a key hint: loads the save chosen; in capitals.");
 
@@ -46,7 +45,7 @@ public static class SaveTexts
     /// <summary>Every text above, as the module declares them.</summary>
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
-        LoadSection, SaveSection, Quick, Automatic, Numbered, Empty, EmptyLine, Untitled, PageOf, Load, Save, Delete, Blocked, LoadQuestion,
+        LoadSection, SaveSection, Quick, Automatic, Numbered, Empty, EmptyLine, Untitled, Load, Save, Delete, Blocked, LoadQuestion,
         DeleteQuestion, DeleteLine, OverwriteQuestion, OverwriteLine, Keep,
     ];
 }

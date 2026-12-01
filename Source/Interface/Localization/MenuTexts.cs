@@ -8,6 +8,8 @@ namespace Bleeders.Interface.Localization;
 /// </summary>
 public static class MenuTexts
 {
+    public static LocalizedText PageOf { get; } = new("Menu.PageOf", "{0}  /  {1}", "Between the arrows under a list shown a page at a time: {0} is the page shown, {1} how many there are.");
+
     public static LocalizedText Bleeders { get; } = new("Menu.Bleeders", "BLEEDERS", "The game's name, first on the path at the left of a menu's bottom bar; shown in capitals.");
 
     public static LocalizedText Paused { get; } = new("Menu.Paused", "PAUSED", "At the left of the pause menu's bar and on its path; shown in capitals.");
@@ -111,7 +113,7 @@ public static class MenuTexts
     /// <summary>Every text above, as the module declares them.</summary>
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
-        Bleeders, Paused, Choose, Select, Section, Page, Back, Close, Resume, GamePage, SettingsPage, SavesPage, Continue, NothingSaved,
+        PageOf, Bleeders, Paused, Choose, Select, Section, Page, Back, Close, Resume, GamePage, SettingsPage, SavesPage, Continue, NothingSaved,
         NewGame, NewGameLine, Exit, ExitLine, ResumeGame, ResumeLine, MainMenu, MainMenuLine, LeaveQuestion, ExitQuestion, LostSince,
         AllLost, Leave, Stay, Now, Time, Tracked, Played, LastSave, TrackedQuest, NothingTracked, NotSaved, Version, HoursMinutes,
         Minutes, JustNow, MinutesAgo, HoursAgo, DaysAgo, Today, Yesterday, Clock, Night, Morning, Afternoon, Dusk,

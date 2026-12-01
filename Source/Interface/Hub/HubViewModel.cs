@@ -1,3 +1,4 @@
+using FlickerVoid.Engine.Attributes.Values;
 using FlickerVoid.Engine.Audio.Mixing;
 using FlickerVoid.Engine.Audio.Music;
 using FlickerVoid.Engine.Audio.Sounds;
@@ -6,6 +7,7 @@ using FlickerVoid.Engine.Platform.Input;
 using FlickerVoid.Engine.Runtime.Localization;
 using FlickerVoid.Engine.Runtime.Loop;
 using Bleeders.Interface.Hub.Character;
+using Bleeders.Interface.Hub.Character.Abilities;
 using Bleeders.Interface.Hub.Inventory;
 using Bleeders.Interface.Hub.Journal;
 using Bleeders.Interface.Hub.Journal.Map;
@@ -47,7 +49,11 @@ public sealed class HubViewModel : MenuViewModel
         Items = Find<ItemsViewModel>();
         Gear = Find<GearViewModel>();
         Identity = Find<IdentityViewModel>();
+        Skills = Find<SkillsViewModel>();
+        Perks = Find<PerksViewModel>();
+        Kinks = Find<KinksViewModel>();
         Memory = Find<MemoryViewModel>();
+        Diary = Find<DiaryViewModel>();
         Quests = Find<QuestsViewModel>();
         Map = Find<MapViewModel>();
     }
@@ -62,7 +68,15 @@ public sealed class HubViewModel : MenuViewModel
 
     public IdentityViewModel Identity { get; }
 
+    public SkillsViewModel Skills { get; }
+
+    public PerksViewModel Perks { get; }
+
+    public KinksViewModel Kinks { get; }
+
     public MemoryViewModel Memory { get; }
+
+    public DiaryViewModel Diary { get; }
 
     public QuestsViewModel Quests { get; }
 
@@ -99,6 +113,8 @@ public sealed class HubViewModel : MenuViewModel
     private static IReadOnlyList<MenuNode> BuildPages(Game game, QuestTrackerViewModel? tracker)
     {
         TextLocalizer localizer = game.Localization;
+        AttributeSystem attributes = game.Services.GetService<AttributeSystem>()!;
+        Progression progression = new(game.Facts, attributes, Samples.Skills, Samples.Perks);
         MenuNode inventory = new(
             InterfaceTexts.Inventory,
             localizer,
@@ -110,16 +126,38 @@ public sealed class HubViewModel : MenuViewModel
             InterfaceTexts.Character,
             localizer,
             null,
-            new MenuNode(InterfaceTexts.Identity, localizer, new IdentityViewModel(game)),
-            new MenuNode(InterfaceTexts.AbilitiesSection, localizer) { IsEnabled = false },
+            new MenuNode(InterfaceTexts.Identity, localizer, new IdentityViewModel(game, progression)),
+            BuildAbilities(game, progression),
             new MenuNode(InterfaceTexts.Memory, localizer, new MemoryViewModel(game)));
         MenuNode journal = new(
             InterfaceTexts.Journal,
             localizer,
             null,
-            new MenuNode(InterfaceTexts.Diary, localizer) { IsEnabled = false },
+            new MenuNode(InterfaceTexts.Diary, localizer, new DiaryViewModel(game, Samples.Diary)),
             new MenuNode(InterfaceTexts.Map, localizer, new MapViewModel(game, tracker)),
-            new MenuNode(InterfaceTexts.QuestsSection, localizer, new QuestsViewModel(game)));
+            new MenuNode(InterfaceTexts.QuestsSection, localizer, new QuestsViewModel(game, tracker)));
         return [inventory, character, journal];
+    }
+
+    /// <summary>The character's abilities over the stand-in progression: Skills, Perks and Kinks, where a skill's Its perks shows its tree.</summary>
+    private static MenuNode BuildAbilities(Game game, Progression progression)
+    {
+        TextLocalizer localizer = game.Localization;
+        SkillsViewModel skills = new(game, progression);
+        PerksViewModel perks = new(game, progression);
+        MenuNode perksPart = new(InterfaceTexts.Perks, localizer, perks);
+        MenuNode abilities = new(
+            InterfaceTexts.AbilitiesSection,
+            localizer,
+            null,
+            new MenuNode(InterfaceTexts.Skills, localizer, skills),
+            perksPart,
+            new MenuNode(InterfaceTexts.Kinks, localizer, new KinksViewModel(game, Samples.Kinks)));
+        skills.ShowPerks = skill =>
+        {
+            perks.ChooseTree(skill);
+            abilities.Select(perksPart);
+        };
+        return abilities;
     }
 }

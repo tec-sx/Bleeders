@@ -285,7 +285,7 @@ public sealed partial class SavesViewModel : MenuContent
     {
         page = Math.Clamp(page, 0, PageCount - 1);
         Page = page;
-        PageText = MenuTimes.Format(Localizer, SaveTexts.PageOf, page + 1, PageCount);
+        PageText = MenuTimes.Format(Localizer, MenuTexts.PageOf, page + 1, PageCount);
         DateTimeOffset now = _time.GetLocalNow();
         for (int place = 0; place < CardsPerPage; place++)
         {

@@ -1,54 +1,67 @@
-<!-- The journal's Quests: the active ones with their objectives, and the finished ones, side by side. A template for the QuestsViewModel. -->
+<!-- The journal's Quests: at the left the active ones, each a card with its objectives and the one tracked first and marked, three to a
+     page; at the right the finished ones, completed or failed, six to a page; each list over its page's arrows. A template for the
+     QuestsViewModel. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:journal="clr-namespace:Bleeders.Interface.Hub.Journal;assembly=Bleeders.Interface"
                     xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
+  <DataTemplate x:Key="ActiveQuest" DataType="{x:Type journal:JournalQuestViewModel}">
+    <controls:HudFrame Padding="22,16" Chamfer="12" Fill="Transparent" Margin="0,0,0,14"
+                       Visibility="{Binding IsShown, Converter={StaticResource Visible}}">
+      <StackPanel>
+        <Grid>
+          <TextBlock Style="{StaticResource Title}" Text="{Binding Name}" Margin="0,0,110,0" TextTrimming="CharacterEllipsis" />
+          <ContentControl Style="{StaticResource Chip}" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Content="{Binding DataContext.Labels.Tracked, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                          Visibility="{Binding IsTracked, Converter={StaticResource Visible}}" />
+        </Grid>
+        <TextBlock Text="{Binding Description}" Foreground="{StaticResource HudMutedBrush}" Margin="0,4,0,0"
+                   Visibility="{Binding Description, Converter={StaticResource Visible}}" />
+        <ItemsControl ItemsSource="{Binding Objectives}" Margin="0,8,0,0" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="10" Margin="2,3,0,0">
+                <Rectangle Width="6" Height="6" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </controls:HudFrame>
+  </DataTemplate>
+
+  <DataTemplate x:Key="FinishedQuest" DataType="{x:Type journal:JournalEntryViewModel}">
+    <Grid Margin="0,6" Visibility="{Binding IsShown, Converter={StaticResource Visible}}">
+      <TextBlock Style="{StaticResource Strong}" Text="{Binding Name}" Margin="0,0,110,0" TextTrimming="CharacterEllipsis" />
+      <TextBlock Style="{StaticResource Small}" Text="{Binding Description}" Foreground="{StaticResource HudMutedBrush}" HorizontalAlignment="Right"
+                 VerticalAlignment="Center" />
+    </Grid>
+  </DataTemplate>
+
   <DataTemplate DataType="{x:Type journal:QuestsViewModel}">
     <Grid VerticalAlignment="Top">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="24" />
-        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="44" />
+        <ColumnDefinition Width="520" />
       </Grid.ColumnDefinitions>
-      <StackPanel Grid.Column="0" Spacing="6">
-        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Quests}" />
-        <controls:HudFrame>
-          <Grid>
-            <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NoQuests}"
-                       Visibility="{Binding ActiveQuests.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
-            <ItemsControl ItemsSource="{Binding ActiveQuests}" Focusable="False">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                  <StackPanel Margin="0,3,0,10" Spacing="2">
-                    <TextBlock Style="{StaticResource Heading}" Text="{Binding Name}" />
-                    <TextBlock Style="{StaticResource Muted}" Text="{Binding Description}"
-                               Visibility="{Binding Description, Converter={StaticResource Visible}}" />
-                    <ItemsControl ItemsSource="{Binding Objectives}" Focusable="False">
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                          <StackPanel Orientation="Horizontal" Spacing="8" Margin="4,2,0,0">
-                            <Rectangle Width="6" Height="6" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding}" />
-                          </StackPanel>
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </StackPanel>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </Grid>
-        </controls:HudFrame>
+      <StackPanel Grid.Column="0">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Quests}" Margin="0,0,0,6" />
+        <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NoQuests}" Visibility="{Binding HasNoActive, Converter={StaticResource Visible}}" />
+        <ItemsControl ItemsSource="{Binding ActiveQuests}" ItemTemplate="{StaticResource ActiveQuest}" Focusable="False" />
+        <ContentControl Content="{Binding ActivePages}" ContentTemplate="{StaticResource Pager}" Focusable="False" />
       </StackPanel>
-      <StackPanel Grid.Column="2" Spacing="6">
-        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Finished}" />
-        <controls:HudFrame>
+      <StackPanel Grid.Column="2">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Finished}" Margin="0,0,0,6" />
+        <controls:HudFrame Padding="22,14" Chamfer="12" Fill="Transparent">
           <Grid>
             <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NothingFinished}"
-                       Visibility="{Binding FinishedQuests.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
-            <ItemsControl ItemsSource="{Binding FinishedQuests}" ItemTemplate="{StaticResource JournalEntry}" Focusable="False" />
+                       Visibility="{Binding HasNoFinished, Converter={StaticResource Visible}}" />
+            <ItemsControl ItemsSource="{Binding FinishedQuests}" ItemTemplate="{StaticResource FinishedQuest}" Focusable="False" />
           </Grid>
         </controls:HudFrame>
+        <ContentControl Content="{Binding FinishedPages}" ContentTemplate="{StaticResource Pager}" Focusable="False" Margin="0,14,0,0" />
       </StackPanel>
     </Grid>
   </DataTemplate>

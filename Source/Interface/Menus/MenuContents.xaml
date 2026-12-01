@@ -8,7 +8,11 @@
     <ResourceDictionary Source="/Hub/Inventory/ItemsView.xaml" />
     <ResourceDictionary Source="/Hub/Inventory/GearView.xaml" />
     <ResourceDictionary Source="/Hub/Character/IdentityView.xaml" />
+    <ResourceDictionary Source="/Hub/Character/Abilities/SkillsView.xaml" />
+    <ResourceDictionary Source="/Hub/Character/Abilities/PerksView.xaml" />
+    <ResourceDictionary Source="/Hub/Character/Abilities/KinksView.xaml" />
     <ResourceDictionary Source="/Hub/Character/MemoryView.xaml" />
+    <ResourceDictionary Source="/Hub/Journal/DiaryView.xaml" />
     <ResourceDictionary Source="/Hub/Journal/Map/MapView.xaml" />
     <ResourceDictionary Source="/Hub/Journal/QuestsView.xaml" />
   </ResourceDictionary.MergedDictionaries>

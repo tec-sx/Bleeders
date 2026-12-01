@@ -18,6 +18,10 @@ public sealed partial class OutfitSlotViewModel(OutfitSlot slot, Action<OutfitSl
     [ObservableProperty]
     public partial string ItemName { get; private set; } = string.Empty;
 
+    /// <summary>The name of the picture of what is worn there, or covers it; empty for none.</summary>
+    [ObservableProperty]
+    public partial string ItemPicture { get; private set; } = string.Empty;
+
     /// <summary>Whether something worn elsewhere covers it, which <see cref="ItemName"/> then names.</summary>
     [ObservableProperty]
     public partial bool IsBlocked { get; private set; }
@@ -26,10 +30,11 @@ public sealed partial class OutfitSlotViewModel(OutfitSlot slot, Action<OutfitSl
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
 
-    public void Fill(string label, string itemName, bool blocked)
+    public void Fill(string label, string itemName, string itemPicture, bool blocked)
     {
         Label = label;
         ItemName = itemName;
+        ItemPicture = itemPicture;
         IsBlocked = blocked;
     }
 

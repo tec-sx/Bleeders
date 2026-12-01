@@ -49,11 +49,27 @@ public static class InterfaceTexts
 
     public static LocalizedText Money { get; } = new("Hub.Inventory.Money", "MONEY", "The money's label; shown in capitals.");
 
-    public static LocalizedText Use { get; } = new("Hub.Inventory.Use", "Use", "The button that uses the selected item, such as drinking it.");
+    public static LocalizedText Use { get; } = new("Hub.Inventory.Use", "USE", "The button and key hint that use the chosen item, for items without a word of their own (such as Drink); in capitals.");
 
-    public static LocalizedText Wear { get; } = new("Hub.Inventory.Wear", "Wear", "The button that puts the selected clothing on.");
+    public static LocalizedText Wear { get; } = new("Hub.Inventory.Wear", "WEAR", "The button that puts the chosen clothing on; in capitals.");
 
-    public static LocalizedText TakeOff { get; } = new("Hub.Inventory.TakeOff", "Take off", "The button that takes the selected clothing off.");
+    public static LocalizedText TakeOff { get; } = new("Hub.Inventory.TakeOff", "TAKE OFF", "The button that takes the chosen clothing off; in capitals.");
+
+    public static LocalizedText Drop { get; } = new("Hub.Inventory.Drop", "DROP", "The button that puts the chosen item down; in capitals.");
+
+    public static LocalizedText Chosen { get; } = new("Hub.Inventory.Chosen", "CHOSEN", "Over the card of the item chosen; in capitals.");
+
+    public static LocalizedText ItemWeight { get; } = new("Hub.Inventory.Item.Weight", "WEIGHT", "On an item's card, before what it weighs; in capitals.");
+
+    public static LocalizedText Worth { get; } = new("Hub.Inventory.Item.Worth", "WORTH", "On an item's card, before what it is worth; in capitals.");
+
+    public static LocalizedText Does { get; } = new("Hub.Inventory.Item.Does", "DOES", "On an item's card, before what using it does; in capitals.");
+
+    public static LocalizedText WeightOf { get; } = new("Hub.Inventory.Item.WeightOf", "{0:0.##} kg", "What one item weighs, {0} in kilograms.");
+
+    public static LocalizedText WeightEach { get; } = new("Hub.Inventory.Item.WeightEach", "{0:0.##} kg each, {1:0.##} kg", "What a stack of items weighs: {0} kilograms each, {1} kilograms in all.");
+
+    public static LocalizedText WorthEach { get; } = new("Hub.Inventory.Item.WorthEach", "{0} each", "What a stack of items is worth: {0} coins each.");
 
     public static LocalizedText Head { get; } = new("Hub.Inventory.Slot.Head", "Head", "An outfit slot, for hats.");
 
@@ -67,15 +83,21 @@ public static class InterfaceTexts
 
     public static LocalizedText Storage { get; } = new("Hub.Inventory.Slot.Storage", "Storage", "An outfit slot, for bags.");
 
-    public static LocalizedText Attributes { get; } = new("Hub.Character.Attributes", "ATTRIBUTES", "A heading of the character page; shown in capitals.");
+    public static LocalizedText Body { get; } = new("Hub.Character.Body", "BODY", "A heading of the identity section, over the body's meters such as health and intoxication; shown in capitals.");
 
-    public static LocalizedText Effects { get; } = new("Hub.Character.Effects", "EFFECTS", "A heading of the character page, over what changes the attributes, such as being drunk; shown in capitals.");
+    public static LocalizedText OutOf { get; } = new("Hub.Character.OutOf", "{0} / {1}", "A meter's value out of its most, such as 30 / 100: {0} is the value, {1} the most.");
+
+    public static LocalizedText Effects { get; } = new("Hub.Character.Effects", "EFFECTS", "A heading of the identity section, over what changes the fox now, such as being drunk; shown in capitals.");
 
     public static LocalizedText NoEffects { get; } = new("Hub.Character.NoEffects", "Nothing affects you.", "Shown under Effects when nothing changes the attributes.");
 
-    public static LocalizedText Abilities { get; } = new("Hub.Character.Abilities", "ABILITIES", "A heading of the character page; shown in capitals.");
+    public static LocalizedText CanDo { get; } = new("Hub.Character.CanDo", "CAN DO", "A heading of the identity section, over what the fox can do, such as pick a lock; shown in capitals.");
 
-    public static LocalizedText NoAbilities { get; } = new("Hub.Character.NoAbilities", "No abilities.", "Shown under Abilities when there are none.");
+    public static LocalizedText NoAbilities { get; } = new("Hub.Character.NoAbilities", "Nothing yet.", "Shown under CAN DO when the fox can do nothing special.");
+
+    public static LocalizedText Ready { get; } = new("Hub.Character.Ready", "READY", "On something the fox can do, in the identity section: it can be done now; shown in capitals.");
+
+    public static LocalizedText NotNow { get; } = new("Hub.Character.NotNow", "Not now", "On something the fox can do, in the identity section: it can't be done now, for no reason it tells.");
 
     public static LocalizedText Quests { get; } = new("Hub.Journal.Quests", "QUESTS", "A heading of the journal, over the active quests; shown in capitals.");
 
@@ -89,6 +111,14 @@ public static class InterfaceTexts
 
     public static LocalizedText Failed { get; } = new("Hub.Journal.Failed", "Failed", "Under a finished quest's name: it can't be done any more.");
 
+    public static LocalizedText Tracked { get; } = new("Hub.Journal.Tracked", "TRACKED", "On the quest followed in the journal, the one the HUD shows first; shown in capitals.");
+
+    public static LocalizedText Entries { get; } = new("Hub.Journal.Entries", "ENTRIES", "A heading of the diary, over its entries, the latest first; shown in capitals.");
+
+    public static LocalizedText NothingWritten { get; } = new("Hub.Journal.NothingWritten", "Nothing written yet.", "Shown under the diary's ENTRIES when there are none.");
+
+    public static LocalizedText DiaryWhen { get; } = new("Hub.Journal.DiaryWhen", "DAY {0}  ·  {1}", "When a diary entry was written: {0} is the day's number, {1} the time, such as 18:40; shown in capitals.");
+
     public static LocalizedText Knowledge { get; } = new("Hub.Journal.Knowledge", "KNOWLEDGE", "A heading of the journal, over what the fox has learned; shown in capitals.");
 
     public static LocalizedText NothingLearned { get; } = new("Hub.Journal.NothingLearned", "Nothing learned yet.", "Shown under Knowledge when nothing is known.");
@@ -97,8 +127,9 @@ public static class InterfaceTexts
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
         Objectives, Next, Leave, Scan, ScanMode, Inventory, Character, Journal, Items, Crafting, Gear, Identity, AbilitiesSection,
-        Memory, Skills, Perks, Kinks, Diary, Map, QuestsSection, Weight, Money, Use, Wear, TakeOff, Head, UpperBody,
-        Coat, LowerBody, Shoes, Storage, Attributes, Effects, NoEffects, Abilities, NoAbilities, Quests, NoQuests, Finished,
-        NothingFinished, Completed, Failed, Knowledge, NothingLearned,
+        Memory, Skills, Perks, Kinks, Diary, Map, QuestsSection, Weight, Money, Use, Wear, TakeOff, Drop, Chosen, ItemWeight, Worth,
+        Does, WeightOf, WeightEach, WorthEach, Head, UpperBody,
+        Coat, LowerBody, Shoes, Storage, Body, OutOf, Effects, NoEffects, CanDo, NoAbilities, Ready, NotNow, Quests, NoQuests, Finished,
+        NothingFinished, Completed, Failed, Tracked, Entries, NothingWritten, DiaryWhen, Knowledge, NothingLearned,
     ];
 }

@@ -29,4 +29,5 @@
   <FontFamily x:Key="TextFont">/Fonts/#Rajdhani</FontFamily>
   <converters:VisibleConverter x:Key="Visible" />
   <converters:NotConverter x:Key="Not" />
+  <converters:PictureConverter x:Key="Picture" />
 </ResourceDictionary>

@@ -582,7 +582,28 @@
     </Setter>
   </Style>
 
-  <!-- A node of a tree (a perk): Tag says where it stands (Owned, Available or Locked), the content is its picture. Owned is filled
+  <!-- A card that takes the focus to be read, such as a kink's: a frame around its content, lit white while in focus. -->
+  <Style x:Key="Card" TargetType="{x:Type ContentControl}">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Padding" Value="26,22" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ContentControl}">
+          <controls:HudFrame x:Name="Frame" Padding="{TemplateBinding Padding}" Chamfer="16">
+            <ContentPresenter />
+          </controls:HudFrame>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Frame" Property="Stroke" Value="{StaticResource HudTintBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- A node of a tree (a perk): Tag says where it stands (Taken, Available or Locked), the content is its picture. Taken is filled
        yellow, what can be taken is outlined in white with a cyan corner, the rest is faint with a lock; the one looked at wears
        corner brackets. -->
   <Style x:Key="Node" TargetType="{x:Type RadioButton}">
@@ -606,7 +627,7 @@
                   Data="M 1,15 L 1,1 L 15,1 M 91,1 L 105,1 L 105,15 M 105,91 L 105,105 L 91,105 M 15,105 L 1,105 L 1,91" />
           </Grid>
           <ControlTemplate.Triggers>
-            <Trigger Property="Tag" Value="Owned">
+            <Trigger Property="Tag" Value="Taken">
               <Setter TargetName="Shape" Property="Fill" Value="{StaticResource AccentBrush}" />
               <Setter TargetName="Shape" Property="Stroke" Value="{StaticResource AccentBrush}" />
               <Setter TargetName="Picture" Property="Foreground" Value="{StaticResource InkBrush}" />
@@ -635,6 +656,31 @@
     <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
     <Setter Property="Height" Value="4" />
   </Style>
+
+  <!-- A mark of a row of them (a perk taken, a kink's stage reached), lit in the accent's colour while IsOn; PipRow lays them out. -->
+  <DataTemplate x:Key="Pip">
+    <Rectangle x:Name="Mark" Width="22" Height="8" Margin="5,0,0,0" Fill="{StaticResource LineBrush}" />
+    <DataTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsOn}" Value="True">
+        <Setter TargetName="Mark" Property="Fill" Value="{StaticResource AccentBrush}" />
+      </DataTrigger>
+    </DataTemplate.Triggers>
+  </DataTemplate>
+  <ItemsPanelTemplate x:Key="PipRow">
+    <StackPanel Orientation="Horizontal" />
+  </ItemsPanelTemplate>
+
+  <!-- A list's pages: the page shown of how many between arrows, shown while there is more than one. Its data context is a
+       PagerViewModel. -->
+  <DataTemplate x:Key="Pager">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Visibility="{Binding HasPages, Converter={StaticResource Visible}}">
+      <RepeatButton Style="{StaticResource ArrowButton}" Content="{StaticResource Line.Left}" Width="40" Height="40" Focusable="True"
+                    Command="{Binding PreviousCommand}" />
+      <TextBlock Style="{StaticResource Strong}" Text="{Binding Text}" Width="96" TextAlignment="Center" VerticalAlignment="Center" />
+      <RepeatButton Style="{StaticResource ArrowButton}" Content="{StaticResource Line.Right}" Width="40" Height="40" Focusable="True"
+                    Command="{Binding NextCommand}" />
+    </StackPanel>
+  </DataTemplate>
 
   <!-- A key as a binding shows it: larger than a hint's cap. -->
   <Style x:Key="BindCap" TargetType="{x:Type ContentControl}">

@@ -147,6 +147,82 @@ public sealed class HubViewTests : IDisposable
         drawnTo.Y.Should().BeLessThanOrEqualTo(laneTo.Y + 0.01f);
     }
 
+    [Fact]
+    public void ShowsWhoTheFoxIsWhatAffectsItAndWhatItCanDo()
+    {
+        XamlView view = Show(out HubViewModel hub);
+        hub.Open();
+        hub.Items.Cells[0].IsSelected = true;
+        hub.Items.UseCommand.Execute(null);
+        _builder.Game.Events.Dispatch();
+        Tick(view, 0);
+
+        hub.NextPage();
+        Tick(view, 0);
+        Tick(view, 1);
+
+        Shows(view, "FOX").Should().BeTrue();
+        Shows(view, "HEALTH").Should().BeTrue();
+        Shows(view, "30 / 100").Should().BeTrue();
+        Shows(view, "DRUNK").Should().BeTrue();
+        Shows(view, "Stealth -2").Should().BeTrue();
+        Shows(view, "PICK LOCK").Should().BeTrue();
+        Shows(view, "I need a lockpick.").Should().BeTrue();
+        Views.Problems.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void TheDiarysArrowsTurnItsPages()
+    {
+        XamlView view = Show(out HubViewModel hub);
+        hub.Open();
+        Tick(view, 0);
+        hub.PreviousPage();
+        Tick(view, 0);
+        Tick(view, 1);
+        bool firstShown = Shows(view, "1  /  2");
+        Noesis.RepeatButton next = Views.Find<Noesis.RepeatButton>(view.Content, button => button.Command == hub.Diary.Pages.NextCommand);
+
+        Click(next, view);
+
+        firstShown.Should().BeTrue();
+        hub.Diary.Pages.Page.Should().Be(1);
+        Shows(view, "2  /  2").Should().BeTrue();
+        Views.Problems.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void SettlesOnAPageAndItsSectionChangedTogetherBeforeASlowFrame()
+    {
+        XamlView view = Show(out HubViewModel hub);
+        hub.Open();
+        Tick(view, 0);
+
+        hub.Root.Select(hub.Pages[1]);
+        hub.SelectSection(1);
+        Tick(view, 0.5f);
+        Tick(view, 0.5f);
+
+        PageSlider sections = Views.Find<PageSlider>(view.Content, slider => slider.SelectedItem == hub.Pages[1].Children[1]);
+        sections.IsSliding.Should().BeFalse("a frame longer than the slide passes it whole");
+        sections.FindView(hub.Pages[1].Children[0])!.IsVisible.Should().BeFalse();
+        sections.FindView(hub.Pages[1].Children[1])!.IsVisible.Should().BeTrue();
+    }
+
+    /// <summary>Whether a text shows: some text block holding it is visible.</summary>
+    private static bool Shows(XamlView view, string text)
+    {
+        try
+        {
+            Noesis.TextBlock block = Views.Find<Noesis.TextBlock>(view.Content, candidate => candidate.Text == text && candidate.IsVisible);
+            return block.IsVisible;
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
     private XamlView Show(out HubViewModel hub)
     {
         Views.Start();

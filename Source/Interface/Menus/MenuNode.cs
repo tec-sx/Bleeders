@@ -75,7 +75,10 @@ public sealed partial class MenuNode : ObservableObject
     /// <summary>The node shown deepest under this one: itself when it has no children.</summary>
     public MenuNode Leaf => Selected is null ? this : Selected.Leaf;
 
-    /// <summary>Selects a child, showing it in place of the one before when this node shows.</summary>
+    /// <summary>
+    /// Selects a child, showing it in place of the one before when this node shows; it is filled before it becomes the one selected,
+    /// so its view arrives filled.
+    /// </summary>
     public void Select(MenuNode child)
     {
         if (!child.IsEnabled || child.Parent != this)
@@ -91,6 +94,11 @@ public sealed partial class MenuNode : ObservableObject
         }
 
         before?.Hide();
+        if (IsShown)
+        {
+            child.Show();
+        }
+
         Selected = child;
         if (before is not null)
         {
@@ -98,11 +106,6 @@ public sealed partial class MenuNode : ObservableObject
         }
 
         child.IsSelected = true;
-        if (IsShown)
-        {
-            child.Show();
-        }
-
         NotifySelectionChanged();
     }
 

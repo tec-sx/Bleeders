@@ -31,6 +31,25 @@ public sealed class MenuNodeTests
     }
 
     [Fact]
+    public void FillsTheChildBeforeTellingItIsSelected()
+    {
+        MenuNode page = _builder.Page();
+        page.Show();
+        bool filled = false;
+        page.PropertyChanged += (_, change) =>
+        {
+            if (change.PropertyName == nameof(MenuNode.Selected))
+            {
+                filled = _builder.Contents[2].Refreshes > 0;
+            }
+        };
+
+        page.Select(2);
+
+        filled.Should().BeTrue("its view arrives filled, so it hands the focus to what is chosen in it");
+    }
+
+    [Fact]
     public void ShowsNothingWhileItIsHidden()
     {
         MenuNode page = _builder.Page();

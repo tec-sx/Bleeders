@@ -1,3 +1,4 @@
+using FlickerVoid.Engine.Attributes.Values;
 using FlickerVoid.Engine.Gameplay.Definitions;
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Runtime.Localization;
@@ -24,5 +25,17 @@ public static class DisplayNames
         }
 
         return Leaf(definition.Id);
+    }
+
+    /// <summary>An attribute's display name in the chosen language, else the leaf of its id.</summary>
+    public static string OfAttribute(Tag attribute, AttributeSystem? attributes, TextLocalizer localizer)
+    {
+        AttributeDefinition? definition = attributes?.FindDefinition(attribute);
+        if (definition is null)
+        {
+            return Leaf(attribute);
+        }
+
+        return Of(definition, localizer);
     }
 }

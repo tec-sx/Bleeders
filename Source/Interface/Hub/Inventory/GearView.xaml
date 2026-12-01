@@ -1,17 +1,30 @@
-<!-- The inventory's Gear: the protagonist turning on its stage between its outfit slots, three a side, and at the right what the chosen
-     slot can take, each with Wear, and Take off for what is worn there. A template for the GearViewModel. -->
+<!-- The inventory's Gear: the protagonist turning on its stage between its outfit slots, three a side, each the picture of what is
+     worn there (or its name, without one; faint when something worn elsewhere covers it), and at the right what the chosen slot can
+     take, each with its picture and Wear, and Take off for what is worn there. A template for the GearViewModel. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:inventory="clr-namespace:Bleeders.Interface.Hub.Inventory;assembly=Bleeders.Interface"
                     xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface"
                     xmlns:ui="clr-namespace:FlickerVoid.Engine.Ui.Xaml;assembly=FlickerVoid.Engine.Ui">
-  <DataTemplate x:Key="GearSlot">
+  <DataTemplate x:Key="GearSlot" DataType="{x:Type inventory:OutfitSlotViewModel}">
     <StackPanel Margin="0,0,0,14" Spacing="4">
-      <RadioButton Style="{StaticResource ItemCell}" Margin="0" IsChecked="{Binding IsSelected, Mode=TwoWay}">
-        <TextBlock Style="{StaticResource CellText}" Text="{Binding ItemName}" />
+      <RadioButton Style="{StaticResource ItemCell}" Margin="0" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                   ui:FocusPreference.IsPreferred="{Binding IsSelected}">
+        <Grid>
+          <ContentControl x:Name="Picture" Style="{StaticResource PictureIcon}" Width="64" Height="64"
+                          Content="{Binding ItemPicture, Converter={StaticResource Picture}}"
+                          Visibility="{Binding ItemPicture, Converter={StaticResource Visible}}" />
+          <TextBlock Style="{StaticResource CellText}" Text="{Binding ItemName}"
+                     Visibility="{Binding ItemPicture, Converter={StaticResource Visible}, ConverterParameter=Not}" />
+        </Grid>
       </RadioButton>
       <TextBlock Style="{StaticResource Label}" Text="{Binding Label}" HorizontalAlignment="Center" />
     </StackPanel>
+    <DataTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsBlocked}" Value="True">
+        <Setter TargetName="Picture" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
+      </DataTrigger>
+    </DataTemplate.Triggers>
   </DataTemplate>
 
   <DataTemplate DataType="{x:Type inventory:GearViewModel}">
@@ -38,7 +51,11 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate>
                   <Grid Margin="0,4">
-                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                      <ContentControl Style="{StaticResource PictureIcon}" Width="32" Height="32" Margin="0,0,12,0"
+                                      Content="{Binding Picture, Converter={StaticResource Picture}}" />
+                      <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                    </StackPanel>
                     <Button Style="{StaticResource Quiet}" Content="{Binding DataContext.Labels.Wear, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                             Command="{Binding WearCommand}" HorizontalAlignment="Right" />
                   </Grid>

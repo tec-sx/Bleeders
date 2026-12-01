@@ -9,9 +9,10 @@ namespace Bleeders.Interface.Hub.Inventory;
 
 /// <summary>
 /// A cell of the items' grid: a carried stack, or an empty cell when <see cref="Stack"/> is null. The grid keeps its cells and fills
-/// them again when the inventory changes, so the cell with the focus keeps it.
+/// them again when the inventory changes, so the cell with the focus keeps it. Its action (Enter on it) uses the stack, or wears it or
+/// takes it off when it can't be used.
 /// </summary>
-public sealed partial class InventoryCellViewModel(Action<InventoryCellViewModel> select) : ObservableObject
+public sealed partial class InventoryCellViewModel(Action<InventoryCellViewModel> select, Action<InventoryCellViewModel> act) : ObservableObject
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsEmpty))]
@@ -24,6 +25,10 @@ public sealed partial class InventoryCellViewModel(Action<InventoryCellViewModel
 
     [ObservableProperty]
     public partial string Name { get; private set; } = string.Empty;
+
+    /// <summary>The name of the item's picture; empty for none, when the cell shows its name.</summary>
+    [ObservableProperty]
+    public partial string Picture { get; private set; } = string.Empty;
 
     /// <summary>The units in the stack when more than one.</summary>
     [ObservableProperty]
@@ -38,6 +43,7 @@ public sealed partial class InventoryCellViewModel(Action<InventoryCellViewModel
     {
         Stack = stack;
         Name = name;
+        Picture = stack?.Item.Display.Icon ?? string.Empty;
         IsWorn = worn;
         Quantity = string.Empty;
         if (stack is { Quantity: > 1 })
@@ -48,6 +54,9 @@ public sealed partial class InventoryCellViewModel(Action<InventoryCellViewModel
 
     [RelayCommand]
     private void Select() => IsSelected = true;
+
+    [RelayCommand]
+    private void Act() => act(this);
 
     partial void OnIsSelectedChanged(bool value)
     {

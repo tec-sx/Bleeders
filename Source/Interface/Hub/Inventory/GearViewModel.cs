@@ -100,13 +100,15 @@ public sealed partial class GearViewModel : HubContent
             }
 
             string name = string.Empty;
+            string picture = string.Empty;
             if (shown is not null)
             {
                 name = DisplayNames.Of(shown, Localizer);
+                picture = shown.Display.Icon;
             }
 
             string label = Localizer.Get(slot.Slot.Label);
-            slot.Fill(label, name, blocked);
+            slot.Fill(label, name, picture, blocked);
             slot.IsSelected = slot.Slot.Slot == _chosen;
         }
 

@@ -11,6 +11,9 @@ public sealed partial class FittingItemViewModel(ItemStack stack, string name, A
 
     public string Name { get; } = name;
 
+    /// <summary>The name of its picture; empty for none.</summary>
+    public string Picture => Stack.Item.Display.Icon;
+
     [RelayCommand]
     private void Wear() => wear(this);
 }

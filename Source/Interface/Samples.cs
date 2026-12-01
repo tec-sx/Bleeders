@@ -3,7 +3,7 @@ using FlickerVoid.Engine.Gameplay.Localization;
 namespace Bleeders.Interface;
 
 /// <summary>Stand-ins the screens show where the game has no rule yet, so a screen can be judged before it; each goes when its rule comes.</summary>
-public static class Samples
+public static partial class Samples
 {
     public static LocalizedText PlaceName { get; } = new("Sample.Place.Name", "THE GILDED FOX", "A stand-in for the place the player is in, on the pause menu's card, until places are named; in capitals.");
 
@@ -51,8 +51,10 @@ public static class Samples
 
     public static LocalizedText HoldToScanLine { get; } = new("Sample.Setting.HoldToScan.Description", "Scans while the button is held; off, a press starts a scan and another stops it.", "What the stand-in Hold to scan setting does.");
 
-    /// <summary>Every text above, as the module declares them.</summary>
-    public static IReadOnlyList<LocalizedText> All { get; } =
+    /// <summary>Every sample's text, as the module declares them.</summary>
+    public static IReadOnlyList<LocalizedText> All => [.. Texts, .. AbilitySampleTexts(), .. DiarySampleTexts()];
+
+    private static IReadOnlyList<LocalizedText> Texts { get; } =
     [
         PlaceName, PlaceLine, SavePlace, Subtitles, ShowSubtitles, ShowSubtitlesLine, SpeakerNames, SpeakerNamesLine, Help, Highlights, HighlightsLine,
         CheckOdds, CheckOddsLine, CameraGroup, Shake, ShakeLine, ZoomPunch, ZoomPunchLine, AssistGroup, WalkWithKeys, WalkWithKeysLine,
