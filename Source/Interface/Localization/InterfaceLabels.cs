@@ -29,6 +29,10 @@ public sealed class InterfaceLabels : ObservableObject
 
     public string Use => _localizer.Get(InterfaceTexts.Use);
 
+    public string Wear => _localizer.Get(InterfaceTexts.Wear);
+
+    public string TakeOff => _localizer.Get(InterfaceTexts.TakeOff);
+
     public string Attributes => _localizer.Get(InterfaceTexts.Attributes);
 
     public string Effects => _localizer.Get(InterfaceTexts.Effects);

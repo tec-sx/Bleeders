@@ -1,44 +1,50 @@
+using System.Numerics;
+
 using Arch.Core;
 using Arch.System;
 
-using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Physics;
 using FlickerVoid.Engine.Platform.Input;
 using FlickerVoid.Engine.Platform.Windowing;
 using FlickerVoid.Engine.Runtime.Loop;
+using FlickerVoid.Engine.Ui.Xaml;
 using Bleeders.Gameplay.Protagonist.Control;
 using Bleeders.Interface.Hub;
 using Bleeders.Interface.Hud;
+using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface;
 
 /// <summary>
-/// Bleeders' interface over a game: the HUD, and the hub over it while open, with a frame system that opens and closes the hub
-/// (Hub toggles it, Next and Previous Page switch pages, Back closes it and otherwise the game's window), shows the prompt for what
-/// the pointer is over and turns the minimap. Start <see cref="InterfaceViews"/> first, and draw <see cref="View"/> with the engine's <c>GameUi</c>.
+/// Bleeders' interface over a game: the HUD, and the hub over it while open, with a frame system that hands the hub its actions while
+/// it is open (<see cref="MenuViewModel.Read"/>) and otherwise opens it with Hub or closes the game's window with Back, shows the
+/// prompt for what the pointer is over and turns the minimap. Start <see cref="InterfaceViews"/> first, and draw <see cref="View"/> with the engine's <c>GameUi</c>.
 /// </summary>
 public sealed class GameInterface : ISystem<GameTime>
 {
-    public static readonly Tag HubInput = new("Input.Hub");
-    public static readonly Tag NextPageInput = new("Input.NextPage");
-    public static readonly Tag PreviousPageInput = new("Input.PreviousPage");
-    public static readonly Tag BackInput = new("Input.Back");
-
     private readonly PointerPicker? _picker;
     private readonly InputActions? _actions;
     private readonly IGameWindow? _window;
     private readonly Noesis.FrameworkElement _hudView;
+
+    /// <summary>The size the views are laid out for; the engine's view scales them to fit the window.</summary>
+    public static readonly Vector2 LayoutSize = new(1920, 1080);
 
     public GameInterface(Game game)
     {
         _picker = game.Services.GetService<PointerPicker>();
         _actions = game.Services.GetService<InputActions>();
         _window = game.Services.GetService<IGameWindow>();
+        if (_actions is not null)
+        {
+            Navigation = new XamlNavigation(_actions, MenuInput.Navigate, MenuInput.Accept);
+            Navigation.Contexts.AddRange(MenuInput.NavigatedContexts);
+        }
 
         Hud = new HudViewModel(game);
         Hub = new HubViewModel(game);
         _hudView = InterfaceViews.Load("Hud/HudView.xaml", Hud);
-        Noesis.FrameworkElement hubView = InterfaceViews.Load("Hub/HubView.xaml", Hub);
+        Noesis.FrameworkElement hubView = InterfaceViews.Load("Menus/MenuView.xaml", Hub);
         Noesis.Grid view = new();
         view.Children.Add(_hudView);
         view.Children.Add(hubView);
@@ -51,6 +57,9 @@ public sealed class GameInterface : ISystem<GameTime>
 
     public Noesis.FrameworkElement View { get; }
 
+    /// <summary>Moves the focus through the menus and the dialogue's choices with Navigate and Accept; none in a game without input.</summary>
+    public XamlNavigation? Navigation { get; }
+
     public void Initialize()
     {
     }
@@ -62,6 +71,8 @@ public sealed class GameInterface : ISystem<GameTime>
     public void Update(in GameTime t)
     {
         ReadInput();
+        float seconds = (float)t.Elapsed.TotalSeconds;
+        Hub.Update(seconds);
         Noesis.Visibility hudVisibility = Hub.IsOpen ? Noesis.Visibility.Collapsed : Noesis.Visibility.Visible;
         if (_hudView.Visibility != hudVisibility)
         {
@@ -90,34 +101,17 @@ public sealed class GameInterface : ISystem<GameTime>
             return;
         }
 
-        if (_actions.WasPressed(BackInput))
-        {
-            GoBack();
-        }
-        else if (_actions.WasPressed(HubInput))
-        {
-            Hub.Toggle();
-        }
-        else if (Hub.IsOpen && _actions.WasPressed(NextPageInput))
-        {
-            Hub.NextPageCommand.Execute(null);
-        }
-        else if (Hub.IsOpen && _actions.WasPressed(PreviousPageInput))
-        {
-            Hub.PreviousPageCommand.Execute(null);
-        }
-    }
-
-    /// <summary>Closes the hub when it is open, and otherwise the game's window, as there is no menu to go back to yet.</summary>
-    private void GoBack()
-    {
         if (Hub.IsOpen)
         {
-            Hub.Close();
+            Hub.Read(_actions);
         }
-        else
+        else if (_actions.WasPressed(MenuInput.Back))
         {
             _window?.Close();
+        }
+        else if (_actions.WasPressed(MenuInput.Hub))
+        {
+            Hub.Open();
         }
     }
 

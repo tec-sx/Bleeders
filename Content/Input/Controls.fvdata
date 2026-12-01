@@ -15,11 +15,22 @@
     { "id": "Input.Skip", "bindings": [ { "key": "Space" } ] },
     { "id": "Input.Back", "bindings": [ { "key": "Escape" } ] },
     { "id": "Input.Drive", "bindings": [ { "key": "E" } ] },
-    { "id": "Input.HandBrake", "bindings": [ { "key": "Space" } ] }
+    { "id": "Input.HandBrake", "bindings": [ { "key": "Space" } ] },
+    { "id": "Input.Navigate", "bindings": [
+      { "key": "W", "value": [0, 1] }, { "key": "A", "value": [-1, 0] }, { "key": "S", "value": [0, -1] }, { "key": "D", "value": [1, 0] },
+      { "key": "Up", "value": [0, 1] }, { "key": "Left", "value": [-1, 0] }, { "key": "Down", "value": [0, -1] }, { "key": "Right", "value": [1, 0] } ] },
+    { "id": "Input.Accept", "bindings": [ { "key": "Enter" }, { "key": "Space" } ] },
+    { "id": "Input.First", "bindings": [ { "key": "Number1" } ] },
+    { "id": "Input.Second", "bindings": [ { "key": "Number2" } ] },
+    { "id": "Input.Third", "bindings": [ { "key": "Number3" } ] },
+    { "id": "Input.Reset", "bindings": [ { "key": "R" } ] }
   ],
   "contexts": [
-    { "id": "Input.Context.Conversation", "actions": [ "Input.Back" ] },
-    { "id": "Input.Context.Hub", "actions": [ "Input.Hub", "Input.NextPage", "Input.PreviousPage", "Input.Back" ] },
+    { "id": "Input.Context.Conversation", "actions": [ "Input.Back", "Input.Navigate", "Input.Accept" ] },
+    { "id": "Input.Context.Hub", "actions": [
+      "Input.Hub", "Input.NextPage", "Input.PreviousPage", "Input.Back", "Input.Navigate", "Input.Accept", "Input.First", "Input.Second", "Input.Third" ] },
+    { "id": "Input.Context.Menu", "actions": [
+      "Input.NextPage", "Input.PreviousPage", "Input.Back", "Input.Navigate", "Input.Accept", "Input.First", "Input.Second", "Input.Third", "Input.Reset" ] },
     { "id": "Input.Context.Cutscene", "actions": [ "Input.Skip", "Input.Back" ] }
   ]
 }

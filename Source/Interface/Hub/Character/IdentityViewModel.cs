@@ -6,18 +6,17 @@ using FlickerVoid.Engine.Attributes.Modifiers;
 using FlickerVoid.Engine.Attributes.Values;
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Runtime.Loop;
-using Bleeders.Interface.Localization;
 
 namespace Bleeders.Interface.Hub.Character;
 
-/// <summary>The hub's character page in three sections: the protagonist's attributes, what changes them now, and its abilities.</summary>
-public sealed class CharacterPageViewModel : HubPageViewModel
+/// <summary>The character's Identity: the protagonist's attributes, what changes them now, and its abilities.</summary>
+public sealed class IdentityViewModel : HubContent
 {
     private readonly AttributeSystem _attributes;
     private readonly AbilitySystem _abilities;
 
-    public CharacterPageViewModel(Game game)
-        : base(InterfaceTexts.Character, game.Localization)
+    public IdentityViewModel(Game game)
+        : base(game)
     {
         _attributes = game.Services.GetService<AttributeSystem>()!;
         _abilities = game.Services.GetService<AbilitySystem>()!;

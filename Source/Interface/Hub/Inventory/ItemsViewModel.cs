@@ -1,8 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 
-using Arch.Core;
-
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -12,56 +10,34 @@ using FlickerVoid.Engine.Inventory.Inventories;
 using FlickerVoid.Engine.Inventory.Items;
 using FlickerVoid.Engine.Inventory.Outfits;
 using FlickerVoid.Engine.Runtime.Loop;
-using FlickerVoid.Engine.Ui.Stages;
 using Bleeders.Interface.Localization;
+using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface.Hub.Inventory;
 
 /// <summary>
-/// The hub's inventory page: the carried weight and money, a grid of the carried stacks filled up to the inventory's cells, the
-/// outfit slots, the selected stack with Use and Wear or Take off, and the protagonist on a stage. Clicking a slot wears the selected stack there when it fits,
-/// otherwise selects what is worn there.
+/// The inventory's Items: the carried weight and money, a grid of the carried stacks filled up to the inventory's cells, and the
+/// chosen stack's card with Use, and Wear or Take off.
 /// </summary>
-public sealed partial class InventoryPageViewModel : HubPageViewModel
+public sealed partial class ItemsViewModel : HubContent
 {
     private readonly InventorySystem _inventories;
     private readonly EquipmentSystem _equipment;
     private Guid _selectedStack;
-    private Tag _selectedSlot;
+    private bool _filling;
 
-    public InventoryPageViewModel(Game game)
-        : base(InterfaceTexts.Inventory, game.Localization)
+    public ItemsViewModel(Game game)
+        : base(game)
     {
         _inventories = game.Services.GetService<InventorySystem>()!;
         _equipment = game.Services.GetService<EquipmentSystem>()!;
-        StageSystem? stages = game.Services.GetService<StageSystem>();
-        Stage = stages?.Create(StageScene);
         game.Events.Handle((in StackChangedEvent e) => RefreshFor(e.Owner));
         game.Events.Handle((in MoneyChangedEvent e) => RefreshFor(e.Owner));
         game.Events.Handle((in CapacityChangedEvent e) => RefreshFor(e.Owner));
         game.Events.Handle((in EquipmentChangedEvent e) => RefreshFor(e.Owner));
     }
 
-    /// <summary>The protagonist on the stage in the middle of the page.</summary>
-    public const string StageScene = "Stages/Protagonist.fvscene";
-
-    /// <summary>Two columns of three, the way the page lays them out.</summary>
-    public static IReadOnlyList<OutfitSlot> OutfitSlots { get; } =
-    [
-        new(new Tag("Equipment.Slot.Head"), InterfaceTexts.Head),
-        new(new Tag("Equipment.Slot.UpperBody"), InterfaceTexts.UpperBody),
-        new(new Tag("Equipment.Slot.Coat"), InterfaceTexts.Coat),
-        new(new Tag("Equipment.Slot.LowerBody"), InterfaceTexts.LowerBody),
-        new(new Tag("Equipment.Slot.Shoes"), InterfaceTexts.Shoes),
-        new(new Tag("Equipment.Slot.Storage"), InterfaceTexts.Storage),
-    ];
-
-    /// <summary>The protagonist turning in the middle of the page; null in a game without stages.</summary>
-    public Stage? Stage { get; }
-
     public ObservableCollection<InventoryCellViewModel> Cells { get; } = [];
-
-    public ObservableCollection<OutfitSlotViewModel> Slots { get; } = [];
 
     [ObservableProperty]
     public partial string Weight { get; private set; } = string.Empty;
@@ -87,6 +63,12 @@ public sealed partial class InventoryPageViewModel : HubPageViewModel
     [ObservableProperty]
     public partial string WearLabel { get; private set; } = InterfaceTexts.Wear.Text;
 
+    public override IEnumerable<KeyHintViewModel?> GetHints(KeyHints keys)
+    {
+        yield return keys.Of(MenuTexts.Choose, MenuInput.Navigate);
+        yield return keys.Of(MenuTexts.Select, MenuInput.Accept);
+    }
+
     protected override void Refresh()
     {
         float weight = _inventories.GetTotalWeight(Owner);
@@ -95,7 +77,6 @@ public sealed partial class InventoryPageViewModel : HubPageViewModel
         Weight = string.Create(CultureInfo.InvariantCulture, $"{weight:0.#} / {limit:0.#} kg");
         Money = money.ToString(CultureInfo.InvariantCulture);
         RefreshCells();
-        RefreshSlots();
         RefreshSelected();
     }
 
@@ -119,76 +100,62 @@ public sealed partial class InventoryPageViewModel : HubPageViewModel
             _equipment.EquipStack(Owner, _selectedStack);
         }
 
-        _selectedSlot = FindWornSlot(_selectedStack);
         Refresh();
     }
 
     private void SelectCell(InventoryCellViewModel cell)
     {
+        if (_filling)
+        {
+            return;
+        }
+
+        _filling = true;
         _selectedStack = cell.Stack?.Id ?? Guid.Empty;
-        _selectedSlot = FindWornSlot(_selectedStack);
-        Refresh();
-    }
-
-    private void SelectSlot(OutfitSlotViewModel slot)
-    {
-        Tag tag = slot.Slot.Slot;
-        bool carried = _selectedStack != Guid.Empty && !FindWornSlot(_selectedStack).IsValid;
-        if (carried && _equipment.CanEquipStack(Owner, _selectedStack, tag))
+        foreach (InventoryCellViewModel each in Cells)
         {
-            _equipment.EquipStack(Owner, _selectedStack, tag);
-        }
-        else
-        {
-            _selectedStack = _equipment.GetEquippedStack(Owner, tag);
+            each.IsSelected = each == cell && !cell.IsEmpty;
         }
 
-        _selectedSlot = tag;
-        Refresh();
+        _filling = false;
+        RefreshSelected();
     }
 
+    /// <summary>Fills the cells kept in place, adding or taking away only as many as the capacity changed by.</summary>
     private void RefreshCells()
     {
-        Cells.Clear();
+        _filling = true;
         IReadOnlyList<ItemStack> stacks = _inventories.GetStacks(Owner);
-        foreach (ItemStack stack in stacks)
+        int capacity = _inventories.GetCellCapacity(Owner);
+        int count = Math.Max(capacity, stacks.Count);
+        while (Cells.Count > count)
         {
+            Cells.RemoveAt(Cells.Count - 1);
+        }
+
+        while (Cells.Count < count)
+        {
+            Cells.Add(new InventoryCellViewModel(SelectCell));
+        }
+
+        for (int index = 0; index < count; index++)
+        {
+            InventoryCellViewModel cell = Cells[index];
+            if (index >= stacks.Count)
+            {
+                cell.Fill(null, string.Empty, false);
+                cell.IsSelected = false;
+                continue;
+            }
+
+            ItemStack stack = stacks[index];
             bool worn = _equipment.IsStackEquipped(Owner, stack.Id);
             string name = DisplayNames.Of(stack.Item, Localizer);
-            Cells.Add(new InventoryCellViewModel(stack, name, worn, SelectCell) { IsSelected = stack.Id == _selectedStack });
+            cell.Fill(stack, name, worn);
+            cell.IsSelected = stack.Id == _selectedStack;
         }
 
-        int capacity = _inventories.GetCellCapacity(Owner);
-        while (Cells.Count < capacity)
-        {
-            Cells.Add(new InventoryCellViewModel(null, string.Empty, false, SelectCell));
-        }
-    }
-
-    private void RefreshSlots()
-    {
-        Slots.Clear();
-        bool carried = _selectedStack != Guid.Empty && !FindWornSlot(_selectedStack).IsValid;
-        foreach (OutfitSlot slot in OutfitSlots)
-        {
-            ItemDefinition? shown = _equipment.GetEquipped(Owner, slot.Slot);
-            bool blocked = false;
-            if (shown is null)
-            {
-                shown = _equipment.GetBlockingItem(Owner, slot.Slot);
-                blocked = shown is not null;
-            }
-
-            string name = string.Empty;
-            if (shown is not null)
-            {
-                name = DisplayNames.Of(shown, Localizer);
-            }
-
-            bool canTake = carried && _equipment.CanEquipStack(Owner, _selectedStack, slot.Slot);
-            string label = Localizer.Get(slot.Label);
-            Slots.Add(new OutfitSlotViewModel(slot, label, name, blocked, slot.Slot == _selectedSlot, canTake, SelectSlot));
-        }
+        _filling = false;
     }
 
     private void RefreshSelected()

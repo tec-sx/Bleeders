@@ -1,33 +1,28 @@
 using System.Collections.ObjectModel;
 
 using FlickerVoid.Engine.Gameplay.Localization;
-using FlickerVoid.Engine.Story.Knowledge;
-using FlickerVoid.Engine.Story.Quests;
 using FlickerVoid.Engine.Runtime.Loop;
+using FlickerVoid.Engine.Story.Quests;
 using Bleeders.Interface.Localization;
 
 namespace Bleeders.Interface.Hub.Journal;
 
-/// <summary>The hub's journal in three sections: active quests with their visible objectives, finished quests, and knowledge.</summary>
-public sealed class JournalPageViewModel : HubPageViewModel
+/// <summary>The journal's Quests: the active ones with their visible objectives, and the finished ones.</summary>
+public sealed class QuestsViewModel : HubContent
 {
     private readonly QuestSystem _quests;
-    private readonly KnowledgeSystem _knowledge;
 
-    public JournalPageViewModel(Game game)
-        : base(InterfaceTexts.Journal, game.Localization)
+    public QuestsViewModel(Game game)
+        : base(game)
     {
         _quests = game.Services.GetService<QuestSystem>()!;
-        _knowledge = game.Services.GetService<KnowledgeSystem>()!;
-        game.Events.Handle((in QuestChangedEvent _) => RefreshFor(Owner));
+        game.Events.Handle((in QuestChangedEvent _) => RefreshShown());
     }
 
     public ObservableCollection<JournalQuestViewModel> ActiveQuests { get; } = [];
 
     /// <summary>Completed and failed quests.</summary>
     public ObservableCollection<JournalEntryViewModel> FinishedQuests { get; } = [];
-
-    public ObservableCollection<JournalEntryViewModel> Knowledge { get; } = [];
 
     protected override void Refresh()
     {
@@ -51,14 +46,6 @@ public sealed class JournalPageViewModel : HubPageViewModel
         FinishedQuests.Clear();
         AddFinished(QuestState.Completed, InterfaceTexts.Completed);
         AddFinished(QuestState.Failed, InterfaceTexts.Failed);
-
-        Knowledge.Clear();
-        foreach (KnowledgeDefinition known in _knowledge.GetKnown())
-        {
-            string name = DisplayNames.Of(known, Localizer);
-            string description = Localizer.Get(known.Display.ShortDescription);
-            Knowledge.Add(new JournalEntryViewModel(name, description));
-        }
     }
 
     private void AddFinished(QuestState state, LocalizedText label)

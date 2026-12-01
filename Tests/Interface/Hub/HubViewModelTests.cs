@@ -1,9 +1,8 @@
 using FlickerVoid.Engine.Audio.Music;
 using FlickerVoid.Engine.Audio.Sounds;
 using Bleeders.Interface.Hub;
-using Bleeders.Interface.Hub.Character;
 using Bleeders.Interface.Hub.Inventory;
-using Bleeders.Interface.Hub.Journal;
+using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface.Tests.Hub;
 
@@ -14,38 +13,55 @@ public sealed class HubViewModelTests : IDisposable
     public void Dispose() => _builder.Dispose();
 
     [Fact]
-    public void OpensOnTheInventoryAndSwitchesPagesAround()
+    public void OpensOnTheInventorysItemsAndStepsThroughThePagesInARing()
     {
         HubViewModel hub = _builder.Build();
 
-        hub.Toggle();
+        hub.Open();
 
         hub.IsOpen.Should().BeTrue();
         hub.Pages.Select(page => page.Title).Should().Equal("Inventory", "Character", "Journal");
-        hub.SelectedPage.Should().BeOfType<InventoryPageViewModel>();
-        hub.PreviousPageCommand.Execute(null);
-        hub.SelectedPage.Should().BeOfType<JournalPageViewModel>();
-        hub.NextPageCommand.Execute(null);
-        hub.NextPageCommand.Execute(null);
-        hub.SelectedPage.Should().BeOfType<CharacterPageViewModel>();
+        hub.Root.Leaf.Content.Should().BeSameAs(hub.Items);
+        hub.Items.IsShown.Should().BeTrue();
+        hub.PreviousPage();
+        hub.Root.Selected.Should().BeSameAs(hub.Pages[2]);
+        hub.NextPage();
+        hub.NextPage();
+        hub.Root.Selected.Should().BeSameAs(hub.Pages[1]);
         hub.Pages[1].IsSelected.Should().BeTrue();
         hub.Pages[0].IsSelected.Should().BeFalse();
+        hub.Items.IsShown.Should().BeFalse();
+        hub.Identity.IsShown.Should().BeTrue();
     }
 
     [Fact]
-    public void ClosesAndReopensOnTheLastPage()
+    public void ReopensWhereItWasLeftAndShowsNothingWhileClosed()
     {
         HubViewModel hub = _builder.Build();
-        hub.Toggle();
-        hub.NextPageCommand.Execute(null);
+        hub.Open();
+        hub.NextPage();
+        hub.SelectSection(2);
 
-        hub.CloseCommand.Execute(null);
-        hub.IsOpen.Should().BeFalse();
-        hub.ShownPage.Should().BeNull("a closed hub holds no page view");
-        hub.Toggle();
-        hub.ShownPage.Should().BeSameAs(hub.Character);
+        hub.Close();
+        bool shownClosed = hub.Memory.IsShown;
+        hub.Open();
 
-        hub.SelectedPage.Should().BeOfType<CharacterPageViewModel>();
+        shownClosed.Should().BeFalse("a closed hub shows nothing");
+        hub.Memory.IsShown.Should().BeTrue();
+        hub.Path.Should().Be("BLEEDERS  /  CHARACTER  /  MEMORY");
+    }
+
+    [Fact]
+    public void KeepsTheSectionsWithoutRulesClosedForNow()
+    {
+        HubViewModel hub = _builder.Build();
+
+        hub.Open();
+        hub.PreviousPage();
+
+        hub.Pages[0].Children.Select(section => section.Title).Should().Equal("ITEMS", "CRAFTING", "GEAR");
+        hub.Pages[0].Children[1].IsEnabled.Should().BeFalse();
+        hub.Pages[2].Selected!.Content.Should().BeSameAs(hub.Quests, "the journal opens on the first section it can");
     }
 
     [Fact]
@@ -53,118 +69,149 @@ public sealed class HubViewModelTests : IDisposable
     {
         HubViewModel hub = _builder.Build();
 
-        hub.Toggle();
+        hub.Open();
 
-        InventoryPageViewModel inventory = hub.Inventory;
-        inventory.Cells.Should().HaveCount(6);
-        inventory.Cells[0].Name.Should().Be("Mug of ale");
-        inventory.Cells[0].Quantity.Should().Be("2");
-        inventory.Cells[1].Name.Should().Be("Flat cap");
-        inventory.Cells[1].Quantity.Should().BeEmpty();
-        inventory.Cells[2].IsEmpty.Should().BeTrue();
-        inventory.Weight.Should().Be("1.5 / 20 kg");
-        inventory.Money.Should().Be("12");
+        ItemsViewModel items = hub.Items;
+        items.Cells.Should().HaveCount(6);
+        items.Cells[0].Name.Should().Be("Mug of ale");
+        items.Cells[0].Quantity.Should().Be("2");
+        items.Cells[1].Name.Should().Be("Flat cap");
+        items.Cells[1].Quantity.Should().BeEmpty();
+        items.Cells[2].IsEmpty.Should().BeTrue();
+        items.Weight.Should().Be("1.5 / 20 kg");
+        items.Money.Should().Be("12");
     }
 
     [Fact]
-    public void ListsTheOutfitSlotsInPairs()
+    public void DescribesTheChosenStackAndUsesItKeepingTheCells()
     {
         HubViewModel hub = _builder.Build();
+        hub.Open();
+        ItemsViewModel items = hub.Items;
+        InventoryCellViewModel first = items.Cells[0];
 
-        hub.Toggle();
+        first.IsSelected = true;
 
-        hub.Inventory.Slots.Select(slot => slot.Label).Should().Equal("Head", "Upper Body", "Coat", "Lower Body", "Shoes", "Storage");
-    }
-
-    [Fact]
-    public void DescribesTheSelectedStackAndUsesIt()
-    {
-        HubViewModel hub = _builder.Build();
-        hub.Toggle();
-        InventoryPageViewModel inventory = hub.Inventory;
-
-        inventory.Cells[0].SelectCommand.Execute(null);
-
-        inventory.Selected.Should().BeSameAs(inventory.Cells[0]);
-        inventory.Cells[0].IsSelected.Should().BeTrue();
-        inventory.SelectedName.Should().Be("Mug of ale");
-        inventory.SelectedDescription.Should().Be("Dark and strong.");
-        inventory.CanUse.Should().BeTrue();
-        inventory.CanWear.Should().BeFalse();
-        inventory.UseCommand.Execute(null);
+        items.Selected.Should().BeSameAs(first);
+        items.SelectedName.Should().Be("Mug of ale");
+        items.SelectedDescription.Should().Be("Dark and strong.");
+        items.CanUse.Should().BeTrue();
+        items.CanWear.Should().BeFalse();
+        items.UseCommand.Execute(null);
         _builder.Game.Events.Dispatch();
-        inventory.Cells[0].Stack!.Quantity.Should().Be(1);
-        inventory.Selected!.Name.Should().Be("Mug of ale");
+        items.Cells[0].Should().BeSameAs(first, "the cell with the focus keeps it");
+        first.Stack!.Quantity.Should().Be(1);
+        items.Selected.Should().BeSameAs(first);
     }
 
     [Fact]
-    public void WearsTheSelectedStackInItsSlotAndTakesItOff()
+    public void ChoosingAnotherCellUnchecksTheOneBefore()
     {
         HubViewModel hub = _builder.Build();
-        hub.Toggle();
-        InventoryPageViewModel inventory = hub.Inventory;
-        inventory.Cells[1].SelectCommand.Execute(null);
+        hub.Open();
+        ItemsViewModel items = hub.Items;
+        items.Cells[0].IsSelected = true;
 
-        inventory.Slots[0].CanTake.Should().BeTrue();
-        inventory.Slots[1].CanTake.Should().BeFalse();
-        inventory.WearLabel.Should().Be("Wear");
-        inventory.ToggleWornCommand.Execute(null);
-        _builder.Game.Events.Dispatch();
+        items.Cells[1].SelectCommand.Execute(null);
 
-        inventory.Slots[0].ItemName.Should().Be("Flat cap");
-        inventory.Cells[1].IsWorn.Should().BeTrue();
-        inventory.WearLabel.Should().Be("Take off");
-        inventory.ToggleWornCommand.Execute(null);
-        _builder.Game.Events.Dispatch();
-        inventory.Slots[0].ItemName.Should().BeEmpty();
+        items.Cells[0].IsSelected.Should().BeFalse();
+        items.Selected.Should().BeSameAs(items.Cells[1]);
+        items.SelectedName.Should().Be("Flat cap");
     }
 
     [Fact]
-    public void WearsTheSelectedStackInTheSlotClicked()
+    public void WearsTheChosenStackAndTakesItOff()
     {
         HubViewModel hub = _builder.Build();
-        hub.Toggle();
-        InventoryPageViewModel inventory = hub.Inventory;
-        inventory.Cells[1].SelectCommand.Execute(null);
+        hub.Open();
+        ItemsViewModel items = hub.Items;
+        items.Cells[1].IsSelected = true;
 
-        inventory.Slots[0].SelectCommand.Execute(null);
+        items.WearLabel.Should().Be("Wear");
+        items.ToggleWornCommand.Execute(null);
+        _builder.Game.Events.Dispatch();
+        bool worn = items.Cells[1].IsWorn;
+        string label = items.WearLabel;
+        items.ToggleWornCommand.Execute(null);
         _builder.Game.Events.Dispatch();
 
-        inventory.Slots[0].ItemName.Should().Be("Flat cap");
-        inventory.Slots[0].IsSelected.Should().BeTrue();
-        inventory.SelectedName.Should().Be("Flat cap");
+        worn.Should().BeTrue();
+        label.Should().Be("Take off");
+        items.Cells[1].IsWorn.Should().BeFalse();
     }
 
     [Fact]
-    public void ShowsTheProtagonistsAttributesAndModifiers()
+    public void ListsTheOutfitSlotsThreeASideOfTheStage()
     {
         HubViewModel hub = _builder.Build();
-        hub.Toggle();
+        hub.Open();
 
-        hub.NextPageCommand.Execute(null);
+        hub.SelectSection(2);
 
-        CharacterPageViewModel character = hub.Character;
-        character.Attributes.Select(attribute => attribute.Name).Should().Equal("Stealth", "Health");
-        character.Attributes[0].Value.Should().Be("4");
+        GearViewModel gear = hub.Gear;
+        gear.LeftSlots.Select(slot => slot.Label).Should().Equal("Head", "Upper Body", "Coat");
+        gear.RightSlots.Select(slot => slot.Label).Should().Equal("Lower Body", "Shoes", "Storage");
     }
 
     [Fact]
-    public void ListsQuestsAndKnowledgeInTheJournal()
+    public void ChoosingASlotListsWhatItCanTakeWearsItAndTakesItOff()
+    {
+        HubViewModel hub = _builder.Build();
+        hub.Open();
+        hub.SelectSection(2);
+        GearViewModel gear = hub.Gear;
+
+        gear.Slots[0].SelectCommand.Execute(null);
+        IReadOnlyList<string> fitting = [.. gear.Fitting.Select(item => item.Name)];
+        gear.Fitting[0].WearCommand.Execute(null);
+        _builder.Game.Events.Dispatch();
+        string worn = gear.Slots[0].ItemName;
+        bool canTakeOff = gear.CanTakeOff;
+        gear.TakeOffCommand.Execute(null);
+        _builder.Game.Events.Dispatch();
+
+        fitting.Should().Equal("Flat cap");
+        gear.ChosenSlot.Should().Be("Head");
+        worn.Should().Be("Flat cap");
+        canTakeOff.Should().BeTrue();
+        gear.Slots[0].ItemName.Should().BeEmpty();
+        gear.Slots[0].IsSelected.Should().BeTrue();
+        gear.Slots[1].IsSelected.Should().BeFalse();
+    }
+
+    [Fact]
+    public void ShowsTheProtagonistsAttributesInItsIdentity()
+    {
+        HubViewModel hub = _builder.Build();
+        hub.Open();
+
+        hub.NextPage();
+
+        hub.Identity.Attributes.Select(attribute => attribute.Name).Should().Equal("Stealth", "Health");
+        hub.Identity.Attributes[0].Value.Should().Be("4");
+    }
+
+    [Fact]
+    public void ListsQuestsInTheJournalAndKnowledgeInMemory()
     {
         HubViewModel hub = _builder.Build();
         _builder.StartQuest("Quest.Cellar");
         _builder.Learn("Knowledge.Cellar");
-        hub.Toggle();
+        hub.Open();
 
-        hub.PreviousPageCommand.Execute(null);
+        hub.PreviousPage();
+        bool questsShown = hub.Quests.IsShown;
+        hub.PreviousPage();
+        hub.SelectSection(2);
 
-        JournalPageViewModel journal = hub.Journal;
-        journal.ActiveQuests.Should().ContainSingle();
-        journal.ActiveQuests[0].Name.Should().Be("The cellar key");
-        journal.ActiveQuests[0].Objectives.Should().Equal("Find the cellar key");
-        journal.Knowledge.Should().ContainSingle();
-        journal.Knowledge[0].Name.Should().Be("The cellar");
-        journal.Knowledge[0].Description.Should().Be("Locked since spring.");
+        questsShown.Should().BeTrue();
+        hub.Memory.IsShown.Should().BeTrue();
+        hub.Quests.ActiveQuests.Should().ContainSingle();
+        hub.Quests.ActiveQuests[0].Name.Should().Be("The cellar key");
+        hub.Quests.ActiveQuests[0].Objectives.Should().Equal("Find the cellar key");
+        hub.Memory.Knowledge.Should().ContainSingle();
+        hub.Memory.Knowledge[0].Name.Should().Be("The cellar");
+        hub.Memory.Knowledge[0].Description.Should().Be("Locked since spring.");
     }
 
     [Fact]
@@ -177,17 +224,32 @@ public sealed class HubViewModelTests : IDisposable
                 "Test.MugOfAle": { "text": "Kufel piwa" } } }
             """);
         HubViewModel hub = _builder.Build();
-        hub.Toggle();
+        hub.Open();
 
         _builder.Game.Localization.Culture.TrySet("pl");
 
         hub.Pages[0].Title.Should().Be("Ekwipunek");
         hub.Pages[1].Title.Should().Be("Character");
-        hub.Inventory.Labels.Weight.Should().Be("WAGA");
-        hub.Inventory.Cells[0].Name.Should().Be("Kufel piwa");
+        hub.Path.Should().Be("BLEEDERS  /  EKWIPUNEK  /  ITEMS");
+        hub.Items.Labels.Weight.Should().Be("WAGA");
+        hub.Items.Cells[0].Name.Should().Be("Kufel piwa");
         _builder.Game.Localization.Culture.TrySet("");
-        hub.Inventory.Cells[0].Name.Should().Be("Mug of ale");
+        hub.Items.Cells[0].Name.Should().Be("Mug of ale");
         hub.Pages[0].Title.Should().Be("Inventory");
+    }
+
+    [Fact]
+    public void PausesTheGameAndHoldsItsContextWhileOpen()
+    {
+        HubViewModel hub = _builder.Build();
+
+        hub.Open();
+        bool paused = _builder.Game.IsPaused;
+        hub.Close();
+
+        paused.Should().BeTrue();
+        _builder.Game.IsPaused.Should().BeFalse();
+        hub.InputContext.Should().Be(MenuInput.HubContext);
     }
 
     [Fact]

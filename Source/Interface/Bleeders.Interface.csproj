@@ -6,10 +6,12 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
-  <!-- Views, the theme, fonts and images ship inside the assembly, named by their path from the project (Assets' from Assets). -->
+  <!-- Views, the theme, fonts and images ship inside the assembly, named by their path from the project, as the views name them
+       (/Images/MapGrid.png), so the folder opens as it is in Noesis Studio. -->
   <ItemGroup>
     <EmbeddedResource Include="**/*.xaml" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Assets/**" Exclude="Assets/**/*.txt" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Fonts/**" Exclude="Fonts/**/*.txt" LogicalName="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Images/**" LogicalName="Images/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(FlickerVoidEngine)Source/Engine/Ui/FlickerVoid.Engine.Ui.csproj" />

@@ -44,7 +44,7 @@ renderer.CloseOnEscape = false;
 host.Run();
 return 0;
 
-// The game's interface, with the debug interface over it; clicks on either never reach the world, nor keys typed into the debug interface.
+// The game's interface, with the debug interface over it; clicks on either never reach the world, nor keys typed into a text box of either.
 FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
 {
     InterfaceViews.Start(loggerFactory.CreateLogger("Interface"));
@@ -52,9 +52,12 @@ FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
     GameInterface gameInterface = new(host.Game);
     host.Game.FrameSystems.Add(gameInterface);
     GameUi gameUi = new(host.Device, host.Window, format, gameInterface.View) { Stages = stages };
+    gameUi.View.LayoutSize = GameInterface.LayoutSize;
+    gameUi.View.Navigation = gameInterface.Navigation;
     DebugUi debugUi = CreateDebugUi(format, renderer);
     host.Input.PointerCaptures.Add(gameUi);
     host.Input.PointerCaptures.Add(debugUi);
+    host.Input.KeyboardCaptures.Add(gameUi);
     host.Input.KeyboardCaptures.Add(debugUi);
     return new FrameOverlays([gameUi, debugUi]);
 }

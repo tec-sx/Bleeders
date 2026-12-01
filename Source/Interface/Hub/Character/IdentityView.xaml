@@ -1,9 +1,9 @@
-<!-- The character page: attributes, what changes them now, and abilities, side by side. A template for the CharacterPageViewModel. -->
+<!-- The character's Identity: attributes, what changes them now, and abilities, side by side. A template for the IdentityViewModel. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:character="clr-namespace:Bleeders.Interface.Hub.Character;assembly=Bleeders.Interface"
                     xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
-  <DataTemplate DataType="{x:Type character:CharacterPageViewModel}">
+  <DataTemplate DataType="{x:Type character:IdentityViewModel}">
     <Grid VerticalAlignment="Top">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
@@ -15,7 +15,7 @@
       <StackPanel Grid.Column="0" Spacing="6">
         <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Attributes}" />
         <controls:HudFrame>
-          <ItemsControl ItemsSource="{Binding Attributes}">
+          <ItemsControl ItemsSource="{Binding Attributes}" Focusable="False">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <Grid Margin="0,3">
@@ -37,7 +37,7 @@
           <Grid>
             <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NoEffects}"
                        Visibility="{Binding Modifiers.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
-            <ItemsControl ItemsSource="{Binding Modifiers}" ItemTemplate="{StaticResource Line}" />
+            <ItemsControl ItemsSource="{Binding Modifiers}" ItemTemplate="{StaticResource Line}" Focusable="False" />
           </Grid>
         </controls:HudFrame>
       </StackPanel>
@@ -47,7 +47,7 @@
           <Grid>
             <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NoAbilities}"
                        Visibility="{Binding Abilities.Count, Converter={StaticResource Visible}, ConverterParameter=Not}" />
-            <ItemsControl ItemsSource="{Binding Abilities}" ItemTemplate="{StaticResource Line}" />
+            <ItemsControl ItemsSource="{Binding Abilities}" ItemTemplate="{StaticResource Line}" Focusable="False" />
           </Grid>
         </controls:HudFrame>
       </StackPanel>
