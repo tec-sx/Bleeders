@@ -19,7 +19,7 @@ internal sealed class HudFrameTestsBuilder : IDisposable
 
     private XamlView? _view;
 
-    public Border Content { get; } = new() { Background = Brushes.Red };
+    public Border Content { get; private set; } = null!;
 
     public HudFrame Frame { get; private set; } = null!;
 
@@ -28,6 +28,7 @@ internal sealed class HudFrameTestsBuilder : IDisposable
     public XamlView Build()
     {
         Views.Start();
+        Content = new Border { Background = Brushes.Red };
         Frame = new HudFrame
         {
             Width = Width,
