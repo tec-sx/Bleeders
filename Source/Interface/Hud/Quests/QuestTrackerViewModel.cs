@@ -27,6 +27,9 @@ public sealed class QuestTrackerViewModel
 
     public ObservableCollection<TrackedQuestViewModel> Quests { get; } = [];
 
+    /// <summary>The quest tracked first, the most recently changed; null when none is active.</summary>
+    public QuestDefinition? First { get; private set; }
+
     /// <summary>The first visible objective not done yet; empty when there is none.</summary>
     public string GetCurrentObjective(QuestDefinition quest)
     {
@@ -70,6 +73,7 @@ public sealed class QuestTrackerViewModel
         }
 
         Quests.Clear();
+        First = shown.Count > 0 ? shown[0] : null;
         int count = Math.Min(shown.Count, MaxQuests);
         for (int index = 0; index < count; index++)
         {

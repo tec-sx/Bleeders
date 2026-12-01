@@ -2,11 +2,15 @@ using System.Globalization;
 
 using FlickerVoid.Engine.Gameplay.Localization;
 using FlickerVoid.Engine.Runtime.Localization;
+using FlickerVoid.Engine.Runtime.Saves;
 using Bleeders.Interface.Localization;
 
 namespace Bleeders.Interface.Menus;
 
-/// <summary>Times as the menus write them, in the chosen language: a play time, how long ago, when by the calendar, and the world clock's time.</summary>
+/// <summary>
+/// Times as the menus write them, in the chosen language: a play time, the play a step back would lose, how long ago, when by the
+/// calendar, and the world clock's time.
+/// </summary>
 public static class MenuTimes
 {
     /// <summary>How long a game has been played: 2 h 14 min, or 14 min under an hour.</summary>
@@ -19,6 +23,25 @@ public static class MenuTimes
         }
 
         return Format(localizer, MenuTexts.HoursMinutes, hours, played.Minutes);
+    }
+
+    /// <summary>How much play a step back would lose: since the last save, or all of it in a game never saved.</summary>
+    public static string Lost(TimeSpan played, SaveMetadata? lastSaved, TextLocalizer localizer)
+    {
+        if (lastSaved is null)
+        {
+            string all = Played(played, localizer);
+            return Format(localizer, MenuTexts.AllLost, all);
+        }
+
+        TimeSpan unsaved = played - lastSaved.PlayTime;
+        if (unsaved < TimeSpan.Zero)
+        {
+            unsaved = TimeSpan.Zero;
+        }
+
+        string since = Played(unsaved, localizer);
+        return Format(localizer, MenuTexts.LostSince, since);
     }
 
     /// <summary>How long before <paramref name="now"/> something was: just now, 3 min ago, 2 h ago or 3 days ago.</summary>

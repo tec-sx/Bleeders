@@ -31,6 +31,9 @@ public static class MenuInput
     /// <summary>Puts the row with the focus back as it was by default, in the settings.</summary>
     public static readonly Tag Reset = new("Input.Reset");
 
+    /// <summary>Deletes the save chosen, on the saves page.</summary>
+    public static readonly Tag Delete = new("Input.Delete");
+
     /// <summary>Opens and closes the hub.</summary>
     public static readonly Tag Hub = new("Input.Hub");
 

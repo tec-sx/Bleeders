@@ -289,7 +289,8 @@
     </Setter>
   </Style>
 
-  <!-- The main button of a card or a question: a yellow slab with a cut corner. Action (the game's theme) is the quieter one. -->
+  <!-- The main button of a card or a question: a yellow slab with a cut corner, faint while it can't be taken. Quiet is the quieter
+       one, an outline. -->
   <Style x:Key="Primary" TargetType="{x:Type Button}">
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Height" Value="40" />
@@ -305,13 +306,17 @@
                 <RotateTransform Angle="180" />
               </Path.RenderTransform>
             </Path>
-            <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontWeight="SemiBold" FontSize="15"
-                       CharacterSpacing="110" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center"
+            <TextBlock x:Name="Text" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontWeight="SemiBold"
+                       FontSize="15" CharacterSpacing="110" Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center"
                        VerticalAlignment="Center" Margin="22,0" TextWrapping="NoWrap" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter TargetName="Box" Property="Background" Value="#FFC21A" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentFaintBrush}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -326,13 +331,18 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type Button}">
           <Border x:Name="Box" Background="Transparent" BorderBrush="{StaticResource HudMutedBrush}" BorderThickness="1">
-            <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontWeight="SemiBold" FontSize="15"
-                       CharacterSpacing="110" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="22,0" TextWrapping="NoWrap" />
+            <TextBlock x:Name="Text" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontWeight="SemiBold"
+                       FontSize="15" CharacterSpacing="110" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="22,0"
+                       TextWrapping="NoWrap" />
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter TargetName="Box" Property="Background" Value="{StaticResource HoverBrush}" />
               <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource HudTintBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource HudFaintBrush}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

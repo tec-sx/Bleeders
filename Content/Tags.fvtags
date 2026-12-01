@@ -31,6 +31,7 @@
     "Input.Context.Cutscene",
     "Input.Context.Hub",
     "Input.Context.Menu",
+    "Input.Delete",
     "Input.Drive",
     "Input.First",
     "Input.HandBrake",

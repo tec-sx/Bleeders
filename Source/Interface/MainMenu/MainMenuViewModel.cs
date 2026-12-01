@@ -8,14 +8,15 @@ using FlickerVoid.Engine.Runtime.Loop;
 using Bleeders.Interface.Hud.Quests;
 using Bleeders.Interface.Localization;
 using Bleeders.Interface.MainMenu.Flow;
+using Bleeders.Interface.MainMenu.Saves;
 using Bleeders.Interface.MainMenu.Settings;
 using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface.MainMenu;
 
 /// <summary>
-/// The one menu of the title and of a game: GAME (the flow: continue, start or leave a game), SETTINGS and SAVES. On the title scene
-/// it opens by itself over the title's picture and can't be closed; in a game Back opens it as the pause menu over the game, which
+/// The one menu of the title and of a game: GAME (the flow: continue, start or leave a game), SETTINGS and SAVES (load, and save
+/// but on the title). On the title scene it opens by itself over the title's picture and can't be closed; in a game Back opens it as the pause menu over the game, which
 /// it holds paused (the engine's Paused mix lowers the music meanwhile), and Back or Resume closes it. Arriving in a scene closes it,
 /// or shows the title's.
 /// </summary>
@@ -32,12 +33,14 @@ public sealed partial class MainMenuViewModel : MenuViewModel
 
     private readonly Game _game;
     private readonly InputActions? _actions;
+    private readonly MenuNode _saveSection;
 
     public MainMenuViewModel(Game game, QuestTrackerViewModel? tracker = null)
         : base(game, MenuTexts.Bleeders, BuildPages(game, tracker))
     {
         _game = game;
         _actions = game.Services.GetService<InputActions>();
+        _saveSection = Pages[2].Children[1];
         Flow = Find<FlowViewModel>();
         Flow.Resumed += Close;
         Flow.GameFlow.Arrived += HandleArrived;
@@ -108,6 +111,7 @@ public sealed partial class MainMenuViewModel : MenuViewModel
     partial void OnIsTitleChanged(bool value)
     {
         Flow.IsTitle = value;
+        _saveSection.IsEnabled = !value;
         OnPropertyChanged(nameof(CanClose));
         OnPropertyChanged(nameof(BarLabel));
         OnPropertyChanged(nameof(ShowsSplash));
@@ -116,10 +120,11 @@ public sealed partial class MainMenuViewModel : MenuViewModel
     private static IReadOnlyList<MenuNode> BuildPages(Game game, QuestTrackerViewModel? tracker)
     {
         TextLocalizer localizer = game.Localization;
-        FlowViewModel page = new(game, tracker);
+        GameFlow gameFlow = new(game);
+        FlowViewModel page = new(game, gameFlow, tracker);
         MenuNode flow = new(MenuTexts.GamePage, localizer, page);
         MenuNode settings = SettingsMenu.Build(game);
-        MenuNode saves = new(MenuTexts.SavesPage, localizer) { IsEnabled = false };
+        MenuNode saves = SavesMenu.Build(game, gameFlow);
         return [flow, settings, saves];
     }
 

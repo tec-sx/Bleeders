@@ -11,6 +11,7 @@ using Bleeders.Gameplay.Protagonist.Control;
 using Bleeders.Interface.Hub;
 using Bleeders.Interface.Hud;
 using Bleeders.Interface.MainMenu;
+using Bleeders.Interface.MainMenu.Saves;
 using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface;
@@ -18,7 +19,8 @@ namespace Bleeders.Interface;
 /// <summary>
 /// Bleeders' interface over a game: the HUD, the hub over it and the main menu over both (the title's, or the pause menu), with a
 /// frame system that hands the open menu its actions (<see cref="MenuViewModel.Read"/>) and otherwise opens the pause menu with Back
-/// or the hub with Hub, hides the HUD while a menu is open, shows the prompt for what the pointer is over and turns the minimap.
+/// or the hub with Hub, hides the HUD while a menu is open, shows the prompt for what the pointer is over, turns the minimap and
+/// writes the automatic save (<see cref="SaveKeeper"/>).
 /// Start <see cref="InterfaceViews"/> first, and draw <see cref="View"/> with the engine's <c>GameUi</c>.
 /// </summary>
 public sealed class GameInterface : ISystem<GameTime>
@@ -43,6 +45,7 @@ public sealed class GameInterface : ISystem<GameTime>
         Hud = new HudViewModel(game);
         Hub = new HubViewModel(game);
         MainMenu = new MainMenuViewModel(game, Hud.Tracker);
+        Saves = new SaveKeeper(game, Hud.Tracker);
         _hudView = InterfaceViews.Load("Hud/HudView.xaml", Hud);
         Noesis.FrameworkElement hubView = InterfaceViews.Load("Menus/MenuView.xaml", Hub);
         Noesis.FrameworkElement mainMenuView = InterfaceViews.Load("Menus/MenuView.xaml", MainMenu);
@@ -59,6 +62,9 @@ public sealed class GameInterface : ISystem<GameTime>
 
     /// <summary>The title's menu, or the pause menu in a game.</summary>
     public MainMenuViewModel MainMenu { get; }
+
+    /// <summary>Tells each save what it is about and writes the automatic save on arriving in a scene.</summary>
+    public SaveKeeper Saves { get; }
 
     public Noesis.FrameworkElement View { get; }
 
@@ -79,6 +85,7 @@ public sealed class GameInterface : ISystem<GameTime>
         float seconds = (float)t.Elapsed.TotalSeconds;
         Hub.Update(seconds);
         MainMenu.Update(seconds);
+        Saves.Update();
         bool menuOpen = Hub.IsOpen || MainMenu.IsOpen;
         Noesis.Visibility hudVisibility = menuOpen ? Noesis.Visibility.Collapsed : Noesis.Visibility.Visible;
         if (_hudView.Visibility != hudVisibility)

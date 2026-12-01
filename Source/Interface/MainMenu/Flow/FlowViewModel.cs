@@ -23,10 +23,10 @@ public sealed partial class FlowViewModel : MenuContent
     private readonly QuestTrackerViewModel? _tracker;
     private readonly TimeProvider _time;
 
-    public FlowViewModel(Game game, QuestTrackerViewModel? tracker)
+    public FlowViewModel(Game game, GameFlow gameFlow, QuestTrackerViewModel? tracker)
     {
         Localizer = game.Localization;
-        GameFlow = new GameFlow(game);
+        GameFlow = gameFlow;
         _clock = game.Clock;
         _tracker = tracker;
         _time = game.Services.GetService<TimeProvider>() ?? TimeProvider.System;
@@ -174,30 +174,10 @@ public sealed partial class FlowViewModel : MenuContent
     private void AskBeforeLosing(LocalizedText asked, LocalizedText step, Action onYes)
     {
         string text = Localizer.Get(asked);
-        string line = DescribeLoss();
+        string line = MenuTimes.Lost(GameFlow.PlayTime, GameFlow.LastSaved, Localizer);
         string yes = Localizer.Get(step);
         string no = Localizer.Get(MenuTexts.Stay);
         QuestionViewModel question = new(text, line, yes, no, onYes);
         Ask?.Invoke(question);
-    }
-
-    /// <summary>How much play leaving now would lose: since the last save, or all of it in a game never saved.</summary>
-    private string DescribeLoss()
-    {
-        TimeSpan played = GameFlow.PlayTime;
-        if (GameFlow.LastSaved is not { } last)
-        {
-            string all = MenuTimes.Played(played, Localizer);
-            return MenuTimes.Format(Localizer, MenuTexts.AllLost, all);
-        }
-
-        TimeSpan unsaved = played - last.PlayTime;
-        if (unsaved < TimeSpan.Zero)
-        {
-            unsaved = TimeSpan.Zero;
-        }
-
-        string since = MenuTimes.Played(unsaved, Localizer);
-        return MenuTimes.Format(Localizer, MenuTexts.LostSince, since);
     }
 }

@@ -23,14 +23,15 @@
     { "id": "Input.First", "bindings": [ { "key": "Number1" } ] },
     { "id": "Input.Second", "bindings": [ { "key": "Number2" } ] },
     { "id": "Input.Third", "bindings": [ { "key": "Number3" } ] },
-    { "id": "Input.Reset", "bindings": [ { "key": "R" } ] }
+    { "id": "Input.Reset", "bindings": [ { "key": "R" } ] },
+    { "id": "Input.Delete", "bindings": [ { "key": "Delete" } ] }
   ],
   "contexts": [
     { "id": "Input.Context.Conversation", "actions": [ "Input.Back", "Input.Navigate", "Input.Accept" ] },
     { "id": "Input.Context.Hub", "actions": [
       "Input.Hub", "Input.NextPage", "Input.PreviousPage", "Input.Back", "Input.Navigate", "Input.Accept", "Input.First", "Input.Second", "Input.Third" ] },
     { "id": "Input.Context.Menu", "actions": [
-      "Input.NextPage", "Input.PreviousPage", "Input.Back", "Input.Navigate", "Input.Accept", "Input.First", "Input.Second", "Input.Third", "Input.Reset" ] },
+      "Input.NextPage", "Input.PreviousPage", "Input.Back", "Input.Navigate", "Input.Accept", "Input.First", "Input.Second", "Input.Third", "Input.Reset", "Input.Delete" ] },
     { "id": "Input.Context.Cutscene", "actions": [ "Input.Skip", "Input.Back" ] }
   ]
 }

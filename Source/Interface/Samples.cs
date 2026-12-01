@@ -9,6 +9,8 @@ public static class Samples
 
     public static LocalizedText PlaceLine { get; } = new("Sample.Place.Line", "Hall, ground floor", "A stand-in for where in the place the player is, under its name on the pause menu's card.");
 
+    public static LocalizedText SavePlace { get; } = new("Sample.Save.Place", "The Gilded Fox, hall", "A stand-in for where a save was written, under its title on its card, until places are named.");
+
     public static LocalizedText Subtitles { get; } = new("Sample.Setting.Subtitles.Group", "SUBTITLES", "A stand-in group of gameplay settings; in capitals.");
 
     public static LocalizedText ShowSubtitles { get; } = new("Sample.Setting.Subtitles.Name", "Subtitles", "A stand-in gameplay setting.");
@@ -52,7 +54,7 @@ public static class Samples
     /// <summary>Every text above, as the module declares them.</summary>
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
-        PlaceName, PlaceLine, Subtitles, ShowSubtitles, ShowSubtitlesLine, SpeakerNames, SpeakerNamesLine, Help, Highlights, HighlightsLine,
+        PlaceName, PlaceLine, SavePlace, Subtitles, ShowSubtitles, ShowSubtitlesLine, SpeakerNames, SpeakerNamesLine, Help, Highlights, HighlightsLine,
         CheckOdds, CheckOddsLine, CameraGroup, Shake, ShakeLine, ZoomPunch, ZoomPunchLine, AssistGroup, WalkWithKeys, WalkWithKeysLine,
         HoldToScan, HoldToScanLine,
     ];

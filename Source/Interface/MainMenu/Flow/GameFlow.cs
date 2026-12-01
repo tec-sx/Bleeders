@@ -66,12 +66,19 @@ public sealed class GameFlow
     /// <summary>Loads the newest save, if there is one.</summary>
     public void Continue()
     {
-        if (_saves is not { } saves || FindNewest() is not { } newest)
+        if (FindNewest() is { } newest)
         {
-            return;
+            Load(newest.Slot);
         }
+    }
 
-        Step(() => saves.Load(newest.Slot));
+    /// <summary>Loads the slot before the next tick.</summary>
+    public void Load(string slot)
+    {
+        if (_saves is { } saves)
+        {
+            Step(() => saves.Load(slot));
+        }
     }
 
     public void Exit() => _window?.Close();
