@@ -6,10 +6,16 @@ namespace Bleeders.Interface.Controls;
 
 /// <summary>
 /// A HUD panel's frame: a see-through fill inside a thin outline with two cut corners and short ticks at the others, drawn in one
-/// stroke brush, white by default so the theme's tint colours every frame at once.
+/// stroke brush, white by default so the theme's tint colours every frame at once. The ticks stand just outside the outline, in a band
+/// it keeps inside its bounds, as the interface draws each HUD part only inside its bounds; the padding is measured from the outline.
 /// </summary>
 public sealed class HudFrame : Decorator
 {
+    /// <summary>How far the ticks reach past the outline: their gap and half their width.</summary>
+    public const double TickReach = TickGap + 1;
+
+    private const double TickGap = 2;
+
     public static readonly StyledProperty<IBrush?> StrokeProperty = AvaloniaProperty.Register<HudFrame, IBrush?>(nameof(Stroke), Brushes.White);
 
     public static readonly StyledProperty<IBrush?> FillProperty = AvaloniaProperty.Register<HudFrame, IBrush?>(nameof(Fill));
@@ -40,14 +46,31 @@ public sealed class HudFrame : Decorator
         set => SetValue(ChamferProperty, value);
     }
 
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        Thickness band = new(TickReach);
+        Size inside = availableSize.Deflate(band);
+        Size measured = base.MeasureOverride(inside);
+        return measured.Inflate(band);
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        Thickness band = new(TickReach);
+        Rect outline = new Rect(finalSize).Deflate(band);
+        Rect content = outline.Deflate(Padding);
+        Child?.Arrange(content);
+        return finalSize;
+    }
+
     public override void Render(DrawingContext context)
     {
-        Rect bounds = new(Bounds.Size);
-        double cut = Math.Min(Chamfer, Math.Min(bounds.Width, bounds.Height) / 2);
-        double left = 0.5;
-        double top = 0.5;
-        double right = bounds.Width - 0.5;
-        double bottom = bounds.Height - 0.5;
+        Rect outlined = new Rect(Bounds.Size).Deflate(TickReach);
+        double cut = Math.Min(Chamfer, Math.Min(outlined.Width, outlined.Height) / 2);
+        double left = outlined.Left + 0.5;
+        double top = outlined.Top + 0.5;
+        double right = outlined.Right - 0.5;
+        double bottom = outlined.Bottom - 0.5;
         StreamGeometry outline = new();
         using (StreamGeometryContext path = outline.Open())
         {
@@ -65,10 +88,10 @@ public sealed class HudFrame : Decorator
 
         // Ticks just outside the two square corners, a little heavier than the outline.
         Pen tick = new(Stroke, 2, lineCap: PenLineCap.Square);
-        double reach = cut;
-        context.DrawLine(tick, new Point(right - reach, top - 2), new Point(right + 2, top - 2));
-        context.DrawLine(tick, new Point(right + 2, top - 2), new Point(right + 2, top + reach));
-        context.DrawLine(tick, new Point(left - 2, bottom - reach), new Point(left - 2, bottom + 2));
-        context.DrawLine(tick, new Point(left - 2, bottom + 2), new Point(left + reach, bottom + 2));
+        double along = cut;
+        context.DrawLine(tick, new Point(right - along, top - TickGap), new Point(right + TickGap, top - TickGap));
+        context.DrawLine(tick, new Point(right + TickGap, top - TickGap), new Point(right + TickGap, top + along));
+        context.DrawLine(tick, new Point(left - TickGap, bottom - along), new Point(left - TickGap, bottom + TickGap));
+        context.DrawLine(tick, new Point(left - TickGap, bottom + TickGap), new Point(left + along, bottom + TickGap));
     }
 }
