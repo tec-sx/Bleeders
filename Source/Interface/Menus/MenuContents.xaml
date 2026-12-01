@@ -3,6 +3,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.MergedDictionaries>
     <ResourceDictionary Source="/MainMenu/Flow/FlowView.xaml" />
+    <ResourceDictionary Source="/MainMenu/Settings/SettingsView.xaml" />
     <ResourceDictionary Source="/Hub/Inventory/ItemsView.xaml" />
     <ResourceDictionary Source="/Hub/Inventory/GearView.xaml" />
     <ResourceDictionary Source="/Hub/Character/IdentityView.xaml" />

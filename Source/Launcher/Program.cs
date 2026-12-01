@@ -55,6 +55,9 @@ FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
     GameUi gameUi = new(host.Device, host.Window, format, gameInterface.View) { Stages = stages };
     gameUi.View.LayoutSize = GameInterface.LayoutSize;
     gameUi.View.Navigation = gameInterface.Navigation;
+    UiSettings uiSettings = host.Game.Services.GetService<UiSettings>()!;
+    uiSettings.Apply(gameUi.View);
+    uiSettings.Changed += () => uiSettings.Apply(gameUi.View);
     DebugUi debugUi = CreateDebugUi(format, renderer);
     host.Input.PointerCaptures.Add(gameUi);
     host.Input.PointerCaptures.Add(debugUi);

@@ -24,4 +24,13 @@ public sealed class MenuLabels : ObservableObject
     public string Played => _localizer.Get(MenuTexts.Played);
 
     public string LastSave => _localizer.Get(MenuTexts.LastSave);
+
+    /// <summary>Over the settings' card.</summary>
+    public string Setting => _localizer.Get(SettingTexts.Setting);
+
+    public string Cost => _localizer.Get(SettingTexts.Cost);
+
+    public string Needs => _localizer.Get(SettingTexts.Needs);
+
+    public string Without => _localizer.Get(SettingTexts.Without);
 }

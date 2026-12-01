@@ -8,6 +8,7 @@ using FlickerVoid.Engine.Runtime.Loop;
 using Bleeders.Interface.Hud.Quests;
 using Bleeders.Interface.Localization;
 using Bleeders.Interface.MainMenu.Flow;
+using Bleeders.Interface.MainMenu.Settings;
 using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface.MainMenu;
@@ -117,7 +118,7 @@ public sealed partial class MainMenuViewModel : MenuViewModel
         TextLocalizer localizer = game.Localization;
         FlowViewModel page = new(game, tracker);
         MenuNode flow = new(MenuTexts.GamePage, localizer, page);
-        MenuNode settings = new(MenuTexts.SettingsPage, localizer) { IsEnabled = false };
+        MenuNode settings = SettingsMenu.Build(game);
         MenuNode saves = new(MenuTexts.SavesPage, localizer) { IsEnabled = false };
         return [flow, settings, saves];
     }

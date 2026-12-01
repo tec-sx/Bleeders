@@ -340,7 +340,8 @@
     </Setter>
   </Style>
 
-  <!-- A setting's row: its name (Tag) at the left, its editor at the right, lit with a yellow bar while the editor has the focus. -->
+  <!-- A setting's row: its name (Tag) at the left, its editor at the right, lit with a yellow bar while the editor has the focus,
+       faint while it can't be changed. -->
   <Style x:Key="Row" TargetType="{x:Type ContentControl}">
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Height" Value="48" />
@@ -361,6 +362,9 @@
               <Setter TargetName="Fill" Property="Visibility" Value="Visible" />
               <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
               <Setter TargetName="Name" Property="Foreground" Value="{StaticResource HudTintBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Name" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -408,50 +412,15 @@
           <Grid Width="260" Height="28" Background="Transparent">
             <RepeatButton Style="{StaticResource ArrowButton}" Content="{StaticResource Line.Left}" Command="Slider.DecreaseSmall"
                           HorizontalAlignment="Left" />
-            <TextBlock Text="{Binding ValueText}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
-                       TextWrapping="NoWrap" />
+            <TextBlock x:Name="Text" Text="{Binding ValueText}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" TextWrapping="NoWrap" />
             <RepeatButton Style="{StaticResource ArrowButton}" Content="{StaticResource Line.Right}" Command="Slider.IncreaseSmall"
                           HorizontalAlignment="Right" />
             <Track x:Name="PART_Track" Visibility="Collapsed" />
           </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!-- On or off: two cells, the chosen one filled. -->
-  <Style x:Key="Switch" TargetType="{x:Type CheckBox}">
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-    <Setter Property="IsFocusEngagementEnabled" Value="False" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="{x:Type CheckBox}">
-          <Grid Width="132" Height="28" Background="Transparent">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border x:Name="OffBox" Grid.Column="0" Background="{StaticResource HudTintBrush}" BorderBrush="{StaticResource HudTintBrush}"
-                    BorderThickness="1">
-              <TextBlock x:Name="OffText" Text="OFF" FontSize="13" FontWeight="SemiBold" CharacterSpacing="154"
-                         Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-            <Border x:Name="OnBox" Grid.Column="1" Background="Transparent" BorderBrush="{StaticResource HudFaintBrush}"
-                    BorderThickness="0,1,1,1">
-              <TextBlock x:Name="OnText" Text="ON" FontSize="13" FontWeight="SemiBold" CharacterSpacing="154"
-                         Foreground="{StaticResource HudFaintBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-          </Grid>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="OffBox" Property="Background" Value="Transparent" />
-              <Setter TargetName="OffBox" Property="BorderBrush" Value="{StaticResource HudFaintBrush}" />
-              <Setter TargetName="OffBox" Property="BorderThickness" Value="1,1,0,1" />
-              <Setter TargetName="OffText" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
-              <Setter TargetName="OnBox" Property="Background" Value="{StaticResource HudTintBrush}" />
-              <Setter TargetName="OnBox" Property="BorderBrush" Value="{StaticResource HudTintBrush}" />
-              <Setter TargetName="OnBox" Property="BorderThickness" Value="1" />
-              <Setter TargetName="OnText" Property="Foreground" Value="{StaticResource InkBrush}" />
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Text" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -491,6 +460,56 @@
       </Setter.Value>
     </Setter>
   </Style>
+  <!-- On or off, as a slider of two steps (0 off, 1 on), so left and right flip it at once: two cells, the chosen one filled, and a
+       click on either takes it. The row's view model names them (Off and On). -->
+  <Style x:Key="Switch" TargetType="{x:Type Slider}">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="IsFocusEngagementEnabled" Value="False" />
+    <Setter Property="Minimum" Value="0" />
+    <Setter Property="Maximum" Value="1" />
+    <Setter Property="SmallChange" Value="1" />
+    <Setter Property="LargeChange" Value="1" />
+    <Setter Property="IsSnapToTickEnabled" Value="True" />
+    <Setter Property="TickFrequency" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Slider}">
+          <Grid Width="132" Height="28" Background="Transparent">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="OffBox" Grid.Column="0" Background="{StaticResource HudTintBrush}" BorderBrush="{StaticResource HudTintBrush}"
+                    BorderThickness="1">
+              <TextBlock x:Name="OffText" Text="{Binding Off}" FontSize="13" FontWeight="SemiBold" CharacterSpacing="154"
+                         Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border x:Name="OnBox" Grid.Column="1" Background="Transparent" BorderBrush="{StaticResource HudFaintBrush}"
+                    BorderThickness="0,1,1,1">
+              <TextBlock x:Name="OnText" Text="{Binding On}" FontSize="13" FontWeight="SemiBold" CharacterSpacing="154"
+                         Foreground="{StaticResource HudFaintBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <RepeatButton Grid.Column="0" Style="{StaticResource SliderGap}" Command="Slider.DecreaseSmall" />
+            <RepeatButton Grid.Column="1" Style="{StaticResource SliderGap}" Command="Slider.IncreaseSmall" />
+            <Track x:Name="PART_Track" Visibility="Collapsed" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Value" Value="1">
+              <Setter TargetName="OffBox" Property="Background" Value="Transparent" />
+              <Setter TargetName="OffBox" Property="BorderBrush" Value="{StaticResource HudFaintBrush}" />
+              <Setter TargetName="OffBox" Property="BorderThickness" Value="1,1,0,1" />
+              <Setter TargetName="OffText" Property="Foreground" Value="{StaticResource HudFaintBrush}" />
+              <Setter TargetName="OnBox" Property="Background" Value="{StaticResource HudTintBrush}" />
+              <Setter TargetName="OnBox" Property="BorderBrush" Value="{StaticResource HudTintBrush}" />
+              <Setter TargetName="OnBox" Property="BorderThickness" Value="1" />
+              <Setter TargetName="OnText" Property="Foreground" Value="{StaticResource InkBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style x:Key="Amount" TargetType="{x:Type Slider}">
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="IsFocusEngagementEnabled" Value="False" />
