@@ -37,6 +37,15 @@ public sealed class KeyHints(InputActions? actions, TextLocalizer localizer)
     /// <summary>A hint for the actions' keys under a label already in the chosen language, such as a question's answer.</summary>
     public KeyHintViewModel? Of(string label, params ReadOnlySpan<Tag> actions) => Of(label, HintAxis.Any, actions);
 
+    /// <summary>A hint for a move of the mouse that no input action names, such as dragging or the wheel, its name on the key cap.</summary>
+    public KeyHintViewModel Gesture(LocalizedText label, LocalizedText gesture)
+    {
+        string text = localizer.Get(label);
+        string name = localizer.Get(gesture);
+        string key = name.ToUpperInvariant();
+        return new KeyHintViewModel([key], text);
+    }
+
     private static bool Matches(Vector2 value, HintAxis axis)
     {
         switch (axis)

@@ -43,7 +43,7 @@ public sealed class GameInterface : ISystem<GameTime>
         }
 
         Hud = new HudViewModel(game);
-        Hub = new HubViewModel(game);
+        Hub = new HubViewModel(game, Hud.Tracker);
         MainMenu = new MainMenuViewModel(game, Hud.Tracker);
         Saves = new SaveKeeper(game, Hud.Tracker);
         _hudView = InterfaceViews.Load("Hud/HudView.xaml", Hud);

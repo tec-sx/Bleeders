@@ -61,7 +61,8 @@ public sealed class HubViewModelTests : IDisposable
 
         hub.Pages[0].Children.Select(section => section.Title).Should().Equal("ITEMS", "CRAFTING", "GEAR");
         hub.Pages[0].Children[1].IsEnabled.Should().BeFalse();
-        hub.Pages[2].Selected!.Content.Should().BeSameAs(hub.Quests, "the journal opens on the first section it can");
+        hub.Pages[2].Children[0].IsEnabled.Should().BeFalse();
+        hub.Pages[2].Selected!.Content.Should().BeSameAs(hub.Map, "the journal opens on the first section it can");
     }
 
     [Fact]
@@ -200,6 +201,7 @@ public sealed class HubViewModelTests : IDisposable
         hub.Open();
 
         hub.PreviousPage();
+        hub.SelectSection(2);
         bool questsShown = hub.Quests.IsShown;
         hub.PreviousPage();
         hub.SelectSection(2);

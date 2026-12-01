@@ -8,6 +8,8 @@ using FlickerVoid.Engine.Runtime.Loop;
 using Bleeders.Interface.Hub.Character;
 using Bleeders.Interface.Hub.Inventory;
 using Bleeders.Interface.Hub.Journal;
+using Bleeders.Interface.Hub.Journal.Map;
+using Bleeders.Interface.Hud.Quests;
 using Bleeders.Interface.Localization;
 using Bleeders.Interface.Menus;
 
@@ -34,8 +36,9 @@ public sealed class HubViewModel : MenuViewModel
     private readonly IMusicPlayer? _music;
     private readonly AudioSystem? _audio;
 
-    public HubViewModel(Game game)
-        : base(game, MenuTexts.Bleeders, BuildPages(game))
+    /// <summary>Makes the hub; the quest tracker, when given, names the quest an objective on the map belongs to.</summary>
+    public HubViewModel(Game game, QuestTrackerViewModel? tracker = null)
+        : base(game, MenuTexts.Bleeders, BuildPages(game, tracker))
     {
         _game = game;
         _actions = game.Services.GetService<InputActions>();
@@ -46,6 +49,7 @@ public sealed class HubViewModel : MenuViewModel
         Identity = Find<IdentityViewModel>();
         Memory = Find<MemoryViewModel>();
         Quests = Find<QuestsViewModel>();
+        Map = Find<MapViewModel>();
     }
 
     public override Tag InputContext => MenuInput.HubContext;
@@ -61,6 +65,8 @@ public sealed class HubViewModel : MenuViewModel
     public MemoryViewModel Memory { get; }
 
     public QuestsViewModel Quests { get; }
+
+    public MapViewModel Map { get; }
 
     /// <summary>Reads the hub's actions while it is open: Hub closes it, as Back does.</summary>
     public override void Read(InputActions actions)
@@ -90,7 +96,7 @@ public sealed class HubViewModel : MenuViewModel
         _actions?.Leave(InputContext);
     }
 
-    private static IReadOnlyList<MenuNode> BuildPages(Game game)
+    private static IReadOnlyList<MenuNode> BuildPages(Game game, QuestTrackerViewModel? tracker)
     {
         TextLocalizer localizer = game.Localization;
         MenuNode inventory = new(
@@ -112,7 +118,7 @@ public sealed class HubViewModel : MenuViewModel
             localizer,
             null,
             new MenuNode(InterfaceTexts.Diary, localizer) { IsEnabled = false },
-            new MenuNode(InterfaceTexts.Map, localizer) { IsEnabled = false },
+            new MenuNode(InterfaceTexts.Map, localizer, new MapViewModel(game, tracker)),
             new MenuNode(InterfaceTexts.QuestsSection, localizer, new QuestsViewModel(game)));
         return [inventory, character, journal];
     }

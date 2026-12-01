@@ -9,6 +9,7 @@
     <ResourceDictionary Source="/Hub/Inventory/GearView.xaml" />
     <ResourceDictionary Source="/Hub/Character/IdentityView.xaml" />
     <ResourceDictionary Source="/Hub/Character/MemoryView.xaml" />
+    <ResourceDictionary Source="/Hub/Journal/Map/MapView.xaml" />
     <ResourceDictionary Source="/Hub/Journal/QuestsView.xaml" />
   </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

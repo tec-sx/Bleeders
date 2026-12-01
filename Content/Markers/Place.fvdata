@@ -1,0 +1,8 @@
+{
+  "$schema": "../.schemas/data.schema.json",
+  "type": "marker",
+  "id": "Marker.Place",
+  "display": { "name": { "key": "Marker.Place.Name", "text": "A place", "note": "The name of the marker Place, for a place with no name of its own." } },
+  "tags": [ "Marker.Category.Places" ],
+  "fragments": [ { "$type": "worldMap" } ]
+}
