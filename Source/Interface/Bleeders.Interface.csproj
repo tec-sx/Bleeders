@@ -13,6 +13,11 @@
     <EmbeddedResource Include="Fonts/**" Exclude="Fonts/**/*.txt" LogicalName="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="Images/**" LogicalName="Images/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+  <!-- Debug builds name the folder the XAML is written in, so development runs read it from there and remake a view as its file is
+       saved (the engine's AssemblyResources); release builds read only the copies inside the assembly. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <AssemblyMetadata Include="XamlSourceFolder" Value="$(MSBuildProjectDirectory)" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(FlickerVoidEngine)Source/Engine/Ui/FlickerVoid.Engine.Ui.csproj" />
     <ProjectReference Include="../Gameplay/Bleeders.Gameplay.csproj" />

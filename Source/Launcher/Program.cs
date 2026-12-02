@@ -19,7 +19,8 @@ using Microsoft.Extensions.Logging;
 
 // Runs the game in a window on its title, with its interface over it; Escape closes the hub, else opens the pause menu, F5 saves to the quick slot and F9 loads it. "--scene <file>" runs another scene (the editor's Play does),
 // "--mood <file>" lights it with a lighting mood, "--frames <count>" closes it after that many frames, "--saves <folder>" keeps save slots there,
-// "--validation" checks Vulkan calls and "--debug" starts with the debug interface shown (F1 toggles it; its Game menu has the Story and Rules panels).
+// "--validation" checks Vulkan calls and "--debug" starts with the debug interface shown (F1 toggles it; its Game menu has the Story, Rules and
+// Interface panels). A debug build reads the interface's XAML from Source/Interface and remakes a view as its file is saved.
 HostOptions options;
 try
 {
@@ -57,7 +58,7 @@ FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
     UiSettings uiSettings = host.Game.Services.GetService<UiSettings>()!;
     uiSettings.Apply(gameUi.View);
     uiSettings.Changed += () => uiSettings.Apply(gameUi.View);
-    DebugUi debugUi = CreateDebugUi(format, renderer);
+    DebugUi debugUi = CreateDebugUi(format, renderer, gameUi);
     host.Input.PointerCaptures.Add(gameUi);
     host.Input.PointerCaptures.Add(debugUi);
     host.Input.KeyboardCaptures.Add(gameUi);
@@ -65,7 +66,7 @@ FrameOverlays CreateOverlays(PixelFormat format, SceneRenderer renderer)
     return new FrameOverlays([gameUi, debugUi]);
 }
 
-DebugUi CreateDebugUi(PixelFormat format, SceneRenderer renderer)
+DebugUi CreateDebugUi(PixelFormat format, SceneRenderer renderer, GameUi gameUi)
 {
     string settings = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FlickerVoid", "Bleeders");
     DebugUi ui = new(host.Device, host.Window, format, settings);
@@ -81,6 +82,7 @@ DebugUi CreateDebugUi(PixelFormat format, SceneRenderer renderer)
     AbilitySystem abilities = host.Game.Services.GetService<AbilitySystem>()!;
     RulesWindow rules = new(attributes, abilities, quests, host.Game.Events) { IsOpen = true };
     ui.Windows.Add(rules);
+    ui.Windows.Add(new InterfaceWindow(gameUi, renderer));
     ui.LoadLayout();
     ui.Visible = options.Debug;
     return ui;
