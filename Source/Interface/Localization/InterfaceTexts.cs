@@ -5,15 +5,31 @@ namespace Bleeders.Interface.Localization;
 /// <summary>The texts the interface writes in code: its headings, buttons and labels, which <see cref="InterfaceModule"/> declares to the localizer.</summary>
 public static class InterfaceTexts
 {
-    public static LocalizedText Objectives { get; } = new("Hud.Objectives", "OBJECTIVES", "The heading over the tracked quests, top left; shown in capitals.");
+    public static LocalizedText Next { get; } = new("Hud.Dialogue.Next", "NEXT", "A key hint in the HUD's conversation: moves on to the next line; shown in capitals.");
 
-    public static LocalizedText Next { get; } = new("Hud.Dialogue.Next", "Next", "The dialogue box's button that moves on to the next line.");
+    public static LocalizedText Leave { get; } = new("Hud.Dialogue.Leave", "LEAVE", "A key hint in the HUD's conversation: ends it; shown in capitals.");
 
-    public static LocalizedText Leave { get; } = new("Hud.Dialogue.Leave", "Leave", "The dialogue box's button that ends the conversation.");
+    public static LocalizedText Scan { get; } = new("Hud.Scan.Heading", "SCAN", "A key hint at the HUD's bottom: turns scan mode on, or scans what is focused in it; and what the bottom shows in scan mode; shown in capitals.");
 
-    public static LocalizedText Scan { get; } = new("Hud.Scan.Heading", "SCAN", "The heading of the scan card; shown in capitals.");
+    public static LocalizedText ScanMode { get; } = new("Hud.Scan.Mode", "Scan mode", "What the HUD's bottom names in scan mode while nothing is focused.");
 
-    public static LocalizedText ScanMode { get; } = new("Hud.Scan.Mode", "Scan mode", "The scan card's title while nothing is focused.");
+    public static LocalizedText HubHint { get; } = new("Hud.Hint.Hub", "HUB", "A key hint at the HUD's bottom right: opens the hub; shown in capitals.");
+
+    public static LocalizedText Taken { get; } = new("Hud.Note.Taken", "TAKEN", "Beside an item's name in a note of the HUD: the fox took it; shown in capitals.");
+
+    public static LocalizedText TakenCount { get; } = new("Hud.Note.TakenCount", "{0}  x{1}", "A note's text for an item taken more than once: {0} is its name, {1} how many.");
+
+    public static LocalizedText Started { get; } = new("Hud.Note.Started", "NEW", "Beside a quest's name in a note of the HUD: it has just begun; shown in capitals.");
+
+    public static LocalizedText Updated { get; } = new("Hud.Note.Updated", "UPDATED", "Beside a quest's name in a note of the HUD: one of its objectives is done; shown in capitals.");
+
+    public static LocalizedText Done { get; } = new("Hud.Note.Done", "DONE", "Beside a quest's name in a note of the HUD: it is completed; shown in capitals.");
+
+    public static LocalizedText Lost { get; } = new("Hud.Note.Lost", "FAILED", "Beside a quest's name in a note of the HUD: it failed; shown in capitals.");
+
+    public static LocalizedText Saved { get; } = new("Hud.Note.Saved", "SAVED", "Beside what a save is about in a note of the HUD: the game was saved; shown in capitals.");
+
+    public static LocalizedText SavedGame { get; } = new("Hud.Note.SavedGame", "The game", "A note's text for a save that tells nothing of itself, beside SAVED.");
 
     public static LocalizedText Inventory { get; } = new("Hub.Inventory", "Inventory", "The hub's page of carried and worn things.");
 
@@ -111,7 +127,7 @@ public static class InterfaceTexts
 
     public static LocalizedText Failed { get; } = new("Hub.Journal.Failed", "Failed", "Under a finished quest's name: it can't be done any more.");
 
-    public static LocalizedText Tracked { get; } = new("Hub.Journal.Tracked", "TRACKED", "On the quest followed in the journal, the one the HUD shows first; shown in capitals.");
+    public static LocalizedText Tracked { get; } = new("Hub.Journal.Tracked", "TRACKED", "Over the quest followed, the one changed last: on its card in the journal and in the HUD's top right; shown in capitals.");
 
     public static LocalizedText Entries { get; } = new("Hub.Journal.Entries", "ENTRIES", "A heading of the diary, over its entries, the latest first; shown in capitals.");
 
@@ -126,7 +142,7 @@ public static class InterfaceTexts
     /// <summary>Every text above, as the module declares them.</summary>
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
-        Objectives, Next, Leave, Scan, ScanMode, Inventory, Character, Journal, Items, Crafting, Gear, Identity, AbilitiesSection,
+        Next, Leave, Scan, ScanMode, HubHint, Taken, TakenCount, Started, Updated, Done, Lost, Saved, SavedGame, Inventory, Character, Journal, Items, Crafting, Gear, Identity, AbilitiesSection,
         Memory, Skills, Perks, Kinks, Diary, Map, QuestsSection, Weight, Money, Use, Wear, TakeOff, Drop, Chosen, ItemWeight, Worth,
         Does, WeightOf, WeightEach, WorthEach, Head, UpperBody,
         Coat, LowerBody, Shoes, Storage, Body, OutOf, Effects, NoEffects, CanDo, NoAbilities, Ready, NotNow, Quests, NoQuests, Finished,

@@ -15,12 +15,6 @@ public sealed class InterfaceLabels : ObservableObject
         localizer.Changed += () => OnPropertyChanged(string.Empty);
     }
 
-    public string Objectives => _localizer.Get(InterfaceTexts.Objectives);
-
-    public string Next => _localizer.Get(InterfaceTexts.Next);
-
-    public string Leave => _localizer.Get(InterfaceTexts.Leave);
-
     public string Scan => _localizer.Get(InterfaceTexts.Scan);
 
     public string Weight => _localizer.Get(InterfaceTexts.Weight);

@@ -1,8 +1,10 @@
 using System.Numerics;
 
 using FlickerVoid.Engine.Gameplay.Tags;
+using FlickerVoid.Engine.Story.Knowledge;
 using FlickerVoid.Engine.Ui.Xaml;
 
+using Bleeders.Interface.Hud.Conversations;
 using Bleeders.Interface.Menus;
 
 using Silk.NET.Input;
@@ -120,6 +122,27 @@ public sealed class GameInterfaceTests : IDisposable
 
         gameInterface.Hub.IsOpen.Should().BeFalse();
         _builder.Actions.Context.Should().Be(new Tag("Input.Context.Conversation"));
+    }
+
+    [Fact]
+    public void TheNumberKeysTakeTheChoicesAndBackLeavesAConversationWithoutPausing()
+    {
+        GameInterface gameInterface = _builder.Build();
+        _builder.Talk();
+        DialogueBoxViewModel dialogue = gameInterface.Hud.Actions.Dialogue;
+        KnowledgeSystem knowledge = _builder.Game.Services.GetService<KnowledgeSystem>()!;
+
+        _builder.Press(Key.Enter);
+        string[] offered = [.. dialogue.Choices.Select(choice => choice.Text)];
+        _builder.Press(Key.Number2);
+        bool asked = knowledge.Knows(new Tag("Knowledge.Topic.Cellar"));
+        _builder.Press(Key.Escape);
+
+        offered.Should().Equal("Anything I can do for you?", "What's down in the cellar?");
+        asked.Should().BeTrue("2 takes the second choice, which asks about the cellar");
+        dialogue.IsOpen.Should().BeFalse();
+        gameInterface.MainMenu.IsOpen.Should().BeFalse("Back leaves the conversation rather than pausing");
+        _builder.Actions.Context.Should().NotBe(new Tag("Input.Context.Conversation"));
     }
 
     private static object? Focused(XamlView view)

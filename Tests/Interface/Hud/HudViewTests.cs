@@ -34,10 +34,10 @@ public sealed class HudViewTests : IDisposable
         Point(Width / 2, Height - 60, view);
         bool overDialogue = view.CapturesPointer;
         Point(100, 50, view);
-        bool overQuests = view.CapturesPointer;
+        bool overCharacter = view.CapturesPointer;
 
         overDialogue.Should().BeTrue();
-        overQuests.Should().BeFalse("the quest tracker only shows");
+        overCharacter.Should().BeFalse("the character panel only shows");
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public sealed class HudViewTests : IDisposable
         XamlView view = Show();
         _builder.Talk();
         HudViewModel hud = (HudViewModel)view.Content.DataContext;
-        hud.Dialogue.AdvanceCommand.Execute(null);
+        hud.Actions.Dialogue.AdvanceCommand.Execute(null);
         _builder.Game.Events.Dispatch();
         view.Update(_input, 0);
 
@@ -60,7 +60,7 @@ public sealed class HudViewTests : IDisposable
         view.Update(_input, 0);
         _builder.Game.Events.Dispatch();
 
-        hud.Dialogue.Line.Should().Be("Find my key.");
+        hud.Actions.Dialogue.Line.Should().Be("Find my key.");
     }
 
     [Fact]
@@ -75,6 +75,47 @@ public sealed class HudViewTests : IDisposable
     }
 
     [Fact]
+    public void ShowsTheCharacterTheTrackedQuestTheNotesAndWhatThePointerIsOver()
+    {
+        XamlView view = Show();
+        HudViewModel hud = (HudViewModel)view.Content.DataContext;
+        _builder.StartQuest("Quest.Cellar");
+        _builder.Give("Items/CellarKey.fvdata");
+        _builder.Apply("Drunk");
+
+        hud.Update(0, _builder.Innkeeper);
+        view.Update(_input, 0);
+
+        string[] shown = ["HEALTH", "80", "DRUNK", "THE CELLAR KEY", "Find the cellar key", "Cellar key", "TAKEN", "INNKEEPER", "PERSON", "TALK", "LMB", "HUB"];
+        foreach (string text in shown)
+        {
+            Views.Find<Noesis.TextBlock>(view.Content, block => block.Text == text).IsVisible.Should().BeTrue(text + " shows");
+        }
+
+        Views.Problems.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ShowsTheConversationsChoicesWithTheirKeysAndWhatALockedOneNeeds()
+    {
+        XamlView view = Show();
+        HudViewModel hud = (HudViewModel)view.Content.DataContext;
+        _builder.Talk();
+        hud.Actions.Dialogue.AdvanceCommand.Execute(null);
+        _builder.Game.Events.Dispatch();
+
+        view.Update(_input, 0);
+
+        string[] shown = ["INNKEEPER", "Goodbye.", "3", "I found your key.", "THE KEY", "ESC", "LEAVE"];
+        foreach (string text in shown)
+        {
+            Views.Find<Noesis.TextBlock>(view.Content, block => block.Text == text).IsVisible.Should().BeTrue(text + " shows");
+        }
+
+        Views.Problems.Should().BeEmpty();
+    }
+
+    [Fact]
     public void ShowsTheScanCardWithoutAProblem()
     {
         _builder.WithWindow();
@@ -82,7 +123,7 @@ public sealed class HudViewTests : IDisposable
         HudViewModel hud = (HudViewModel)view.Content.DataContext;
         view.Update(_input, 0);
 
-        hud.Scan.Should().NotBeNull();
+        hud.Actions.Scan.Should().NotBeNull();
         Views.Problems.Should().BeEmpty();
     }
 

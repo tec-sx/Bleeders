@@ -35,7 +35,7 @@ public sealed class ScanCardViewModelTests : IDisposable
         card.Update();
 
         card.HasFocus.Should().BeTrue();
-        card.Title.Should().Be("Old crate");
+        card.Title.Should().Be("OLD CRATE");
         card.Progress.Should().BeInRange(40, 60);
         card.IsScanned.Should().BeFalse();
         card.Entries.Should().BeEmpty();

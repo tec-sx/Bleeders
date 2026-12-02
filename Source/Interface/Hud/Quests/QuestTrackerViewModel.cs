@@ -30,6 +30,9 @@ public sealed class QuestTrackerViewModel
     /// <summary>The quest tracked first, the most recently changed; null when none is active.</summary>
     public QuestDefinition? First { get; private set; }
 
+    /// <summary>Raised once the quests tracked are listed anew.</summary>
+    public event Action? Changed;
+
     /// <summary>The first visible objective not done yet; empty when there is none.</summary>
     public string GetCurrentObjective(QuestDefinition quest)
     {
@@ -82,5 +85,7 @@ public sealed class QuestTrackerViewModel
             string name = DisplayNames.Of(quest, _localizer);
             Quests.Add(new TrackedQuestViewModel(name, objective));
         }
+
+        Changed?.Invoke();
     }
 }

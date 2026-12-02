@@ -2,10 +2,12 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Bleeders.Interface.Hud.Conversations;
 
-/// <summary>A choice the dialogue box offers, numbered from 1, locked with its reason when its conditions fail.</summary>
-public sealed class DialogueChoiceViewModel(int number, string text, bool available, string lockedReason, Action choose)
+/// <summary>A choice the conversation offers: its text, the keys that take it (1 for the first), and, locked, what it needs.</summary>
+public sealed class DialogueChoiceViewModel(string text, IReadOnlyList<string> keys, bool available, string lockedReason, Action choose)
 {
-    public string Label { get; } = $"{number}. {text}";
+    public string Text { get; } = text;
+
+    public IReadOnlyList<string> Keys { get; } = keys;
 
     public bool IsAvailable { get; } = available;
 

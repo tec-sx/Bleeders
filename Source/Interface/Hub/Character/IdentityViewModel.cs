@@ -75,27 +75,13 @@ public sealed partial class IdentityViewModel : HubContent
     private void RefreshVitals()
     {
         Vitals.Clear();
-        IReadOnlyDictionary<Tag, AttributeValue> values = _attributes.GetValues(Owner);
-        foreach ((Tag tag, AttributeValue value) in values)
+        IReadOnlyList<Vital> vitals = Interface.Vitals.Of(Owner, _attributes, _skills, Localizer);
+        foreach (Vital vital in vitals)
         {
-            if (_skills.Contains(tag))
-            {
-                continue;
-            }
-
-            string name = DisplayNames.OfAttribute(tag, _attributes, Localizer);
-            float least = value.Definition?.Min ?? 0;
-            float most = value.Definition?.Max ?? 100;
-            string current = value.Current.ToString("0.#", CultureInfo.InvariantCulture);
-            string limit = most.ToString("0.#", CultureInfo.InvariantCulture);
+            string current = vital.Current.ToString("0.#", CultureInfo.InvariantCulture);
+            string limit = vital.Most.ToString("0.#", CultureInfo.InvariantCulture);
             string text = MenuTimes.Format(Localizer, InterfaceTexts.OutOf, current, limit);
-            double fill = 0;
-            if (most > least)
-            {
-                fill = Math.Clamp((value.Current - least) / (most - least), 0, 1);
-            }
-
-            Vitals.Add(new VitalViewModel(name.ToUpperInvariant(), text, fill));
+            Vitals.Add(new VitalViewModel(vital.Name.ToUpperInvariant(), text, vital.Fill));
         }
     }
 

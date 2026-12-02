@@ -1,125 +1,307 @@
-<!-- The HUD: tracked quests at the top left, the minimap at the bottom right, and at the bottom centre the dialogue box while
-     talking, the scan card in scan mode, else the prompt for what the pointer is over. Only the dialogue box takes clicks, so everything
-     else leaves the mouse to the world. Its data context is a HudViewModel. -->
+<!-- The HUD to the owner's sketch: the character at the top left (its picture, its body's meters and the latest effects on it), the
+     notifications at the top right (the minimap, the quest tracked and the latest notes), and the action area along the bottom: what the
+     pointer is over with its offers and their keys, what scan mode focuses, or the conversation, which grows the area and alone takes
+     clicks, so the rest leaves the mouse to the world. Its data context is a HudViewModel. -->
 <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface"
-      xmlns:minimap="clr-namespace:Bleeders.Interface.Hud.Minimap;assembly=Bleeders.Interface">
+      xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
   <Grid.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Hud/Minimap/MinimapView.xaml" />
       </ResourceDictionary.MergedDictionaries>
+
+      <ItemsPanelTemplate x:Key="KeyRow">
+        <StackPanel Orientation="Horizontal" Spacing="5" />
+      </ItemsPanelTemplate>
+
+      <!-- A key hint of the action area: its key caps and what it does. -->
+      <DataTemplate x:Key="ActionHint">
+        <StackPanel Orientation="Horizontal">
+          <ItemsControl ItemsSource="{Binding Keys}" ItemsPanel="{StaticResource KeyRow}" Focusable="False" VerticalAlignment="Center">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <ContentControl Style="{StaticResource KeyCap}" Content="{Binding}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Style="{StaticResource Strong}" Text="{Binding Label}" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </DataTemplate>
+
+      <!-- A quieter key hint: muted key caps and a small label. -->
+      <DataTemplate x:Key="QuietHint">
+        <StackPanel Orientation="Horizontal">
+          <ItemsControl ItemsSource="{Binding Keys}" ItemsPanel="{StaticResource KeyRow}" Focusable="False" VerticalAlignment="Center">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <ContentControl Style="{StaticResource KeyCap}" Content="{Binding}" Foreground="{StaticResource HudMutedBrush}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Style="{StaticResource Label}" Text="{Binding Label}" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </DataTemplate>
+
+      <!-- Faint while what it shows can't be done. -->
+      <Style x:Key="WhileAvailable" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+            <Setter Property="Foreground" Value="{StaticResource HudFaintBrush}" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="KeyWhileAvailable" TargetType="{x:Type ContentControl}" BasedOn="{StaticResource KeyCap}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding DataContext.IsAvailable, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Value="False">
+            <Setter Property="Foreground" Value="{StaticResource HudFaintBrush}" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
     </ResourceDictionary>
   </Grid.Resources>
 
-  <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="28" Width="320" Spacing="6" IsHitTestVisible="False"
-              Visibility="{Binding Quests.Count, Converter={StaticResource Visible}}">
-    <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Objectives}" />
-    <controls:HudFrame>
-      <ItemsControl ItemsSource="{Binding Quests}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <Grid Margin="0,2,0,8">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <Rectangle Width="2" Fill="{StaticResource HudTintBrush}" Margin="0,3,10,3" />
-              <StackPanel Grid.Column="1" Spacing="1">
-                <TextBlock Style="{StaticResource Heading}" Text="{Binding Name}" />
-                <TextBlock Style="{StaticResource Muted}" Text="{Binding Objective}" />
-              </StackPanel>
-            </Grid>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+  <Grid Margin="32">
+    <!-- The character: its picture, its body's meters (the first, the main one, in the tint; the rest in the accent), its effects. -->
+    <controls:HudFrame HorizontalAlignment="Left" VerticalAlignment="Top" Width="400" Padding="16,14" Chamfer="12" IsHitTestVisible="False"
+                       Visibility="{Binding Character.IsVisible, Converter={StaticResource Visible}}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="84" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Width="68" Height="68" HorizontalAlignment="Left" VerticalAlignment="Top">
+          <Path Data="M 8.5,0.5 H 67.5 V 59.5 L 59.5,67.5 H 0.5 V 8.5 Z" Stroke="{StaticResource HudFaintBrush}" StrokeThickness="1"
+                Fill="{StaticResource WellBrush}" />
+          <ContentControl Style="{StaticResource PictureIcon}" Width="48" Height="48"
+                          Content="{Binding Character.Picture, Converter={StaticResource Picture}}" />
+        </Grid>
+        <StackPanel Grid.Column="1">
+          <ItemsControl ItemsSource="{Binding Character.Meters}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,4">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="118" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="44" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Style="{StaticResource Label}" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <ProgressBar Grid.Column="1" Height="6" Maximum="1" Value="{Binding Fill, Mode=OneWay}" VerticalAlignment="Center">
+                    <ProgressBar.Style>
+                      <Style TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource {x:Type ProgressBar}}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsMain}" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </ProgressBar.Style>
+                  </ProgressBar>
+                  <TextBlock Grid.Column="2" Style="{StaticResource Strong}" Text="{Binding Value}" HorizontalAlignment="Right" FontSize="15" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl ItemsSource="{Binding Character.Effects}" Margin="0,6,0,0" Focusable="False"
+                        Visibility="{Binding Character.Effects.Count, Converter={StaticResource Visible}}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <ContentControl Style="{StaticResource Chip}" Content="{Binding}" Foreground="{StaticResource HudTintBrush}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
     </controls:HudFrame>
-  </StackPanel>
 
-  <ContentControl Content="{Binding Minimap}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="24" IsHitTestVisible="False"
-                  Visibility="{Binding Minimap.IsVisible, Converter={StaticResource Visible}}" />
-
-  <controls:HudFrame HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,36" Width="660" Padding="22,16" Chamfer="14"
-                     Visibility="{Binding Dialogue.IsOpen, Converter={StaticResource Visible}}">
-    <StackPanel Spacing="10">
-      <TextBlock Style="{StaticResource Heading}" Text="{Binding Dialogue.Speaker}"
-                 Visibility="{Binding Dialogue.Speaker, Converter={StaticResource Visible}}" />
-      <TextBlock Text="{Binding Dialogue.Line}" FontSize="19" Visibility="{Binding Dialogue.Line, Converter={StaticResource Visible}}" />
-      <ItemsControl ItemsSource="{Binding Dialogue.Choices}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <Button Style="{StaticResource Choice}" Command="{Binding ChooseCommand}">
-              <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="{Binding Label}" />
-                <TextBlock Style="{StaticResource MutedLocked}" Text="{Binding LockedReason}"
-                           Visibility="{Binding IsLocked, Converter={StaticResource Visible}}" />
-              </StackPanel>
-            </Button>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
-        <Button Style="{StaticResource Choice}" Command="{Binding Dialogue.AdvanceCommand}"
-                Visibility="{Binding Dialogue.CanAdvance, Converter={StaticResource Visible}}">
-          <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Next}" />
-        </Button>
-        <Button Style="{StaticResource Choice}" Command="{Binding Dialogue.LeaveCommand}">
-          <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Leave}" />
-        </Button>
+    <!-- The notifications: the minimap, the quest tracked, and the latest notes, the oldest first. -->
+    <controls:HudFrame HorizontalAlignment="Right" VerticalAlignment="Top" Width="280" Padding="18,10,18,12" Chamfer="12" IsHitTestVisible="False">
+      <StackPanel>
+        <ContentControl Content="{Binding Notifications.Minimap}" HorizontalAlignment="Center" Focusable="False"
+                        Visibility="{Binding Notifications.Minimap.IsVisible, Converter={StaticResource Visible}}" />
+        <StackPanel Visibility="{Binding Notifications.HasTracked, Converter={StaticResource Visible}}">
+          <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,8,0,10" />
+          <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Tracked}" />
+          <TextBlock Style="{StaticResource Heading}" Text="{Binding Notifications.TrackedName}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+          <TextBlock Style="{StaticResource Muted}" Text="{Binding Notifications.TrackedObjective}"
+                     Visibility="{Binding Notifications.TrackedObjective, Converter={StaticResource Visible}}" />
+        </StackPanel>
+        <StackPanel Visibility="{Binding Notifications.Notes.Count, Converter={StaticResource Visible}}">
+          <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,10,0,6" />
+          <ItemsControl ItemsSource="{Binding Notifications.Notes}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,5">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <ContentControl Style="{StaticResource PictureIcon}" Width="18" Height="18" HorizontalAlignment="Left"
+                                  Content="{Binding Picture, Converter={StaticResource Picture}}"
+                                  Visibility="{Binding Picture, Converter={StaticResource Visible}}" />
+                  <ContentControl Width="18" Height="18" HorizontalAlignment="Left"
+                                  Visibility="{Binding Picture, Converter={StaticResource Visible}, ConverterParameter=Not}">
+                    <ContentControl.Style>
+                      <Style TargetType="{x:Type ContentControl}" BasedOn="{StaticResource LineIcon}">
+                        <Setter Property="Content" Value="{StaticResource Line.Package}" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Kind}" Value="Quest">
+                            <Setter Property="Content" Value="{StaticResource Line.Quests}" />
+                          </DataTrigger>
+                          <DataTrigger Binding="{Binding Kind}" Value="Save">
+                            <Setter Property="Content" Value="{StaticResource Line.Save}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </ContentControl.Style>
+                  </ContentControl>
+                  <TextBlock Grid.Column="1" Text="{Binding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="2" Style="{StaticResource Index}" Text="{Binding Verb}" VerticalAlignment="Center"
+                             Foreground="{StaticResource HudMutedBrush}" Margin="10,0,0,0" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
       </StackPanel>
-    </StackPanel>
-  </controls:HudFrame>
+    </controls:HudFrame>
 
-  <controls:HudFrame HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,36" MinWidth="200" IsHitTestVisible="False"
-                     Visibility="{Binding Prompt.IsVisible, Converter={StaticResource Visible}}">
-    <StackPanel Spacing="4">
-      <TextBlock Style="{StaticResource Heading}" Text="{Binding Prompt.Title}" HorizontalAlignment="Center" />
-      <ItemsControl ItemsSource="{Binding Prompt.Offers}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
-              <TextBlock Text="{Binding Name}">
-                <TextBlock.Style>
-                  <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding IsAvailable}" Value="False">
-                        <Setter Property="Foreground" Value="{StaticResource HudFaintBrush}" />
-                      </DataTrigger>
-                    </Style.Triggers>
-                  </Style>
-                </TextBlock.Style>
-              </TextBlock>
-              <TextBlock Style="{StaticResource Muted}" Text="{Binding LockedReason}"
-                         Visibility="{Binding IsLocked, Converter={StaticResource Visible}}" />
-            </StackPanel>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-    </StackPanel>
-  </controls:HudFrame>
+    <!-- The action area outside a conversation: what the pointer is over or scan mode focuses at the left, its offers or its scan
+         and the keys to scan in the middle, and the key to the hub at the right. -->
+    <controls:HudFrame VerticalAlignment="Bottom" Height="76" Padding="28,14" Chamfer="14" IsHitTestVisible="False"
+                       Visibility="{Binding Actions.IsTalking, Converter={StaticResource Visible}, ConverterParameter=Not}">
+      <Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding Actions.IsPointing, Converter={StaticResource Visible}}">
+          <TextBlock Style="{StaticResource Title}" Text="{Binding Actions.Prompt.Title}" VerticalAlignment="Center" />
+          <TextBlock Style="{StaticResource Label}" Text="{Binding Actions.Prompt.Kind}" VerticalAlignment="Center" Margin="18,4,0,0" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding Actions.IsScanning, Converter={StaticResource Visible}}">
+          <TextBlock Style="{StaticResource Title}" Text="{Binding Actions.Scan.Title, FallbackValue=''}" VerticalAlignment="Center" />
+          <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Scan}" VerticalAlignment="Center" Margin="18,4,0,0" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <ItemsControl ItemsSource="{Binding Actions.Prompt.Offers}" Focusable="False" VerticalAlignment="Center"
+                        Visibility="{Binding Actions.IsPointing, Converter={StaticResource Visible}}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal" Margin="0,0,34,0">
+                  <ItemsControl ItemsSource="{Binding Keys}" ItemsPanel="{StaticResource KeyRow}" Focusable="False" VerticalAlignment="Center">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <ContentControl Style="{StaticResource KeyWhileAvailable}" Content="{Binding}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Text="{Binding Name}" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold">
+                    <TextBlock.Style>
+                      <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Strong}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource HudFaintBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                  <TextBlock Style="{StaticResource Index}" Text="{Binding LockedReason}" Foreground="{StaticResource HotBrush}"
+                             VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding IsLocked, Converter={StaticResource Visible}}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding Actions.IsScanning, Converter={StaticResource Visible}}">
+            <ProgressBar Width="260" Height="6" Maximum="100" Value="{Binding Actions.Scan.Progress, Mode=OneWay, FallbackValue=0}"
+                         VerticalAlignment="Center" Margin="0,0,34,0"
+                         Visibility="{Binding Actions.Scan.ShowsProgress, Converter={StaticResource Visible}, FallbackValue=Collapsed}" />
+            <ItemsControl ItemsSource="{Binding Actions.Scan.Entries}" Focusable="False" VerticalAlignment="Center">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,34,0">
+                    <TextBlock Style="{StaticResource Label}" Text="{Binding Label}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Text}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ContentControl Content="{Binding Actions.ScanHint}" ContentTemplate="{StaticResource ActionHint}" Focusable="False"
+                            Visibility="{Binding Actions.Scan.ShowsProgress, Converter={StaticResource Visible}, FallbackValue=Collapsed}" />
+          </StackPanel>
+          <StackPanel Visibility="{Binding Actions.IsScanning, Converter={StaticResource Visible}, ConverterParameter=Not}">
+            <ContentControl Content="{Binding Actions.ScanModeHint}" ContentTemplate="{StaticResource ActionHint}" Focusable="False"
+                            Visibility="{Binding Actions.ScanModeHint, Converter={StaticResource Visible}}" />
+          </StackPanel>
+        </StackPanel>
+        <ContentControl Content="{Binding Actions.HubHint}" ContentTemplate="{StaticResource QuietHint}" Focusable="False"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Visibility="{Binding Actions.HubHint, Converter={StaticResource Visible}}" />
+      </Grid>
+    </controls:HudFrame>
 
-  <controls:HudFrame HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,36" Width="420" Padding="20,14"
-                     IsHitTestVisible="False" Visibility="{Binding Scan.IsVisible, Converter={StaticResource Visible}, FallbackValue=Collapsed}">
-    <StackPanel Spacing="6">
-      <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Scan}" />
-      <TextBlock Style="{StaticResource Heading}" Text="{Binding Scan.Title}" />
-      <ProgressBar Minimum="0" Maximum="100" Value="{Binding Scan.Progress, Mode=OneWay}" Height="3"
-                   Visibility="{Binding Scan.ShowsProgress, Converter={StaticResource Visible}}" />
-      <ItemsControl ItemsSource="{Binding Scan.Entries}">
-        <ItemsControl.ItemTemplate>
-          <DataTemplate>
-            <Grid Margin="0,2">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="90" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <TextBlock Style="{StaticResource Label}" Text="{Binding Label}" />
-              <TextBlock Grid.Column="1" Text="{Binding Text}" />
-            </Grid>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
-    </StackPanel>
-  </controls:HudFrame>
+    <!-- The conversation: who speaks and the line at the left; the choices with their keys, a locked one faint with what it needs,
+         then NEXT while the line waits and LEAVE, at the right. -->
+    <controls:HudFrame VerticalAlignment="Bottom" Height="210" Padding="28,14" Chamfer="14"
+                       Visibility="{Binding Actions.IsTalking, Converter={StaticResource Visible}}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="56" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Style="{StaticResource Title}" Text="{Binding Actions.Dialogue.Speaker}"
+                     Visibility="{Binding Actions.Dialogue.Speaker, Converter={StaticResource Visible}}" />
+          <TextBlock Text="{Binding Actions.Dialogue.Line}" FontSize="21" Margin="0,8,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+        <Rectangle Grid.Column="1" Width="1" Fill="{StaticResource LineBrush}" HorizontalAlignment="Center" />
+        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+          <ItemsControl ItemsSource="{Binding Actions.Dialogue.Choices}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Style="{StaticResource Choice}" Command="{Binding ChooseCommand}" Focusable="False" Padding="12,4" Margin="-14,1,0,1">
+                  <StackPanel Orientation="Horizontal">
+                    <ItemsControl ItemsSource="{Binding Keys}" ItemsPanel="{StaticResource KeyRow}" Focusable="False" VerticalAlignment="Center">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <ContentControl Style="{StaticResource KeyWhileAvailable}" Content="{Binding}" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Style="{StaticResource WhileAvailable}" Text="{Binding Text}" Margin="12,0,0,0" FontSize="19" VerticalAlignment="Center" />
+                    <TextBlock Style="{StaticResource Index}" Text="{Binding LockedReason}" Foreground="{StaticResource HotBrush}"
+                               VerticalAlignment="Center" Margin="14,0,0,0" Visibility="{Binding IsLocked, Converter={StaticResource Visible}}" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Button Style="{StaticResource Choice}" Command="{Binding Actions.Dialogue.AdvanceCommand}" Focusable="False" Padding="12,4" Margin="-14,0,24,0"
+                    Visibility="{Binding Actions.Dialogue.CanAdvance, Converter={StaticResource Visible}}">
+              <ContentControl Content="{Binding Actions.Dialogue.NextHint}" ContentTemplate="{StaticResource QuietHint}" Focusable="False" />
+            </Button>
+            <Button Style="{StaticResource Choice}" Command="{Binding Actions.Dialogue.LeaveCommand}" Focusable="False" Padding="12,4" Margin="-14,0,0,0">
+              <ContentControl Content="{Binding Actions.Dialogue.LeaveHint}" ContentTemplate="{StaticResource QuietHint}" Focusable="False" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </controls:HudFrame>
+  </Grid>
 </Grid>

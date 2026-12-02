@@ -18,9 +18,9 @@ namespace Bleeders.Interface;
 
 /// <summary>
 /// Bleeders' interface over a game: the HUD, the hub over it and the main menu over both (the title's, or the pause menu), with a
-/// frame system that hands the open menu its actions (<see cref="MenuViewModel.Read"/>) and otherwise opens the pause menu with Back
-/// or the hub with Hub, hides the HUD while a menu is open, shows the prompt for what the pointer is over, turns the minimap and
-/// writes the automatic save (<see cref="SaveKeeper"/>).
+/// frame system that hands the open menu its actions (<see cref="MenuViewModel.Read"/>), or the conversation its keys while the
+/// protagonist talks, and otherwise opens the pause menu with Back or the hub with Hub, hides the HUD while a menu is open, follows
+/// what the pointer is over in the HUD and writes the automatic save (<see cref="SaveKeeper"/>).
 /// Start <see cref="InterfaceViews"/> first, and draw <see cref="View"/> with the engine's <c>GameUi</c>.
 /// </summary>
 public sealed class GameInterface : ISystem<GameTime>
@@ -99,14 +99,7 @@ public sealed class GameInterface : ISystem<GameTime>
             hovered = hit.Entity;
         }
 
-        Hud.Scan?.Update();
-        if (Hud.Scan is { IsVisible: true })
-        {
-            hovered = Entity.Null;
-        }
-
-        Hud.Prompt.Update(hovered);
-        Hud.Minimap.Update();
+        Hud.Update(seconds, hovered, !menuOpen);
     }
 
     private void ReadInput()
@@ -123,6 +116,10 @@ public sealed class GameInterface : ISystem<GameTime>
         else if (Hub.IsOpen)
         {
             Hub.Read(_actions);
+        }
+        else if (Hud.Read(_actions))
+        {
+            return;
         }
         else if (_actions.WasPressed(MenuInput.Back))
         {

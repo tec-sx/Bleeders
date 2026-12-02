@@ -21,7 +21,7 @@ public static class MenuInput
 
     public static readonly Tag PreviousPage = new("Input.PreviousPage");
 
-    /// <summary>The first, second and third section of a page.</summary>
+    /// <summary>The first, second and third section of a page, or choice of a conversation.</summary>
     public static readonly Tag First = new("Input.First");
 
     public static readonly Tag Second = new("Input.Second");
@@ -43,12 +43,12 @@ public static class MenuInput
     /// <summary>The context the hub holds while open.</summary>
     public static readonly Tag HubContext = new("Input.Context.Hub");
 
-    /// <summary>The context held while the protagonist talks, where the dialogue's choices take the focus.</summary>
+    /// <summary>The context held while the protagonist talks, where the first to third take the choices, Accept moves on and Back leaves.</summary>
     public static readonly Tag ConversationContext = new("Input.Context.Conversation");
 
     /// <summary>The sections' actions in order.</summary>
     public static IReadOnlyList<Tag> Sections { get; } = [First, Second, Third];
 
-    /// <summary>The contexts in which Navigate and Accept move the focus through the interface.</summary>
-    public static IReadOnlyList<Tag> NavigatedContexts { get; } = [MenuContext, HubContext, ConversationContext];
+    /// <summary>The contexts in which Navigate and Accept move the focus through the interface: the menus' (a conversation reads its keys itself).</summary>
+    public static IReadOnlyList<Tag> NavigatedContexts { get; } = [MenuContext, HubContext];
 }
