@@ -12,4 +12,6 @@ dotnet test --solution Bleeders.slnx
 dotnet run --project Source/Launcher
 ```
 
+Or with the build script, which builds the game and the engine in Debug unless told otherwise: `.\build.ps1 --Release` on Windows, `./build.sh --release` on Linux.
+
 Open `Bleeders.fvproject` in the FlickerVoid editor to edit the game's content: Browse to it in the project picker once, and the picker lists it from then on wherever it is.
