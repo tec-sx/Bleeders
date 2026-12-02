@@ -165,24 +165,6 @@
           ],
           "additionalProperties": false
         },
-        "meshAnimator": {
-          "type": "object",
-          "properties": {
-            "animation": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "time": {
-              "type": "number"
-            },
-            "speed": {
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
         "pointLight": {
           "type": "object",
           "properties": {
@@ -430,79 +412,22 @@
           },
           "additionalProperties": false
         },
-        "vehicle": {
+        "meshAnimator": {
           "type": "object",
           "properties": {
-            "file": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "file"
-          ],
-          "additionalProperties": false
-        },
-        "building": {
-          "type": "object",
-          "properties": {
-            "file": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "file"
-          ],
-          "additionalProperties": false
-        },
-        "prop": {
-          "type": "object",
-          "properties": {
-            "file": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "file"
-          ],
-          "additionalProperties": false
-        },
-        "foliage": {
-          "type": "object",
-          "properties": {
-            "file": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "file"
-          ],
-          "additionalProperties": false
-        },
-        "foliageScatter": {
-          "type": "object",
-          "properties": {
-            "file": {
-              "type": "string"
+            "animation": {
+              "type": [
+                "string",
+                "null"
+              ]
             },
-            "count": {
-              "type": "integer"
-            },
-            "radius": {
+            "time": {
               "type": "number"
             },
-            "seed": {
-              "type": "integer"
-            },
-            "minScale": {
-              "type": "number"
-            },
-            "maxScale": {
+            "speed": {
               "type": "number"
             }
           },
-          "required": [
-            "file"
-          ],
           "additionalProperties": false
         },
         "rigidBody": {
@@ -1248,11 +1173,8 @@
         "musicArea": {
           "type": "object",
           "properties": {
-            "layers": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
+            "asks": {
+              "type": "array"
             }
           }
         },
@@ -1478,6 +1400,81 @@
               "type": "string"
             }
           }
+        },
+        "vehicle": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        },
+        "building": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        },
+        "prop": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        },
+        "foliage": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        },
+        "foliageScatter": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "radius": {
+              "type": "number"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "minScale": {
+              "type": "number"
+            },
+            "maxScale": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
         },
         "protagonist": {
           "type": "object"

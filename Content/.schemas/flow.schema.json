@@ -557,7 +557,7 @@
                             "$type": {
                               "const": "playMusic"
                             },
-                            "cue": {
+                            "music": {
                               "type": "string"
                             }
                           },
@@ -566,21 +566,32 @@
                         {
                           "properties": {
                             "$type": {
-                              "const": "playStinger"
+                              "const": "playMusicShot"
                             },
-                            "file": {
+                            "shot": {
                               "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "askMusic"
                             },
-                            "quantize": {
-                              "enum": [
-                                "None",
-                                "Beat",
-                                "Bar",
-                                "Phrase"
-                              ]
+                            "tag": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "releaseMusic"
                             },
-                            "gain": {
-                              "type": "number"
+                            "tag": {
+                              "type": "string"
                             }
                           },
                           "additionalProperties": false
@@ -1110,7 +1121,7 @@
               "$type": {
                 "const": "playMusic"
               },
-              "cue": {
+              "music": {
                 "type": "string"
               },
               "id": {
@@ -1128,21 +1139,33 @@
           {
             "properties": {
               "$type": {
-                "const": "playStinger"
+                "const": "playMusicShot"
               },
-              "file": {
+              "shot": {
                 "type": "string"
               },
-              "quantize": {
-                "enum": [
-                  "None",
-                  "Beat",
-                  "Bar",
-                  "Phrase"
-                ]
+              "id": {
+                "type": "string"
               },
-              "gain": {
+              "x": {
                 "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "askMusic"
+              },
+              "tag": {
+                "type": "string"
+              },
+              "release": {
+                "type": "boolean"
               },
               "id": {
                 "type": "string"

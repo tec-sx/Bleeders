@@ -8,6 +8,7 @@ using FlickerVoid.Engine.Abilities.Activation;
 using FlickerVoid.Engine.Ai;
 using FlickerVoid.Engine.Ai.Paths;
 using FlickerVoid.Engine.Ai.Senses;
+using FlickerVoid.Engine.Animation;
 using FlickerVoid.Engine.Attributes;
 using FlickerVoid.Engine.Attributes.Checks;
 using FlickerVoid.Engine.Buildings;
@@ -44,7 +45,7 @@ using Bleeders.Gameplay.World.Society.Residents;
 namespace Bleeders.Gameplay;
 
 /// <summary>
-/// Bleeders' gameplay: physics, point and click characters, directed cameras, sound, interaction, attributes and abilities, possessions, quests and knowledge for the protagonist,
+/// Bleeders' gameplay: physics, point and click characters, their animation, directed cameras, sound, interaction, attributes and abilities, possessions, quests and knowledge for the protagonist,
 /// conversations, vehicles built from their files, doors that keys open and lockpicks pick, residents who wander, watch and listen, maps with their markers, and outlines on what the
 /// protagonist can use nearby; the input contexts of conversations and cutscenes and the walk control where input is read, and the
 /// click control, the camera control and the scanner only where there is a window to click in.
@@ -55,6 +56,7 @@ public sealed class GameplayModule : IGameModule
     {
         IPhysicsSystem physics = game.AddPhysics();
         game.AddCharacters();
+        game.AddAnimation();
         CameraDirector cameras = game.AddCameras();
         AudioSystem audio = game.AddAudio();
         game.Events.Handle((in ConversationStartedEvent _) => audio.SetMixState(MixSet.Talking, true));
