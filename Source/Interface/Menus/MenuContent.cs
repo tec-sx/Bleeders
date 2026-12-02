@@ -19,6 +19,9 @@ public abstract class MenuContent : ObservableObject
     /// <summary>Asks the menu showing it a question, such as before writing over a save; set by the menu.</summary>
     public Action<QuestionViewModel>? Ask { get; set; }
 
+    /// <summary>Whether it takes every key for now, such as while it listens for one to bind; the menu then shows only its hints.</summary>
+    public virtual bool TakesKeys => false;
+
     public void Show()
     {
         IsShown = true;

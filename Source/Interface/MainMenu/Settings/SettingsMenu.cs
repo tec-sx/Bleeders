@@ -3,6 +3,7 @@ using System.Globalization;
 using FlickerVoid.Engine.Audio.Sounds;
 using FlickerVoid.Engine.Gameplay.Localization;
 using FlickerVoid.Engine.Graphics.Upscaling;
+using FlickerVoid.Engine.Platform.Input;
 using FlickerVoid.Engine.Platform.Windowing;
 using FlickerVoid.Engine.Rendering.Pipeline;
 using FlickerVoid.Engine.Runtime.Debugging;
@@ -15,9 +16,10 @@ using Bleeders.Interface.Menus;
 namespace Bleeders.Interface.MainMenu.Settings;
 
 /// <summary>
-/// Builds the main menu's SETTINGS page: SYSTEM (GRAPHICS, SOUND, LANGUAGE) over the engine's settings, and GAMEPLAY and CONTROL (KEY
-/// BINDINGS, not open yet, CAMERA and ASSIST) over stand-in rows (<see cref="Samples"/>) until the game has their rules. Rows whose
-/// settings the game lacks, such as the window's in a game without one, are left out, and a part left with none can't be opened.
+/// Builds the main menu's SETTINGS page: SYSTEM (GRAPHICS, SOUND, LANGUAGE) over the engine's settings, GAMEPLAY over stand-in rows
+/// (<see cref="Samples"/>) until the game has their rules, and CONTROL: KEY BINDINGS over the player's bindings, and CAMERA and ASSIST
+/// over stand-ins too. Rows whose settings the game lacks, such as the window's in a game without one, are left out, and a part left
+/// with none can't be opened.
 /// </summary>
 public static class SettingsMenu
 {
@@ -72,11 +74,25 @@ public static class SettingsMenu
         MenuNode language = Part(game, SettingTexts.Language, BuildLanguage(localizer));
         MenuNode system = new(SettingTexts.System, localizer, null, graphics, sound, language);
         MenuNode gameplay = Part(game, SettingTexts.Gameplay, BuildGameplaySamples(localizer));
-        MenuNode keys = new(SettingTexts.KeyBindings, localizer) { IsEnabled = false };
+        MenuNode keys = BuildKeyBindings(game);
         MenuNode camera = Part(game, SettingTexts.Camera, BuildCameraSamples(localizer));
         MenuNode assist = Part(game, SettingTexts.Assist, BuildAssistSamples(localizer));
         MenuNode control = new(SettingTexts.Control, localizer, null, keys, camera, assist);
         return new MenuNode(MenuTexts.SettingsPage, localizer, null, system, gameplay, control);
+    }
+
+    /// <summary>KEY BINDINGS, where the game reads input actions with the player's bindings over its map; it can't be opened elsewhere.</summary>
+    private static MenuNode BuildKeyBindings(Game game)
+    {
+        InputActions? actions = game.Services.GetService<InputActions>();
+        UserBindings? bindings = game.Services.GetService<UserBindings>();
+        if (actions is null || bindings is null)
+        {
+            return new MenuNode(SettingTexts.KeyBindings, game.Localization) { IsEnabled = false };
+        }
+
+        KeyBindingsViewModel content = new(game, actions, bindings);
+        return new MenuNode(SettingTexts.KeyBindings, game.Localization, content) { IsEnabled = content.Rows.Count > 0 };
     }
 
     private static MenuNode Part(Game game, LocalizedText title, List<SettingGroupViewModel> groups)

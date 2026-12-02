@@ -34,6 +34,7 @@ public sealed partial class DialogueBoxViewModel : ObservableObject
         _localizer = localizer;
         _keys = keys;
         localizer.Changed += Refresh;
+        keys.Changed += Refresh;
         events.Handle((in ConversationStartedEvent _) => Refresh());
         events.Handle((in LineStartedEvent _) => Refresh());
         events.Handle((in LineFinishedEvent _) => Refresh());

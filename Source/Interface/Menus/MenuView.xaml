@@ -1,7 +1,7 @@
 <!-- A menu over the game (the hub, the title's and pause menu): the yellow bar of pages with its strips and Close, a word at its left
      (PAUSED), the page shown, and the yellow bottom bar with where the player is and what the keys do; a question asked dims it all
      but the bottom bar. What the pointer moves over takes the focus, and the content shown takes it as the menu opens. Its dark
-     background takes every click. Its data context is a MenuViewModel. -->
+     background takes every click, and a cover takes them all while the content takes every key. Its data context is a MenuViewModel. -->
 <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="clr-namespace:FlickerVoid.Engine.Ui.Xaml;assembly=FlickerVoid.Engine.Ui"
@@ -72,6 +72,8 @@
       </ItemsControl>
     </Grid>
   </Grid>
+  <!-- While the content shown takes every key, as the key bindings do while they listen, a click is heard as a key and acts on nothing. -->
+  <Rectangle Fill="Transparent" Visibility="{Binding TakesKeys, Converter={StaticResource Visible}}" />
   <ContentControl Content="{Binding Question}" ContentTemplate="{StaticResource Question}" Focusable="False"
                   Visibility="{Binding Question, Converter={StaticResource Visible}}" />
 </Grid>

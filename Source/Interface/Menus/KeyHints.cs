@@ -13,6 +13,26 @@ namespace Bleeders.Interface.Menus;
 /// </summary>
 public sealed class KeyHints(InputActions? actions, TextLocalizer localizer)
 {
+    /// <summary>Raised when the keys change, such as when the player binds one, so hints are made again.</summary>
+    public event Action? Changed
+    {
+        add
+        {
+            if (actions is not null)
+            {
+                actions.MapChanged += value;
+            }
+        }
+
+        remove
+        {
+            if (actions is not null)
+            {
+                actions.MapChanged -= value;
+            }
+        }
+    }
+
     /// <summary>A hint for the actions' keys, or null when none of them is bound to a key or button.</summary>
     public KeyHintViewModel? Of(LocalizedText label, params ReadOnlySpan<Tag> actions)
     {

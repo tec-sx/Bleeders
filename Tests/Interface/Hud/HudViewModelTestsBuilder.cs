@@ -238,6 +238,15 @@ internal sealed class HudViewModelTestsBuilder : IDisposable
         Game.Events.Dispatch();
     }
 
+    /// <summary>Puts the key or button on the action in place of its first, as the player's bindings do, and sets the map anew.</summary>
+    public void Bind(Tag action, InputBinding binding)
+    {
+        InputActionDefinition definition = Actions.Map.FindAction(action)!;
+        definition.Bindings[0].Key = binding.Key;
+        definition.Bindings[0].Button = binding.Button;
+        Actions.Map = Actions.Map;
+    }
+
     /// <summary>Presses the key for a frame, read by the HUD as the game's interface reads it, and lets it go.</summary>
     public void Press(Key key, HudViewModel hud)
     {

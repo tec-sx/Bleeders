@@ -86,7 +86,7 @@ public sealed class HudViewTests : IDisposable
         hud.Update(0, _builder.Innkeeper);
         view.Update(_input, 0);
 
-        string[] shown = ["HEALTH", "80", "DRUNK", "THE CELLAR KEY", "Find the cellar key", "Cellar key", "TAKEN", "INNKEEPER", "PERSON", "TALK", "LMB", "HUB"];
+        string[] shown = ["HEALTH", "80", "DRUNK", "THE CELLAR KEY", "Find the cellar key", "Cellar key", "TAKEN", "INNKEEPER", "PERSON", "TALK", "MOUSE LEFT", "HUB"];
         foreach (string text in shown)
         {
             Views.Find<Noesis.TextBlock>(view.Content, block => block.Text == text).IsVisible.Should().BeTrue(text + " shows");

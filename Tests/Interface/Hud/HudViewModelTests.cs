@@ -1,6 +1,7 @@
 using Arch.Core;
 
 using FlickerVoid.Engine.Gameplay.Tags;
+using FlickerVoid.Engine.Platform.Input;
 using FlickerVoid.Engine.Story.Quests;
 using Bleeders.Interface.Hud;
 using Bleeders.Interface.Hud.Character;
@@ -152,9 +153,25 @@ public sealed class HudViewModelTests : IDisposable
         prompt.Kind.Should().Be("PERSON");
         PromptOfferViewModel talk = prompt.Offers.Should().ContainSingle().Subject;
         talk.Name.Should().Be("TALK");
-        talk.Keys.Should().Equal("LMB");
+        talk.Keys.Should().Equal("MOUSE LEFT");
         hud.Actions.HubHint!.Keys.Should().Equal("TAB");
         hud.Actions.HubHint.Label.Should().Be("HUB");
+    }
+
+    [Fact]
+    public void TheHintsShowTheKeysThePlayerBinds()
+    {
+        HudViewModel hud = _builder.Build();
+        hud.Update(0, _builder.Innkeeper);
+
+        _builder.Bind(new Tag("Input.Use"), new InputBinding { Button = MouseButton.Right });
+        _builder.Bind(new Tag("Input.Hub"), new InputBinding { Key = Key.H });
+        _builder.Bind(new Tag("Input.Back"), new InputBinding { Key = Key.Backspace });
+        hud.Update(0, _builder.Innkeeper);
+
+        hud.Actions.HubHint!.Keys.Should().Equal("H");
+        hud.Actions.Dialogue.LeaveHint!.Keys.Should().Equal("BACKSPACE");
+        hud.Actions.Prompt.Offers.Should().ContainSingle().Which.Keys.Should().Equal("MOUSE RIGHT");
     }
 
     [Fact]

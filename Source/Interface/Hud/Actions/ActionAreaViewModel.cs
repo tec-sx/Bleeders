@@ -50,6 +50,7 @@ public sealed partial class ActionAreaViewModel : ObservableObject
             }
         };
         localizer.Changed += RefreshHints;
+        keys.Changed += RefreshHints;
         RefreshHints();
     }
 

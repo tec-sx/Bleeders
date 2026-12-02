@@ -39,6 +39,7 @@ public abstract partial class MenuViewModel : ObservableObject
 
         Root.SelectionChanged += Describe;
         Localizer.Changed += Describe;
+        _keys.Changed += Describe;
     }
 
     /// <summary>The menu itself, whose children are its pages.</summary>
@@ -60,6 +61,10 @@ public abstract partial class MenuViewModel : ObservableObject
     /// <summary>What the keys do here, at the right of the bottom bar.</summary>
     [ObservableProperty]
     public partial IReadOnlyList<KeyHintViewModel> Hints { get; private set; } = [];
+
+    /// <summary>Whether the content shown takes every key now, such as while it listens for one to bind; a cover then takes the clicks.</summary>
+    [ObservableProperty]
+    public partial bool TakesKeys { get; private set; }
 
     /// <summary>Whether the player can close it, with Close or Back: the title's menu can't be.</summary>
     public virtual bool CanClose => true;
@@ -268,6 +273,7 @@ public abstract partial class MenuViewModel : ObservableObject
         Path = path.ToUpperInvariant();
         IEnumerable<KeyHintViewModel?> hints = GetHints();
         Hints = [.. hints.OfType<KeyHintViewModel>()];
+        TakesKeys = Root.Leaf.Content is { TakesKeys: true };
     }
 
     private static IEnumerable<MenuContent> Contents(MenuNode node)
@@ -300,6 +306,11 @@ public abstract partial class MenuViewModel : ObservableObject
             foreach (KeyHintViewModel? hint in content.GetHints(_keys))
             {
                 yield return hint;
+            }
+
+            if (content.TakesKeys)
+            {
+                yield break;
             }
         }
 
