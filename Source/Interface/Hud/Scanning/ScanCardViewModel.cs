@@ -12,8 +12,8 @@ using Bleeders.Gameplay.Protagonist.Resources.Knowledge.Scanning;
 namespace Bleeders.Interface.Hud.Scanning;
 
 /// <summary>
-/// The HUD's scan card while the protagonist is in scan mode: the focused scannable's title and how far its scan has come, then, once
-/// scanned, at most three of its entries the protagonist can see.
+/// What the HUD's bottom shows while the protagonist is in scan mode: the focused scannable's title, in capitals, and how far its scan
+/// has come, then, once scanned, at most three of its entries the protagonist can see.
 /// </summary>
 public sealed partial class ScanCardViewModel(ScannerSystem scanner, World world, TextLocalizer localizer) : ObservableObject
 {
@@ -32,7 +32,7 @@ public sealed partial class ScanCardViewModel(ScannerSystem scanner, World world
     public partial bool HasFocus { get; private set; }
 
     [ObservableProperty]
-    public partial string Title { get; private set; } = InterfaceTexts.ScanMode.Text;
+    public partial string Title { get; private set; } = InterfaceTexts.ScanMode.Text.ToUpperInvariant();
 
     /// <summary>From 0 to 100.</summary>
     [ObservableProperty]
@@ -72,7 +72,8 @@ public sealed partial class ScanCardViewModel(ScannerSystem scanner, World world
         _shown = focus;
         _shownScanned = scanned;
         _shownCulture = culture;
-        Title = FindTitle(focus);
+        string title = FindTitle(focus);
+        Title = title.ToUpperInvariant();
         Entries.Clear();
         if (!scanned)
         {

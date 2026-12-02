@@ -9,6 +9,10 @@
   </PropertyGroup>
   <!-- The engine's build settings: target framework, warnings as errors, and the test libraries for *.Tests projects. -->
   <Import Project="$(FlickerVoidEngine)Directory.Build.props" Condition="Exists('$(FlickerVoidEngine)Directory.Build.props')" />
+  <!-- The game's version, at the bottom right of the title. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
   <Target Name="CheckFlickerVoidEngine">
     <Error Condition="!Exists('$(FlickerVoidEngine)Directory.Build.props')" Text="No FlickerVoid engine at $(FlickerVoidEngine). Set the FLICKERVOID_ENGINE environment variable to the engine repository's folder." />
   </Target>

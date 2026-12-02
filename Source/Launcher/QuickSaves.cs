@@ -36,7 +36,7 @@ public sealed class QuickSaves
 
         if (action.Action == QuickSave)
         {
-            _saves.Save(Slot);
+            _saves.Save(Slot, SaveKind.Quick);
         }
         else if (action.Action == QuickLoad)
         {

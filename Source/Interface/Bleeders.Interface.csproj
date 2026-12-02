@@ -1,16 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Bleeders' interface: the HUD and the hub as Avalonia views over view models of the game's systems, drawn over the scene. -->
+  <!-- Bleeders' interface: the HUD and the hub as XAML views (NoesisGUI) over view models of the game's systems, drawn over the scene. -->
   <PropertyGroup>
     <IsAotCompatible>true</IsAotCompatible>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" />
-    <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
+  <!-- Views, the theme, fonts and images ship inside the assembly, named by their path from the project, as the views name them
+       (/Images/MapGrid.png), so the folder opens as it is in Noesis Studio. -->
   <ItemGroup>
-    <AvaloniaResource Include="Assets/**" />
+    <EmbeddedResource Include="**/*.xaml" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Fonts/**" Exclude="Fonts/**/*.txt" LogicalName="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Images/**" LogicalName="Images/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- Debug builds name the folder the XAML is written in, so development runs read it from there and remake a view as its file is
+       saved (the engine's AssemblyResources); release builds read only the copies inside the assembly. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <AssemblyMetadata Include="XamlSourceFolder" Value="$(MSBuildProjectDirectory)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(FlickerVoidEngine)Source/Engine/Ui/FlickerVoid.Engine.Ui.csproj" />

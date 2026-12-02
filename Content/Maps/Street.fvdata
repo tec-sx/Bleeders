@@ -1,0 +1,11 @@
+{
+  "$schema": "../.schemas/data.schema.json",
+  "type": "map",
+  "id": "Map.Street",
+  "display": { "name": { "key": "Map.Street.Name", "text": "The street", "note": "The name of the street's map, on the map page's card of a marker." } },
+  "layers": [
+    { "name": "Upper", "displayName": { "key": "Map.Street.Upper", "text": "Upper", "note": "The street's upper storeys on its map, in the column of storeys; short." }, "min": [-32, -20], "max": [32, 20], "limitHeight": true, "minHeight": 2.5, "maxHeight": 12 },
+    { "name": "Ground", "displayName": { "key": "Map.Street.Ground", "text": "Ground", "note": "The street and the ground floors on its map, in the column of storeys; short." }, "min": [-32, -20], "max": [32, 20] },
+    { "name": "Cellar", "displayName": { "key": "Map.Street.Cellar", "text": "Cellar", "note": "The cellars under the street on its map, in the column of storeys; short." }, "min": [-32, -20], "max": [32, 20], "limitHeight": true, "minHeight": -6, "maxHeight": -1 }
+  ]
+}

@@ -10,26 +10,50 @@ using FlickerVoid.Engine.Interaction.Interactors;
 using FlickerVoid.Engine.Gameplay.Localization;
 using FlickerVoid.Engine.Runtime.Components;
 using FlickerVoid.Engine.Runtime.Localization;
+using Bleeders.Interface.Menus;
 
 namespace Bleeders.Interface.Hud.Prompts;
 
 /// <summary>
-/// The HUD's interaction prompt: the name and offers of the interactable under the pointer, as the protagonist sees them;
-/// hidden away from interactables and while the protagonist talks.
+/// The HUD's interaction prompt: the name and kind of the interactable under the pointer, in capitals, and up to three of its offers
+/// as the protagonist sees them, each with the keys of its input; hidden away from interactables and while the protagonist talks.
 /// </summary>
-public sealed partial class InteractionPromptViewModel(InteractionSystem interaction, DialogueSystem dialogue, World world, TextLocalizer localizer)
-    : ObservableObject
+public sealed partial class InteractionPromptViewModel : ObservableObject
 {
+    public const int MaxOffers = 3;
+
     private static readonly QueryDescription Protagonists = new QueryDescription().WithAll<Gameplay.Protagonist.Protagonist, Interactor>();
 
+    private readonly InteractionSystem _interaction;
+    private readonly DialogueSystem _dialogue;
+    private readonly World _world;
+    private readonly TextLocalizer _localizer;
+    private readonly KeyHints _keys;
     private Entity _shown = Entity.Null;
     private int _version = -1;
+
+    public InteractionPromptViewModel(InteractionSystem interaction, DialogueSystem dialogue, World world, TextLocalizer localizer, KeyHints keys)
+    {
+        _interaction = interaction;
+        _dialogue = dialogue;
+        _world = world;
+        _localizer = localizer;
+        _keys = keys;
+
+        // The next update lists the offers again with the keys the player bound.
+        keys.Changed += () => _version = -1;
+    }
 
     [ObservableProperty]
     public partial bool IsVisible { get; private set; }
 
+    /// <summary>The interactable's name, else what kind of thing it is, in capitals.</summary>
     [ObservableProperty]
     public partial string Title { get; private set; } = string.Empty;
+
+    /// <summary>What kind of thing a named interactable is (its definition's name: the innkeeper is a Person), in capitals; empty when that is the title.</summary>
+    [ObservableProperty]
+    public partial string Kind { get; private set; } = string.Empty;
 
     public ObservableCollection<PromptOfferViewModel> Offers { get; } = [];
 
@@ -37,8 +61,8 @@ public sealed partial class InteractionPromptViewModel(InteractionSystem interac
     public void Update(Entity hovered)
     {
         Entity protagonist = FindProtagonist();
-        bool show = protagonist != Entity.Null && !dialogue.IsInConversation && hovered != Entity.Null && world.IsAlive(hovered)
-            && world.Has<ActiveInteractable>(hovered);
+        bool show = protagonist != Entity.Null && !_dialogue.IsInConversation && hovered != Entity.Null && _world.IsAlive(hovered)
+            && _world.Has<ActiveInteractable>(hovered);
         if (!show)
         {
             Hide();
@@ -53,14 +77,28 @@ public sealed partial class InteractionPromptViewModel(InteractionSystem interac
 
         _shown = hovered;
         _version = version;
-        Title = FindTitle(hovered);
-        Offers.Clear();
-        IReadOnlyList<OfferView> offers = interaction.GetOffers(protagonist, hovered);
-        foreach (OfferView offer in offers)
+        string kind = FindKind(hovered);
+        string name = FindName(hovered);
+        if (name.Length == 0)
         {
-            string name = localizer.Get(offer.Display.Name);
-            string reason = localizer.Get(offer.LockedReason);
-            Offers.Add(new PromptOfferViewModel(name, offer.CanExecute, reason));
+            name = kind;
+            kind = string.Empty;
+        }
+
+        Title = name.ToUpperInvariant();
+        Kind = kind.ToUpperInvariant();
+        Offers.Clear();
+        IReadOnlyList<OfferView> offers = _interaction.GetOffers(protagonist, hovered);
+        int count = Math.Min(offers.Count, MaxOffers);
+        for (int index = 0; index < count; index++)
+        {
+            OfferView offer = offers[index];
+            string offerName = _localizer.Get(offer.Display.Name);
+            string shownName = offerName.ToUpperInvariant();
+            string reason = _localizer.Get(offer.LockedReason);
+            KeyHintViewModel? hint = _keys.Of(offerName, offer.Input);
+            IReadOnlyList<string> offerKeys = hint?.Keys ?? [];
+            Offers.Add(new PromptOfferViewModel(shownName, offerKeys, offer.CanExecute, reason));
         }
 
         IsVisible = Offers.Count > 0;
@@ -77,9 +115,9 @@ public sealed partial class InteractionPromptViewModel(InteractionSystem interac
     /// <summary>Changes when the interactable's state or uses change, so the prompt follows a door that unlocked or a pickup taken, or the language changes.</summary>
     private int Version(Entity hovered)
     {
-        ActiveInteractable active = world.Get<ActiveInteractable>(hovered);
+        ActiveInteractable active = _world.Get<ActiveInteractable>(hovered);
         HashCode hash = new();
-        hash.Add(localizer.Culture.Value);
+        hash.Add(_localizer.Culture.Value);
         hash.Add(active.State);
         foreach (int uses in active.Uses)
         {
@@ -89,21 +127,26 @@ public sealed partial class InteractionPromptViewModel(InteractionSystem interac
         return hash.ToHashCode();
     }
 
-    private string FindTitle(Entity hovered)
+    private string FindName(Entity hovered)
     {
-        if (world.TryGet(hovered, out EntityName name) && name.Value.Length > 0)
+        if (_world.TryGet(hovered, out EntityName name))
         {
             return name.Value;
         }
 
-        LocalizedText display = world.Get<ActiveInteractable>(hovered).Definition.Display.Name;
-        return localizer.Get(display);
+        return string.Empty;
+    }
+
+    private string FindKind(Entity hovered)
+    {
+        LocalizedText display = _world.Get<ActiveInteractable>(hovered).Definition.Display.Name;
+        return _localizer.Get(display);
     }
 
     private Entity FindProtagonist()
     {
         Entity found = Entity.Null;
-        world.Query(in Protagonists, (Entity entity) =>
+        _world.Query(in Protagonists, (Entity entity) =>
         {
             if (found == Entity.Null)
             {

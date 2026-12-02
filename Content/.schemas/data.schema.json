@@ -195,6 +195,9 @@
             "additionalProperties": false
           }
         },
+        "world": {
+          "type": "string"
+        },
         "$schema": {
           "type": "string"
         },

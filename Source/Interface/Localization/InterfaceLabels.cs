@@ -15,12 +15,6 @@ public sealed class InterfaceLabels : ObservableObject
         localizer.Changed += () => OnPropertyChanged(string.Empty);
     }
 
-    public string Objectives => _localizer.Get(InterfaceTexts.Objectives);
-
-    public string Next => _localizer.Get(InterfaceTexts.Next);
-
-    public string Leave => _localizer.Get(InterfaceTexts.Leave);
-
     public string Scan => _localizer.Get(InterfaceTexts.Scan);
 
     public string Weight => _localizer.Get(InterfaceTexts.Weight);
@@ -29,13 +23,27 @@ public sealed class InterfaceLabels : ObservableObject
 
     public string Use => _localizer.Get(InterfaceTexts.Use);
 
-    public string Attributes => _localizer.Get(InterfaceTexts.Attributes);
+    public string Wear => _localizer.Get(InterfaceTexts.Wear);
+
+    public string TakeOff => _localizer.Get(InterfaceTexts.TakeOff);
+
+    public string Drop => _localizer.Get(InterfaceTexts.Drop);
+
+    public string Chosen => _localizer.Get(InterfaceTexts.Chosen);
+
+    public string ItemWeight => _localizer.Get(InterfaceTexts.ItemWeight);
+
+    public string Worth => _localizer.Get(InterfaceTexts.Worth);
+
+    public string Does => _localizer.Get(InterfaceTexts.Does);
+
+    public string Body => _localizer.Get(InterfaceTexts.Body);
 
     public string Effects => _localizer.Get(InterfaceTexts.Effects);
 
     public string NoEffects => _localizer.Get(InterfaceTexts.NoEffects);
 
-    public string Abilities => _localizer.Get(InterfaceTexts.Abilities);
+    public string CanDo => _localizer.Get(InterfaceTexts.CanDo);
 
     public string NoAbilities => _localizer.Get(InterfaceTexts.NoAbilities);
 
@@ -46,6 +54,12 @@ public sealed class InterfaceLabels : ObservableObject
     public string Finished => _localizer.Get(InterfaceTexts.Finished);
 
     public string NothingFinished => _localizer.Get(InterfaceTexts.NothingFinished);
+
+    public string Tracked => _localizer.Get(InterfaceTexts.Tracked);
+
+    public string Entries => _localizer.Get(InterfaceTexts.Entries);
+
+    public string NothingWritten => _localizer.Get(InterfaceTexts.NothingWritten);
 
     public string Knowledge => _localizer.Get(InterfaceTexts.Knowledge);
 

@@ -1,0 +1,104 @@
+<!-- The abilities' Kinks: the three places for kinks and how many are held, each held kink a card (its picture and stage, its name and
+     what it is, its gain and its price, and what deepens it and how far) and each empty place a faint frame; under them the habits
+     taking hold, a row each with how far they have come. The cards take the focus to be read. A template for the KinksViewModel. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:abilities="clr-namespace:Bleeders.Interface.Hub.Character.Abilities;assembly=Bleeders.Interface"
+                    xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
+  <DataTemplate x:Key="KinkSlot" DataType="{x:Type abilities:KinkSlotViewModel}">
+    <Grid Margin="0,0,36,0">
+      <ContentControl Style="{StaticResource Card}" VerticalAlignment="Top"
+                      Visibility="{Binding IsEmpty, Converter={StaticResource Visible}, ConverterParameter=Not}">
+        <StackPanel>
+          <Grid>
+            <ContentControl Style="{StaticResource PictureIcon}" Width="72" Height="72" HorizontalAlignment="Left"
+                            Content="{Binding Picture, Converter={StaticResource Picture}}" />
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+              <TextBlock Style="{StaticResource Index}" Text="{Binding Stage}" HorizontalAlignment="Right" Foreground="{StaticResource HudMutedBrush}" />
+              <ItemsControl ItemsSource="{Binding Pips}" ItemTemplate="{StaticResource Pip}" ItemsPanel="{StaticResource PipRow}"
+                            HorizontalAlignment="Right" Margin="0,8,0,0" Focusable="False" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Style="{StaticResource Display}" FontSize="34" Text="{Binding Name}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{Binding Description}" Foreground="{StaticResource HudMutedBrush}" Margin="0,6,0,16" Height="50" />
+          <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,0,0,12" />
+          <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Style="{StaticResource LineIcon}" Width="16" Height="16" Content="{StaticResource Line.Plus}"
+                            Foreground="{StaticResource CoolBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,3,0,0" />
+            <TextBlock Grid.Column="1" Text="{Binding Gain}" />
+          </Grid>
+          <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="26" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentControl Style="{StaticResource LineIcon}" Width="16" Height="16" Content="{StaticResource Line.Minus}"
+                            Foreground="{StaticResource HotBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,3,0,0" />
+            <TextBlock Grid.Column="1" Text="{Binding Price}" />
+          </Grid>
+          <Rectangle Height="1" Fill="{StaticResource LineBrush}" Margin="0,14,0,12" />
+          <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.DeepensBy}" />
+          <TextBlock Text="{Binding DeepensBy}" Margin="0,4,0,10" />
+          <ProgressBar Style="{StaticResource AccentMeter}" Height="6" Value="{Binding Progress, Mode=OneWay}" Maximum="1" />
+          <TextBlock Style="{StaticResource Index}" Text="{Binding ProgressText}" HorizontalAlignment="Right" Margin="0,6,0,0" />
+        </StackPanel>
+      </ContentControl>
+      <controls:HudFrame Padding="26,22" Chamfer="16" Fill="Transparent" MinHeight="417"
+                         Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+          <ContentControl Style="{StaticResource LineIcon}" Width="30" Height="30" Content="{StaticResource Line.Plus}"
+                          Foreground="{StaticResource HudFaintBrush}" HorizontalAlignment="Center" />
+          <TextBlock Style="{StaticResource Strong}" Text="{Binding Labels.NoKink}" HorizontalAlignment="Center" Margin="0,12,0,0"
+                     Foreground="{StaticResource HudMutedBrush}" />
+          <TextBlock Style="{StaticResource Small}" Text="{Binding Labels.NoKinkLine}" HorizontalAlignment="Center" Margin="0,4,0,0"
+                     Foreground="{StaticResource HudFaintBrush}" />
+        </StackPanel>
+      </controls:HudFrame>
+    </Grid>
+  </DataTemplate>
+
+  <DataTemplate x:Key="KinkForming" DataType="{x:Type abilities:KinkFormingViewModel}">
+    <controls:HudFrame Padding="20,14" Chamfer="12" Fill="Transparent" Margin="0,0,36,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ContentControl Style="{StaticResource PictureIcon}" Width="44" Height="44" Margin="0,0,16,0" Foreground="{StaticResource HudMutedBrush}"
+                        Content="{Binding Picture, Converter={StaticResource Picture}}" />
+        <StackPanel Grid.Column="1">
+          <Grid>
+            <TextBlock Style="{StaticResource Strong}" Text="{Binding Name}" />
+            <TextBlock Style="{StaticResource Index}" Text="{Binding ProgressText}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+          </Grid>
+          <TextBlock Style="{StaticResource Small}" Text="{Binding Habit}" Margin="0,2,0,8" />
+          <ProgressBar Style="{StaticResource AccentMeter}" Value="{Binding Progress, Mode=OneWay}" Maximum="1" />
+        </StackPanel>
+      </Grid>
+    </controls:HudFrame>
+  </DataTemplate>
+
+  <ItemsPanelTemplate x:Key="ThreeAcross">
+    <UniformGrid Rows="1" Columns="3" />
+  </ItemsPanelTemplate>
+
+  <DataTemplate DataType="{x:Type abilities:KinksViewModel}">
+    <StackPanel>
+      <Grid Margin="0,0,0,6">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Abilities.Yours}" />
+        <TextBlock Style="{StaticResource Index}" Text="{Binding Held}" HorizontalAlignment="Right" />
+      </Grid>
+      <ItemsControl ItemsSource="{Binding Slots}" ItemTemplate="{StaticResource KinkSlot}" ItemsPanel="{StaticResource ThreeAcross}"
+                    Margin="0,0,-36,0" Focusable="False" />
+      <StackPanel Visibility="{Binding Forming.Count, Converter={StaticResource Visible}}">
+        <TextBlock Style="{StaticResource Label}" Text="{Binding Abilities.TakingHold}" Margin="0,30,0,6" />
+        <ItemsControl ItemsSource="{Binding Forming}" ItemTemplate="{StaticResource KinkForming}" ItemsPanel="{StaticResource ThreeAcross}"
+                      Margin="0,0,-36,0" Focusable="False" />
+      </StackPanel>
+    </StackPanel>
+  </DataTemplate>
+</ResourceDictionary>

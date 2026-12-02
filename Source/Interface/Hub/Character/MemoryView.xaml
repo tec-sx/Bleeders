@@ -1,0 +1,32 @@
+<!-- The character's Memory: the topics the protagonist knows, each a card with what it knows of it, six to a page over the page's
+     arrows. A template for the MemoryViewModel. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:character="clr-namespace:Bleeders.Interface.Hub.Character;assembly=Bleeders.Interface"
+                    xmlns:journal="clr-namespace:Bleeders.Interface.Hub.Journal;assembly=Bleeders.Interface"
+                    xmlns:controls="clr-namespace:Bleeders.Interface.Controls;assembly=Bleeders.Interface">
+  <DataTemplate x:Key="MemoryTopic" DataType="{x:Type journal:JournalEntryViewModel}">
+    <controls:HudFrame Padding="20,16" Chamfer="12" Fill="Transparent" Margin="0,0,24,24" MinHeight="120"
+                       Visibility="{Binding IsShown, Converter={StaticResource Visible}}">
+      <StackPanel>
+        <TextBlock Style="{StaticResource Strong}" Text="{Binding Name}" />
+        <TextBlock Text="{Binding Description}" Foreground="{StaticResource HudMutedBrush}" Margin="0,6,0,0"
+                   Visibility="{Binding Description, Converter={StaticResource Visible}}" />
+      </StackPanel>
+    </controls:HudFrame>
+  </DataTemplate>
+
+  <ItemsPanelTemplate x:Key="MemoryGrid">
+    <UniformGrid Rows="2" Columns="3" />
+  </ItemsPanelTemplate>
+
+  <DataTemplate DataType="{x:Type character:MemoryViewModel}">
+    <StackPanel VerticalAlignment="Top">
+      <TextBlock Style="{StaticResource Label}" Text="{Binding Labels.Knowledge}" Margin="0,0,0,6" />
+      <TextBlock Style="{StaticResource Muted}" Text="{Binding Labels.NothingLearned}" Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}" />
+      <ItemsControl ItemsSource="{Binding Knowledge}" ItemTemplate="{StaticResource MemoryTopic}" ItemsPanel="{StaticResource MemoryGrid}"
+                    Margin="0,0,-24,0" Focusable="False" />
+      <ContentControl Content="{Binding Pages}" ContentTemplate="{StaticResource Pager}" Focusable="False" />
+    </StackPanel>
+  </DataTemplate>
+</ResourceDictionary>
