@@ -404,6 +404,10 @@
                 "type": "object",
                 "additionalProperties": false
               },
+              "instancedSkin": {
+                "type": "object",
+                "additionalProperties": false
+              },
               "doorway": {
                 "type": "object",
                 "properties": {
@@ -422,6 +426,76 @@
                     },
                     "minItems": 3,
                     "maxItems": 3
+                  }
+                },
+                "additionalProperties": false
+              },
+              "animator": {
+                "type": "object",
+                "properties": {
+                  "setup": {
+                    "type": "string"
+                  },
+                  "skeleton": {
+                    "type": "string"
+                  },
+                  "plays": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "fade": {
+                    "type": "number"
+                  },
+                  "speed": {
+                    "type": "number"
+                  },
+                  "measureMotion": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "animationParameters": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number"
+                    }
+                  },
+                  "tags": {
+                    "type": "array"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "socketAttachment": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "socket": {
+                    "type": "string"
+                  },
+                  "offset": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "rotation": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
                   }
                 },
                 "additionalProperties": false
@@ -894,6 +968,9 @@
                 "type": "object",
                 "properties": {
                   "speed": {
+                    "type": "number"
+                  },
+                  "runSpeed": {
                     "type": "number"
                   },
                   "turnSpeed": {

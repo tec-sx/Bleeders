@@ -18,13 +18,15 @@ using Bleeders.Gameplay.Protagonist.Control;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
+using Silk.NET.Input;
 using Silk.NET.Maths;
 
 namespace Bleeders.Gameplay.Tests.Protagonist.Control;
 
 /// <summary>
 /// Builds a playing game with Bleeders' gameplay in a 100 by 100 pixel window, data files in a temporary content folder, and a
-/// camera looking straight down that clicks land under; the mouse stays in the window's centre.
+/// camera looking straight down that clicks land under; the mouse stays in the window's centre, and Shift, bound to
+/// <see cref="WalkControlSystem.Run"/>, is held down on request.
 /// </summary>
 internal sealed class ClickControlSystemTestsBuilder : IDisposable
 {
@@ -38,6 +40,7 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         """;
 
     private readonly string _folder;
+    private readonly HashSet<Key> _down = [];
     private DataAssets? _data;
 
     public ClickControlSystemTestsBuilder()
@@ -65,8 +68,11 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         window.Size.Returns(new Vector2D<int>(100, 100));
         IInputState input = Substitute.For<IInputState>();
         input.MousePosition.Returns(new Vector2(50, 50));
+        input.IsDown(Arg.Any<Key>()).Returns(call => _down.Contains(call.Arg<Key>()));
         Game.Services.AddService(window);
         Game.Services.AddService(input);
+        InputActions actions = Game.AddInputActions(input);
+        actions.Map = CreateMap();
         ContentManager content = new(_folder);
         _data = new DataAssets(content, Game.Data);
         Game.Services.AddService(_data);
@@ -99,6 +105,8 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         Game.Events.Dispatch();
     }
 
+    public void Hold(Key key) => _down.Add(key);
+
     public void Run(float seconds)
     {
         int steps = (int)MathF.Ceiling(seconds * 60);
@@ -113,5 +121,14 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         Game.Dispose();
         _data?.Dispose();
         Directory.Delete(_folder, recursive: true);
+    }
+
+    private static InputMap CreateMap()
+    {
+        InputActionDefinition run = new() { Id = WalkControlSystem.Run };
+        run.Bindings.Add(new InputBinding { Key = Key.ShiftLeft });
+        InputMap map = new();
+        map.Actions.Add(run);
+        return map;
     }
 }

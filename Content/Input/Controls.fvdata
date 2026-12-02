@@ -5,6 +5,7 @@
     { "id": "Input.Use", "bindings": [ { "button": "Left" } ] },
     { "id": "Input.Move", "bindings": [
       { "key": "W", "value": [0, 1] }, { "key": "A", "value": [-1, 0] }, { "key": "S", "value": [0, -1] }, { "key": "D", "value": [1, 0] } ] },
+    { "id": "Input.Run", "bindings": [ { "key": "ShiftLeft" } ] },
     { "id": "Input.Hub", "bindings": [ { "key": "Tab" } ] },
     { "id": "Input.NextPage", "bindings": [ { "key": "E" } ] },
     { "id": "Input.PreviousPage", "bindings": [ { "key": "Q" } ] },
@@ -28,7 +29,7 @@
   ],
   "contexts": [
     { "id": "Input.Context.World", "actions": [
-      "Input.Use", "Input.Move", "Input.Hub", "Input.ScanMode", "Input.Scan", "Input.QuickSave", "Input.QuickLoad", "Input.Back", "Input.Drive",
+      "Input.Use", "Input.Move", "Input.Run", "Input.Hub", "Input.ScanMode", "Input.Scan", "Input.QuickSave", "Input.QuickLoad", "Input.Back", "Input.Drive",
       "Input.HandBrake" ] },
     { "id": "Input.Context.Conversation", "actions": [ "Input.Back", "Input.Accept", "Input.First", "Input.Second", "Input.Third" ] },
     { "id": "Input.Context.Hub", "actions": [

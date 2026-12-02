@@ -21,6 +21,7 @@ public static class BindingActions
     {
         [ClickControlSystem.Use] = BindingTexts.Use,
         [WalkControlSystem.Move] = BindingTexts.Move,
+        [WalkControlSystem.Run] = BindingTexts.Run,
         [ScannerSystem.ScanMode] = BindingTexts.ScanMode,
         [ScannerSystem.Scan] = BindingTexts.Scan,
         [DriveControlSystem.Drive] = BindingTexts.Drive,
@@ -44,7 +45,7 @@ public static class BindingActions
     public static IReadOnlyList<BindingGroup> Groups { get; } =
     [
         new(BindingTexts.World,
-            [ClickControlSystem.Use, WalkControlSystem.Move, ScannerSystem.ScanMode, ScannerSystem.Scan, DriveControlSystem.Drive, DriveControlSystem.HandBrake]),
+            [ClickControlSystem.Use, WalkControlSystem.Move, WalkControlSystem.Run, ScannerSystem.ScanMode, ScannerSystem.Scan, DriveControlSystem.Drive, DriveControlSystem.HandBrake]),
         new(BindingTexts.Menus, [MenuInput.Hub, MenuInput.NextPage, MenuInput.PreviousPage, MenuInput.Back]),
         new(BindingTexts.Game, [CameraControlSystem.Skip, QuickSave, QuickLoad]),
     ];

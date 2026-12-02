@@ -18,16 +18,21 @@ using World = Arch.Core.World;
 
 /// <summary>
 /// Walks the protagonist with <see cref="Move"/> (W, A, S and D) each frame, relative to the camera: up on the screen walks away
-/// from it. Steering only changes when the keys do, so a click's walk goes on until a key is pressed; talking stands it still, and while it drives the keys are the vehicle's.
+/// from it, and it runs while <see cref="Run"/> (Shift) is held. Steering only changes when the keys do, so a click's walk goes on
+/// until a key is pressed; talking stands it still, and while it drives the keys are the vehicle's.
 /// </summary>
 public sealed class WalkControlSystem : BaseSystem<World, GameTime>
 {
     public static readonly Tag Move = new("Input.Move");
 
+    /// <summary>Held, the protagonist runs where the keys or a click send it.</summary>
+    public static readonly Tag Run = new("Input.Run");
+
     private readonly EventBus _events;
     private readonly InputActions _actions;
     private readonly DialogueSystem _dialogue;
     private Vector3 _steering;
+    private bool _running;
 
     public WalkControlSystem(World world, EventBus events, InputActions actions, DialogueSystem dialogue)
         : base(world)
@@ -42,6 +47,7 @@ public sealed class WalkControlSystem : BaseSystem<World, GameTime>
         if (Player.TryFind(World, out Player driver) && World.Has<Driving>(driver.Entity))
         {
             _steering = Vector3.Zero;
+            _running = false;
             return;
         }
 
@@ -52,20 +58,23 @@ public sealed class WalkControlSystem : BaseSystem<World, GameTime>
         }
 
         Vector3 direction = Vector3.Zero;
+        bool run = false;
         if (value != Vector2.Zero && TryFindCamera(out Quaternion camera))
         {
             direction = ToGround(value, camera);
+            run = _actions.IsDown(Run);
         }
 
-        if (direction == _steering)
+        if (direction == _steering && run == _running)
         {
             return;
         }
 
         _steering = direction;
+        _running = run;
         if (Player.TryFind(World, out Player player))
         {
-            _events.Send(new SteerCommand(player.Entity, direction));
+            _events.Send(new SteerCommand(player.Entity, direction, run));
         }
     }
 

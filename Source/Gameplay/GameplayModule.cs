@@ -101,16 +101,16 @@ public sealed class GameplayModule : IGameModule
 
         IGameWindow? window = game.Services.GetService<IGameWindow>();
         IInputState? input = game.Services.GetService<IInputState>();
+        InputActions? actions = game.Services.GetService<InputActions>();
         if (window is not null && input is not null)
         {
             CutawaySystem cutaways = game.Services.GetService<CutawaySystem>()!;
             PointerPicker picker = new(game.World, input, window, physics, cutaways);
             game.Services.AddService(picker);
-            _ = new ClickControlSystem(game.World, game.Events, picker, dialogue);
+            _ = new ClickControlSystem(game.World, game.Events, picker, dialogue, actions);
             AddScanner(game, physics, picker);
         }
 
-        InputActions? actions = game.Services.GetService<InputActions>();
         if (actions is not null)
         {
             InputContextSystem contexts = new(game.World, actions, dialogue, cameras);
