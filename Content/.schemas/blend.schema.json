@@ -20,6 +20,18 @@
               "Turn",
               "Slope"
             ]
+          },
+          "minimum": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maximum": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "additionalProperties": false
@@ -41,6 +53,9 @@
                 "null"
               ]
             }
+          },
+          "rate": {
+            "type": "number"
           }
         },
         "additionalProperties": false
@@ -57,6 +72,33 @@
           "type": "integer"
         }
       }
+    },
+    "grid": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "integer"
+      }
+    },
+    "sync": {
+      "enum": [
+        "Time",
+        "Phase",
+        "None"
+      ]
+    },
+    "phases": {
+      "type": "string"
+    },
+    "rootMotion": {
+      "enum": [
+        "Mover",
+        "Animation",
+        "None",
+        null
+      ]
     }
   },
   "additionalProperties": false

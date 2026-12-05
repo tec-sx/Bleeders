@@ -627,6 +627,58 @@
                         {
                           "properties": {
                             "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
                               "const": "interactorTags"
                             },
                             "required": {
@@ -1216,6 +1268,58 @@
                         {
                           "properties": {
                             "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
                               "const": "interactorTags"
                             },
                             "required": {
@@ -1489,6 +1593,23 @@
                             },
                             "value": {
                               "type": "integer"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "playTimeline"
+                            },
+                            "timeline": {
+                              "type": "string"
+                            },
+                            "player": {
+                              "type": "string"
+                            },
+                            "target": {
+                              "type": "string"
                             }
                           },
                           "additionalProperties": false
@@ -2268,6 +2389,58 @@
                         {
                           "properties": {
                             "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
                               "const": "interactorTags"
                             },
                             "required": {
@@ -2724,6 +2897,58 @@
                   {
                     "properties": {
                       "$type": {
+                        "const": "parameter"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "enum": [
+                          "Equal",
+                          "NotEqual",
+                          "Greater",
+                          "GreaterOrEqual",
+                          "Less",
+                          "LessOrEqual"
+                        ]
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "animationTag"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "stateDone"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
                         "const": "interactorTags"
                       },
                       "required": {
@@ -3022,6 +3247,23 @@
                       },
                       "value": {
                         "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "playTimeline"
+                      },
+                      "timeline": {
+                        "type": "string"
+                      },
+                      "player": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -3865,6 +4107,58 @@
                             {
                               "properties": {
                                 "$type": {
+                                  "const": "parameter"
+                                },
+                                "parameter": {
+                                  "type": "string"
+                                },
+                                "compare": {
+                                  "enum": [
+                                    "Equal",
+                                    "NotEqual",
+                                    "Greater",
+                                    "GreaterOrEqual",
+                                    "Less",
+                                    "LessOrEqual"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "invert": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "animationTag"
+                                },
+                                "tag": {
+                                  "type": "string"
+                                },
+                                "invert": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "stateDone"
+                                },
+                                "invert": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
                                   "const": "interactorTags"
                                 },
                                 "required": {
@@ -4138,6 +4432,23 @@
                                 },
                                 "value": {
                                   "type": "integer"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playTimeline"
+                                },
+                                "timeline": {
+                                  "type": "string"
+                                },
+                                "player": {
+                                  "type": "string"
+                                },
+                                "target": {
+                                  "type": "string"
                                 }
                               },
                               "additionalProperties": false
@@ -4826,6 +5137,58 @@
                         {
                           "properties": {
                             "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
                               "const": "interactorTags"
                             },
                             "required": {
@@ -5253,6 +5616,58 @@
                   {
                     "properties": {
                       "$type": {
+                        "const": "parameter"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "enum": [
+                          "Equal",
+                          "NotEqual",
+                          "Greater",
+                          "GreaterOrEqual",
+                          "Less",
+                          "LessOrEqual"
+                        ]
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "animationTag"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "stateDone"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
                         "const": "interactorTags"
                       },
                       "required": {
@@ -5631,6 +6046,23 @@
                       },
                       "value": {
                         "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "playTimeline"
+                      },
+                      "timeline": {
+                        "type": "string"
+                      },
+                      "player": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -6172,6 +6604,23 @@
                       },
                       "value": {
                         "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "playTimeline"
+                      },
+                      "timeline": {
+                        "type": "string"
+                      },
+                      "player": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -6753,6 +7202,58 @@
                   {
                     "properties": {
                       "$type": {
+                        "const": "parameter"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "enum": [
+                          "Equal",
+                          "NotEqual",
+                          "Greater",
+                          "GreaterOrEqual",
+                          "Less",
+                          "LessOrEqual"
+                        ]
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "animationTag"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "stateDone"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
                         "const": "interactorTags"
                       },
                       "required": {
@@ -7090,6 +7591,23 @@
                       },
                       "value": {
                         "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "playTimeline"
+                      },
+                      "timeline": {
+                        "type": "string"
+                      },
+                      "player": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -7668,6 +8186,58 @@
                   {
                     "properties": {
                       "$type": {
+                        "const": "parameter"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "enum": [
+                          "Equal",
+                          "NotEqual",
+                          "Greater",
+                          "GreaterOrEqual",
+                          "Less",
+                          "LessOrEqual"
+                        ]
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "animationTag"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "stateDone"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
                         "const": "interactorTags"
                       },
                       "required": {
@@ -8154,6 +8724,58 @@
                   {
                     "properties": {
                       "$type": {
+                        "const": "parameter"
+                      },
+                      "parameter": {
+                        "type": "string"
+                      },
+                      "compare": {
+                        "enum": [
+                          "Equal",
+                          "NotEqual",
+                          "Greater",
+                          "GreaterOrEqual",
+                          "Less",
+                          "LessOrEqual"
+                        ]
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "animationTag"
+                      },
+                      "tag": {
+                        "type": "string"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "stateDone"
+                      },
+                      "invert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
                         "const": "interactorTags"
                       },
                       "required": {
@@ -8491,6 +9113,23 @@
                                 },
                                 "value": {
                                   "type": "integer"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playTimeline"
+                                },
+                                "timeline": {
+                                  "type": "string"
+                                },
+                                "player": {
+                                  "type": "string"
+                                },
+                                "target": {
+                                  "type": "string"
                                 }
                               },
                               "additionalProperties": false

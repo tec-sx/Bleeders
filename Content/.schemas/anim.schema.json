@@ -475,6 +475,575 @@
               }
             },
             "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "limbIk"
+              },
+              "limb": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "look"
+              },
+              "target": {
+                "type": "string"
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "letGo": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "feet"
+              },
+              "plantHeight": {
+                "type": "number"
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "maxStep": {
+                "type": "number"
+              },
+              "lockDrift": {
+                "type": "number"
+              },
+              "alignHeight": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "jiggle"
+              },
+              "chain": {
+                "type": "string"
+              },
+              "resetDistance": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "impulse"
+              },
+              "frequency": {
+                "type": "number"
+              },
+              "decay": {
+                "type": "number"
+              },
+              "angle": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "warp"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "strideWarp"
+              },
+              "speed": {
+                "type": "number"
+              },
+              "authoredSpeed": {
+                "type": "number"
+              },
+              "minRatio": {
+                "type": "number"
+              },
+              "maxRatio": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "orientationWarp"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "direction": {
+                "type": "number"
+              },
+              "maxAngle": {
+                "type": "number"
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "pelvis": {
+                "type": "string"
+              },
+              "spine": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "lean"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "joints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxAngle": {
+                "type": "number"
+              },
+              "steer": {
+                "type": "number"
+              },
+              "slope": {
+                "type": "number"
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "locomotionStyle"
+              },
+              "pelvis": {
+                "type": "string"
+              },
+              "spine": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "leftArm": {
+                "type": "string"
+              },
+              "rightArm": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "phaseOffset": {
+                "type": "number"
+              },
+              "styles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tag": {
+                      "type": "string"
+                    },
+                    "style": {
+                      "type": "object",
+                      "properties": {
+                        "preset": {
+                          "type": "string"
+                        },
+                        "values": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "hipSwing": {
+                              "type": "number"
+                            },
+                            "hipLateral": {
+                              "type": "number"
+                            },
+                            "hipBob": {
+                              "type": "number"
+                            },
+                            "spineCompensation": {
+                              "type": "number"
+                            },
+                            "spineLean": {
+                              "type": "number"
+                            },
+                            "armSwing": {
+                              "type": "number"
+                            },
+                            "armStiffness": {
+                              "type": "number"
+                            },
+                            "armAsymmetry": {
+                              "type": "number"
+                            },
+                            "stepWidth": {
+                              "type": "number"
+                            },
+                            "minStepSeparation": {
+                              "type": "number"
+                            },
+                            "legStiffness": {
+                              "type": "number"
+                            },
+                            "randomness": {
+                              "type": "number"
+                            },
+                            "energy": {
+                              "type": "number"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "blendTime": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "twist"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "joints": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "axis": {
+                      "type": "string"
+                    },
+                    "joint": {
+                      "type": "string"
+                    },
+                    "share": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "slopeWarp"
+              },
+              "maxAngle": {
+                "type": "number"
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
+                "const": "steeringWarp"
+              },
+              "maxAngle": {
+                "type": "number"
+              },
+              "minSpeed": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "mask": {
+                "type": "string"
+              },
+              "farthestLod": {
+                "type": "integer"
+              },
+              "skipOffScreen": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
           }
         ]
       }
@@ -495,6 +1064,1333 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "default": {
+            "type": "number"
+          },
+          "binding": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "remap": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "to": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "clamp": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "curve": {
+                "type": "array"
+              },
+              "smoothing": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "machines": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "states": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "motion": {
+                  "type": "string"
+                },
+                "plays": {
+                  "type": "string"
+                },
+                "blendIn": {
+                  "type": "number"
+                },
+                "whenBusy": {
+                  "enum": [
+                    "Interrupt",
+                    "Queue"
+                  ]
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "groups": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "$type"
+                    ],
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "fact"
+                          },
+                          "fact": {
+                            "type": "string"
+                          },
+                          "compare": {
+                            "enum": [
+                              "Equal",
+                              "NotEqual",
+                              "Greater",
+                              "GreaterOrEqual",
+                              "Less",
+                              "LessOrEqual",
+                              "Defined",
+                              "Undefined"
+                            ]
+                          },
+                          "value": {
+                            "type": "integer"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "group"
+                          },
+                          "set": {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "enum": [
+                                  "All",
+                                  "Any"
+                                ]
+                              },
+                              "conditions": {
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/properties/machines/additionalProperties/properties/transitions/items/properties/conditions/items"
+                                }
+                              },
+                              "failurePresentation": {
+                                "enum": [
+                                  "Hidden",
+                                  "ShowLocked",
+                                  "ShowLockedWithReason"
+                                ]
+                              },
+                              "failureReason": {
+                                "type": "object",
+                                "properties": {
+                                  "key": {
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "note": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "parameter"
+                          },
+                          "parameter": {
+                            "type": "string"
+                          },
+                          "compare": {
+                            "enum": [
+                              "Equal",
+                              "NotEqual",
+                              "Greater",
+                              "GreaterOrEqual",
+                              "Less",
+                              "LessOrEqual"
+                            ]
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "animationTag"
+                          },
+                          "tag": {
+                            "type": "string"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "stateDone"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "interactorTags"
+                          },
+                          "required": {
+                            "type": "array"
+                          },
+                          "requireAll": {
+                            "type": "boolean"
+                          },
+                          "blocked": {
+                            "type": "array"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "locked"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "attribute"
+                          },
+                          "attribute": {
+                            "type": "string"
+                          },
+                          "compare": {
+                            "enum": [
+                              "Equal",
+                              "NotEqual",
+                              "Greater",
+                              "GreaterOrEqual",
+                              "Less",
+                              "LessOrEqual"
+                            ]
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "passiveCheck"
+                          },
+                          "definition": {
+                            "type": "string"
+                          },
+                          "difficulty": {
+                            "type": "integer"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "canActivateAbility"
+                          },
+                          "ability": {
+                            "type": "string"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "isWearing"
+                          },
+                          "item": {
+                            "type": "string"
+                          },
+                          "grantedTag": {
+                            "type": "string"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "hasItem"
+                          },
+                          "item": {
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "type": "integer"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "hasItemWithTag"
+                          },
+                          "tag": {
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "type": "integer"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "hasMoney"
+                          },
+                          "amount": {
+                            "type": "integer"
+                          },
+                          "subject": {
+                            "enum": [
+                              "Instigator",
+                              "Target"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "questState"
+                          },
+                          "quest": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "enum": [
+                              "NotStarted",
+                              "Active",
+                              "Completed",
+                              "Failed"
+                            ]
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "knows"
+                          },
+                          "knowledge": {
+                            "type": "string"
+                          },
+                          "invert": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "heldFor": {
+                  "type": "number"
+                },
+                "blend": {
+                  "type": "number"
+                },
+                "curve": {
+                  "enum": [
+                    "Ease",
+                    "Linear"
+                  ]
+                },
+                "sync": {
+                  "enum": [
+                    "None",
+                    "Phase"
+                  ]
+                },
+                "priority": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/comments/items"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "timelines": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "Player",
+                    "Target",
+                    "Named",
+                    "Given"
+                  ]
+                },
+                "entity": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "binding": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "Play",
+                    "Warp",
+                    "Look",
+                    "Reach",
+                    "Attach",
+                    "Sound",
+                    "Events"
+                  ]
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "clips": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "$type"
+                    ],
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "play"
+                          },
+                          "plays": {
+                            "type": "string"
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "warp"
+                          },
+                          "joint": {
+                            "type": "string"
+                          },
+                          "target": {
+                            "type": "object",
+                            "properties": {
+                              "binding": {
+                                "type": "string"
+                              },
+                              "place": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "channels": {
+                            "enum": [
+                              "Position",
+                              "Both",
+                              "Rotation"
+                            ]
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "look"
+                          },
+                          "target": {
+                            "type": "object",
+                            "properties": {
+                              "binding": {
+                                "type": "string"
+                              },
+                              "place": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "reach"
+                          },
+                          "limb": {
+                            "type": "string"
+                          },
+                          "target": {
+                            "type": "object",
+                            "properties": {
+                              "binding": {
+                                "type": "string"
+                              },
+                              "place": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "attach"
+                          },
+                          "item": {
+                            "type": "string"
+                          },
+                          "socket": {
+                            "type": "string"
+                          },
+                          "offset": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "rotation": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 4,
+                            "maxItems": 4
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "properties": {
+                          "$type": {
+                            "const": "sound"
+                          },
+                          "sound": {
+                            "type": "string"
+                          },
+                          "start": {
+                            "type": "number"
+                          },
+                          "length": {
+                            "type": "number"
+                          },
+                          "blendIn": {
+                            "type": "number"
+                          },
+                          "blendOut": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "enum": [
+                              "Ease",
+                              "Linear"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "time": {
+                        "type": "number"
+                      },
+                      "effects": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "$type"
+                          ],
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "fact"
+                                },
+                                "fact": {
+                                  "type": "string"
+                                },
+                                "write": {
+                                  "enum": [
+                                    "Set",
+                                    "Add",
+                                    "Remove"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "integer"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playTimeline"
+                                },
+                                "timeline": {
+                                  "type": "string"
+                                },
+                                "player": {
+                                  "type": "string"
+                                },
+                                "target": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "travel"
+                                },
+                                "scene": {
+                                  "type": "string"
+                                },
+                                "entry": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "cutToShot"
+                                },
+                                "shot": {
+                                  "type": "string"
+                                },
+                                "mode": {
+                                  "enum": [
+                                    "Switch",
+                                    "Push",
+                                    "Return"
+                                  ]
+                                },
+                                "transition": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "Cut",
+                                        "CrossFade",
+                                        "Fade",
+                                        "Blend"
+                                      ]
+                                    },
+                                    "duration": {
+                                      "type": "number"
+                                    },
+                                    "inDuration": {
+                                      "type": "number"
+                                    },
+                                    "color": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "number"
+                                      },
+                                      "minItems": 3,
+                                      "maxItems": 3
+                                    },
+                                    "ease": {
+                                      "enum": [
+                                        "Linear",
+                                        "EaseIn",
+                                        "EaseOut",
+                                        "EaseInOut"
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playShot"
+                                },
+                                "shot": {
+                                  "type": "string"
+                                },
+                                "toKey": {
+                                  "type": "integer"
+                                },
+                                "layers": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "shakeCamera"
+                                },
+                                "strength": {
+                                  "type": "number"
+                                },
+                                "duration": {
+                                  "type": "number"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playSound"
+                                },
+                                "sound": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playMusic"
+                                },
+                                "music": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "playMusicShot"
+                                },
+                                "shot": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "askMusic"
+                                },
+                                "tag": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "releaseMusic"
+                                },
+                                "tag": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "modifyAttribute"
+                                },
+                                "attribute": {
+                                  "type": "string"
+                                },
+                                "delta": {
+                                  "type": "number"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "setAttribute"
+                                },
+                                "attribute": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "applyModifier"
+                                },
+                                "modifier": {
+                                  "type": "string"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "removeModifier"
+                                },
+                                "modifier": {
+                                  "type": "string"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "activateAbility"
+                                },
+                                "ability": {
+                                  "type": "string"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "giveLoot"
+                                },
+                                "table": {
+                                  "type": "string"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "giveItem"
+                                },
+                                "item": {
+                                  "type": "string"
+                                },
+                                "quantity": {
+                                  "type": "integer"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                },
+                                "equip": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "takeItem"
+                                },
+                                "item": {
+                                  "type": "string"
+                                },
+                                "quantity": {
+                                  "type": "integer"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "giveMoney"
+                                },
+                                "amount": {
+                                  "type": "integer"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "takeMoney"
+                                },
+                                "amount": {
+                                  "type": "integer"
+                                },
+                                "subject": {
+                                  "enum": [
+                                    "Instigator",
+                                    "Target"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "pickUp"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "useInPlace"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "setQuestState"
+                                },
+                                "quest": {
+                                  "type": "string"
+                                },
+                                "state": {
+                                  "enum": [
+                                    "NotStarted",
+                                    "Active",
+                                    "Completed",
+                                    "Failed"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "learn"
+                                },
+                                "knowledge": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "startConversation"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "motion": {
+            "type": "string"
+          },
+          "atEnd": {
+            "enum": [
+              "Return",
+              "Hold"
+            ]
+          },
+          "canBeCut": {
+            "type": "boolean"
+          },
+          "cutUntil": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "previewMotions": {
+      "type": "array",
+      "items": {
+        "type": "string"
       }
     }
   },

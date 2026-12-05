@@ -1,0 +1,22 @@
+{
+  "$schema": "../.schemas/character.schema.json",
+  "$format": 1,
+  "setup": "Animations/Fox/Fox.fvanim",
+  "motions": [ "Animations/Fox/Fox.fvmotions" ],
+  "parts": {
+    "Body": { "kind": "Skin", "mesh": "Fox.glb" }
+  },
+  "ik": {
+    "limbs": {
+      "Foreleg.Left": { "root": "b_LeftUpperArm_09", "end": "b_LeftHand_011", "solver": "TwoBone" },
+      "Foreleg.Right": { "root": "b_RightUpperArm_06", "end": "b_RightHand_08", "solver": "TwoBone" },
+      "Leg.Left": { "root": "b_LeftLeg01_015", "end": "b_LeftFoot02_018", "solver": "ThreeBone" },
+      "Leg.Right": { "root": "b_RightLeg01_019", "end": "b_RightFoot02_022", "solver": "ThreeBone" }
+    },
+    "look": { "yaw": 70, "pitch": 40, "joints": { "b_Spine02_03": 0.1, "b_Neck_04": 0.35, "b_Head_05": 0.55 } },
+    "feet": { "left": "Leg.Left", "right": "Leg.Right", "frontLeft": "Foreleg.Left", "frontRight": "Foreleg.Right", "lock": true, "align": true, "pelvis": true }
+  },
+  "jiggle": {
+    "Tail": { "joints": [ "b_Tail01_012", "b_Tail02_013", "b_Tail03_014" ], "kind": "Cone", "coneAngle": 35, "damping": 2, "stiffness": 40 }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../.schemas/motions.schema.json",
+  "motions": {
+    "Idle": [ { "name": "Survey", "plays": "Fox.glb#Survey" } ],
+    "Move": [ { "name": "Move", "plays": "Animations/Fox/Move.fvblend" } ]
+  }
+}

@@ -9,6 +9,7 @@ using FlickerVoid.Engine.Ai;
 using FlickerVoid.Engine.Ai.Paths;
 using FlickerVoid.Engine.Ai.Senses;
 using FlickerVoid.Engine.Animation;
+using FlickerVoid.Engine.Animation.Frames;
 using FlickerVoid.Engine.Attributes;
 using FlickerVoid.Engine.Attributes.Checks;
 using FlickerVoid.Engine.Buildings;
@@ -56,7 +57,7 @@ public sealed class GameplayModule : IGameModule
     {
         IPhysicsSystem physics = game.AddPhysics();
         game.AddCharacters();
-        game.AddAnimation();
+        AnimationSystem animation = game.AddAnimation();
         CameraDirector cameras = game.AddCameras();
         AudioSystem audio = game.AddAudio();
         game.Events.Handle((in ConversationStartedEvent _) => audio.SetMixState(MixSet.Talking, true));
@@ -107,7 +108,7 @@ public sealed class GameplayModule : IGameModule
             CutawaySystem cutaways = game.Services.GetService<CutawaySystem>()!;
             PointerPicker picker = new(game.World, input, window, physics, cutaways);
             game.Services.AddService(picker);
-            _ = new ClickControlSystem(game.World, game.Events, picker, dialogue, actions);
+            _ = new ClickControlSystem(game.World, game.Events, picker, dialogue, actions, animation);
             AddScanner(game, physics, picker);
         }
 

@@ -3,6 +3,8 @@ using System.Numerics;
 using Arch.Core;
 
 using FlickerVoid.Engine.Ai.Senses;
+using FlickerVoid.Engine.Animation.Animators;
+using FlickerVoid.Engine.Animation.Frames;
 using FlickerVoid.Engine.Dialogue.Conversations;
 using FlickerVoid.Engine.Gameplay.Tags;
 using FlickerVoid.Engine.Interaction.Interactables;
@@ -10,7 +12,9 @@ using FlickerVoid.Engine.Interaction.Locks;
 using FlickerVoid.Engine.Interaction.Toggles;
 using FlickerVoid.Engine.Inventory.Inventories;
 using FlickerVoid.Engine.Runtime.Components;
+using FlickerVoid.Engine.Runtime.Entities;
 using FlickerVoid.Engine.Story.Quests;
+using Bleeders.Gameplay.Protagonist.Control;
 using Bleeders.Gameplay.World.Objects.Doors;
 
 namespace Bleeders.Gameplay.Tests.Protagonist.Control;
@@ -84,6 +88,22 @@ public sealed class ClickControlSystemTests : IDisposable
           "links": [ { "from": "start", "to": "ask" }, { "from": "ask", "output": "First", "to": "end" },
             { "from": "ask", "output": "Second", "to": "returned" }, { "from": "returned", "to": "end" } ] }
         """;
+
+    private const string OpenDoor = """
+        { "type": "interactable", "offers": [ { "input": "Input.Use", "action": "Interaction.Action.Toggle", "display": { "name": { "key": "Test.Open", "text": "Open" } } } ] }
+        """;
+
+    /// <summary>A door the fox's paw reaches for at its <c>Paw</c>, its handle, nested under it.</summary>
+    private const string FoxDoor = """
+        { "name": "Door", "components": { "transform": {},
+          "staticBody": { "collider": { "type": "box", "size": [1, 2, 0.1], "offset": [0.5, 1, 0] } },
+          "interactable": { "definition": "Door.fvdata" },
+          "toggle": { "action": "Interaction.Action.Toggle" },
+          "doorSwing": {} } },
+        { "name": "Paw", "parent": "Door", "components": { "transform": { "position": [0.8, 0.45, 0.06] } } }
+        """;
+
+    private const string ForePaw = "b_RightHand_08";
 
     private const string Ride = """
         { "type": "interactable", "offers": [ { "input": "Input.Use", "action": "Interaction.Action.Toggle", "display": { "name": { "key": "Test.Ride", "text": "Ride" } } } ] }
@@ -235,5 +255,171 @@ public sealed class ClickControlSystemTests : IDisposable
         quests.GetState(new Tag("Quest.Cellar")).Should().Be(QuestState.Completed);
         inventories.GetMoney(hero).Should().Be(5);
         dialogue.IsInConversation.Should().BeFalse();
+    }
+
+    [Fact]
+    public void TheFoxsMachineMovesWhileItWalksAndIdlesOnceItStands()
+    {
+        _builder.WithFox().Build();
+        IReadOnlyList<Entity> spawned = _builder.Spawn(string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, ClickControlSystemTestsBuilder.Fox));
+        Entity fox = spawned[2];
+        AnimationSystem animation = _builder.Game.Services.GetService<AnimationSystem>()!;
+        _builder.Run(0.5f);
+        string standing = animation.FindLogic(fox)?.GetState("Body") ?? "";
+
+        _builder.ClickAt(spawned[0], new Vector3(1, 0, 0));
+        _builder.Run(1);
+        string walking = animation.FindLogic(fox)?.GetState("Body") ?? "";
+        _builder.Run(3);
+
+        standing.Should().Be("Idle");
+        walking.Should().Be("Move");
+        animation.FindLogic(fox)!.GetState("Body").Should().Be("Idle");
+    }
+
+    [Fact]
+    public void TheFoxReachesForTheKeyAndTakesItAsItsPawArrives()
+    {
+        _builder.WithFox().WithFile("Pickup.fvdata", KeyPickup).WithFile("CellarKey.fvdata", CellarKey).Build();
+        string entities = string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, ClickControlSystemTestsBuilder.Fox, Key);
+        IReadOnlyList<Entity> spawned = _builder.Spawn(entities);
+        Entity fox = spawned[2];
+        Entity key = spawned[3];
+        AnimationSystem animation = _builder.Game.Services.GetService<AnimationSystem>()!;
+        _builder.Run(0.5f);
+
+        _builder.ClickAt(spawned[0], new Vector3(2.5f, 0, 2));
+        int reached = -1;
+        int taken = -1;
+        for (int step = 0; step < 300 && taken < 0; step++)
+        {
+            _builder.Step();
+            if (reached < 0 && animation.FindTimeline(fox)?.Timeline.Name == UseTimelines.PickUp)
+            {
+                reached = step;
+            }
+
+            if (!_builder.Game.World.IsAlive(key))
+            {
+                taken = step;
+            }
+        }
+
+        reached.Should().BePositive("the fox plays the pick up timeline once there");
+        taken.Should().BePositive();
+        float waited = (taken - reached) / 60f;
+        waited.Should().BeApproximately(0.35f, 0.05f, "the key is taken at the timeline's use event, as the paw arrives");
+        InventorySystem inventories = _builder.Game.Services.GetService<InventorySystem>()!;
+        inventories.FindItemWithTag(fox, new Tag("Key.Cellar")).Should().NotBeNull();
+    }
+
+    [Fact]
+    public void TheFoxsPawReachesForTheDoorsHandleAndTheDoorOpensAsItArrives()
+    {
+        _builder.WithFox().WithFile("Door.fvdata", OpenDoor).Build();
+        string entities = string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, ClickControlSystemTestsBuilder.Fox, FoxDoor);
+        IReadOnlyList<Entity> spawned = _builder.Spawn(entities);
+        Entity fox = spawned[2];
+        Entity door = spawned[3];
+        AnimationSystem animation = _builder.Game.Services.GetService<AnimationSystem>()!;
+        _builder.Run(0.5f);
+        Vector3 handle = new(0.8f, 0.45f, 0.06f);
+
+        _builder.ClickAt(spawned[0], new Vector3(0.5f, 0, 0));
+        int reached = -1;
+        int opened = -1;
+        float startDistance = 0;
+        float openDistance = 0;
+        for (int step = 0; step < 300 && opened < 0; step++)
+        {
+            _builder.Step();
+            animation.TryFindPlace(fox, ForePaw, out AnimationTarget paw).Should().BeTrue();
+            float distance = Vector3.Distance(paw.Position, handle);
+            if (reached < 0 && animation.FindTimeline(fox)?.Timeline.Name == UseTimelines.Door)
+            {
+                reached = step;
+                startDistance = distance;
+            }
+
+            if (_builder.Game.World.Get<Toggle>(door).Open)
+            {
+                opened = step;
+                openDistance = distance;
+            }
+        }
+
+        reached.Should().BePositive("the fox plays the door's timeline once there");
+        opened.Should().BePositive();
+        float waited = (opened - reached) / 60f;
+        waited.Should().BeApproximately(0.45f, 0.05f, "the door opens at the timeline's use event");
+        openDistance.Should().BeLessThan(startDistance - 0.1f, "the paw reaches toward the handle");
+    }
+
+    [Fact]
+    public void AClickElsewhereWhileTheFoxReachesCutsTheReachAndNothingIsTaken()
+    {
+        _builder.WithFox().WithFile("Pickup.fvdata", KeyPickup).WithFile("CellarKey.fvdata", CellarKey).Build();
+        string entities = string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, ClickControlSystemTestsBuilder.Fox, Key);
+        IReadOnlyList<Entity> spawned = _builder.Spawn(entities);
+        Entity fox = spawned[2];
+        Entity key = spawned[3];
+        AnimationSystem animation = _builder.Game.Services.GetService<AnimationSystem>()!;
+        _builder.Run(0.5f);
+        _builder.ClickAt(spawned[0], new Vector3(2.5f, 0, 2));
+        for (int step = 0; step < 300 && animation.FindTimeline(fox) is null; step++)
+        {
+            _builder.Step();
+        }
+
+        _builder.Run(0.1f);
+        _builder.ClickAt(spawned[0], new Vector3(5, 0, -2));
+        _builder.Run(3);
+
+        _builder.Game.World.IsAlive(key).Should().BeTrue();
+        animation.FindTimeline(fox).Should().BeNull();
+    }
+
+    [Fact]
+    public void ADrunkFoxWalksWithAnotherGait()
+    {
+        using ClickControlSystemTestsBuilder sober = new();
+        IReadOnlyList<Vector3> soberHead = WalkTheFox(sober, drunk: false);
+
+        IReadOnlyList<Vector3> drunkHead = WalkTheFox(_builder, drunk: true);
+
+        float most = 0;
+        for (int step = 0; step < soberHead.Count; step++)
+        {
+            float apart = Vector3.Distance(soberHead[step], drunkHead[step]);
+            most = MathF.Max(most, apart);
+        }
+
+        most.Should().BeGreaterThan(0.02f, "the drunk style sways the walk");
+    }
+
+    /// <summary>The fox's head, from where it stands, on each step of a walk of a second and a half, the fox granted the drunk status or not.</summary>
+    private static List<Vector3> WalkTheFox(ClickControlSystemTestsBuilder builder, bool drunk)
+    {
+        builder.WithFox().Build();
+        IReadOnlyList<Entity> spawned = builder.Spawn(string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, ClickControlSystemTestsBuilder.Fox));
+        Entity fox = spawned[2];
+        if (drunk)
+        {
+            GrantedTags.Replace(builder.Game.World, fox, [], [new Tag("Status.Drunk")]);
+        }
+
+        AnimationSystem animation = builder.Game.Services.GetService<AnimationSystem>()!;
+        builder.Run(0.5f);
+        builder.ClickAt(spawned[0], new Vector3(0, 0, 0));
+        List<Vector3> heads = [];
+        for (int step = 0; step < 90; step++)
+        {
+            builder.Step();
+            animation.TryFindPlace(fox, "b_Head_05", out AnimationTarget head);
+            Vector3 position = builder.Game.World.Get<Transform>(fox).Position;
+            heads.Add(head.Position - position);
+        }
+
+        return heads;
     }
 }

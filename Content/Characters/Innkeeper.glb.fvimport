@@ -1,0 +1,10 @@
+{
+  "$schema": "../.schemas/import.schema.json",
+  "normals": "Import",
+  "smoothingAngle": 60,
+  "scale": 1,
+  "skeleton": "Engine/Animation/Humanoid.fvskeleton",
+  "skippedTakes": [],
+  "clips": "",
+  "lods": []
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../.schemas/clip.schema.json",
+  "source": "Characters/Innkeeper.glb#Walk",
+  "loop": true,
+  "rootMotion": "Mover",
+  "speed": 1.5367383
+}

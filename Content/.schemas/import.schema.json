@@ -13,6 +13,27 @@
     },
     "smoothingAngle": {
       "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "skeleton": {
+      "type": "string"
+    },
+    "skippedTakes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clips": {
+      "type": "string"
+    },
+    "lods": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
     }
   },
   "additionalProperties": false

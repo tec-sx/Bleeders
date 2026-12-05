@@ -1,0 +1,65 @@
+{
+  "$schema": "../../.schemas/anim.schema.json",
+  "scopes": [ "FullBody" ],
+  "previewMotions": [ "Animations/Fox/Fox.fvmotions" ],
+  "parameters": {
+    "Speed": { "default": 0 }
+  },
+  "machines": {
+    "Body": {
+      "scope": "FullBody",
+      "entry": "Idle",
+      "states": {
+        "Idle": { "motion": "Idle", "blendIn": 0.3, "x": 0, "y": 0 },
+        "Move": { "motion": "Move", "blendIn": 0.2, "x": 260, "y": 0 }
+      },
+      "transitions": [
+        { "from": "Idle", "to": "Move", "conditions": [ { "$type": "parameter", "parameter": "Speed", "compare": "Greater", "value": 8 } ], "blend": 0.2 },
+        { "from": "Move", "to": "Idle", "conditions": [ { "$type": "parameter", "parameter": "Speed", "compare": "Less", "value": 4 } ], "heldFor": 0.15, "blend": 0.3 }
+      ]
+    }
+  },
+  "nodes": [
+    { "$type": "scope", "id": "Body", "x": 0, "y": 0, "scope": "FullBody" },
+    { "$type": "locomotionStyle", "id": "Style", "x": 250, "y": 0, "pelvis": "b_Hip_01", "spine": [ "b_Spine01_02", "b_Spine02_03" ], "leftArm": "Foreleg.Left", "rightArm": "Foreleg.Right", "styles": [ { "tag": "Status.Drunk", "style": { "preset": "Drunk" } } ] },
+    { "$type": "feet", "id": "Feet", "x": 500, "y": 0 },
+    { "$type": "limbIk", "id": "Paw", "x": 750, "y": 0, "limb": "Foreleg.Right" },
+    { "$type": "look", "id": "Look", "x": 1000, "y": 0 },
+    { "$type": "jiggle", "id": "Tail", "x": 1250, "y": 0, "chain": "Tail" },
+    { "$type": "output", "id": "Output", "x": 1500, "y": 0 }
+  ],
+  "links": [
+    { "from": "Body", "to": "Style", "input": "Pose" },
+    { "from": "Style", "to": "Feet", "input": "Pose" },
+    { "from": "Feet", "to": "Paw", "input": "Pose" },
+    { "from": "Paw", "to": "Look", "input": "Pose" },
+    { "from": "Look", "to": "Tail", "input": "Pose" },
+    { "from": "Tail", "to": "Output", "input": "Pose" }
+  ],
+  "timelines": {
+    "Use.Door": {
+      "bindings": [ { "name": "Fox", "source": "Player" }, { "name": "Door", "source": "Target" } ],
+      "lanes": [
+        { "binding": "Fox", "kind": "Look", "clips": [ { "$type": "look", "start": 0, "length": 1, "blendIn": 0.2, "blendOut": 0.25, "target": { "binding": "Door", "place": "Paw" } } ] },
+        { "binding": "Fox", "kind": "Reach", "clips": [ { "$type": "reach", "limb": "Foreleg.Right", "start": 0.15, "length": 0.7, "blendIn": 0.3, "blendOut": 0.25, "target": { "binding": "Door", "place": "Paw" } } ] },
+        { "binding": "Fox", "kind": "Events", "events": [ { "name": "Use", "time": 0.45 } ] }
+      ]
+    },
+    "Use.PickUp": {
+      "bindings": [ { "name": "Fox", "source": "Player" }, { "name": "Item", "source": "Target" } ],
+      "lanes": [
+        { "binding": "Fox", "kind": "Look", "clips": [ { "$type": "look", "start": 0, "length": 0.9, "blendIn": 0.15, "blendOut": 0.25, "target": { "binding": "Item" } } ] },
+        { "binding": "Fox", "kind": "Reach", "clips": [ { "$type": "reach", "limb": "Foreleg.Right", "start": 0.1, "length": 0.6, "blendIn": 0.25, "blendOut": 0.2, "target": { "binding": "Item" } } ] },
+        { "binding": "Fox", "kind": "Events", "events": [ { "name": "Use", "time": 0.35 } ] }
+      ]
+    },
+    "Use.Button": {
+      "bindings": [ { "name": "Fox", "source": "Player" }, { "name": "Button", "source": "Target" } ],
+      "lanes": [
+        { "binding": "Fox", "kind": "Look", "clips": [ { "$type": "look", "start": 0, "length": 1, "blendIn": 0.15, "blendOut": 0.25, "target": { "binding": "Button" } } ] },
+        { "binding": "Fox", "kind": "Reach", "clips": [ { "$type": "reach", "limb": "Foreleg.Right", "start": 0.15, "length": 0.7, "blendIn": 0.3, "blendOut": 0.25, "target": { "binding": "Button" } } ] },
+        { "binding": "Fox", "kind": "Events", "events": [ { "name": "Use", "time": 0.45 } ] }
+      ]
+    }
+  }
+}
