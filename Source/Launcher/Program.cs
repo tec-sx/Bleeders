@@ -74,6 +74,7 @@ DebugUi CreateDebugUi(PixelFormat format, SceneRenderer renderer, GameUi gameUi)
     RenderingSettings renderingSettings = host.Game.Services.GetService<RenderingSettings>()!;
     ui.AddRenderingWindows(renderer, host.Game.World, renderingSettings);
     ui.AddAnimationWindow(host.Game, renderer);
+    ui.AddInteractionWindow(host.Game);
     DialogueSystem dialogue = host.Game.Services.GetService<DialogueSystem>()!;
     QuestSystem quests = host.Game.Services.GetService<QuestSystem>()!;
     KnowledgeSystem knowledge = host.Game.Services.GetService<KnowledgeSystem>()!;
