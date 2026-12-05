@@ -1,0 +1,96 @@
+{
+ "$schema": "../../.schemas/anim.schema.json",
+ "scopes": [
+  "FullBody"
+ ],
+ "previewMotions": [
+  "Animations/Innkeeper/Innkeeper.fvmotions"
+ ],
+ "parameters": {
+  "Speed": {
+   "default": 0
+  }
+ },
+ "machines": {
+  "Body": {
+   "scope": "FullBody",
+   "entry": "Idle",
+   "states": {
+    "Idle": {
+     "motion": "Idle",
+     "blendIn": 0.3,
+     "x": 0,
+     "y": 0
+    },
+    "Move": {
+     "motion": "Move",
+     "blendIn": 0.2,
+     "x": 260,
+     "y": 0
+    }
+   },
+   "transitions": [
+    {
+     "from": "Idle",
+     "to": "Move",
+     "conditions": [
+      {
+       "$type": "parameter",
+       "parameter": "Speed",
+       "compare": "Greater",
+       "value": 0.15
+      }
+     ],
+     "blend": 0.2
+    },
+    {
+     "from": "Move",
+     "to": "Idle",
+     "conditions": [
+      {
+       "$type": "parameter",
+       "parameter": "Speed",
+       "compare": "Less",
+       "value": 0.08
+      }
+     ],
+     "heldFor": 0.15,
+     "blend": 0.3
+    }
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "$type": "scope",
+   "id": "Body",
+   "x": 0,
+   "y": 0,
+   "scope": "FullBody"
+  },
+  {
+   "$type": "look",
+   "id": "Look",
+   "x": 250,
+   "y": 0
+  },
+  {
+   "$type": "output",
+   "id": "Output",
+   "x": 500,
+   "y": 0
+  }
+ ],
+ "links": [
+  {
+   "from": "Body",
+   "to": "Look",
+   "input": "Pose"
+  },
+  {
+   "from": "Look",
+   "to": "Output",
+   "input": "Pose"
+  }
+ ]
+}

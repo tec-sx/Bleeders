@@ -15,6 +15,35 @@
           {
             "properties": {
               "$type": {
+                "const": "playTimeline"
+              },
+              "timeline": {
+                "type": "string"
+              },
+              "player": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "wait": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "properties": {
+              "$type": {
                 "const": "start"
               },
               "id": {
@@ -112,7 +141,7 @@
                                   ]
                                 },
                                 "conditions": {
-                                  "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions"
+                                  "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions"
                                 },
                                 "failurePresentation": {
                                   "enum": [
@@ -138,6 +167,58 @@
                                 }
                               },
                               "additionalProperties": false
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
                             },
                             "invert": {
                               "type": "boolean"
@@ -388,7 +469,7 @@
                     ]
                   },
                   "failureReason": {
-                    "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
+                    "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
                   }
                 },
                 "additionalProperties": false
@@ -438,6 +519,23 @@
                             },
                             "value": {
                               "type": "integer"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "playTimeline"
+                            },
+                            "timeline": {
+                              "type": "string"
+                            },
+                            "player": {
+                              "type": "string"
+                            },
+                            "target": {
+                              "type": "string"
                             }
                           },
                           "additionalProperties": false
@@ -868,7 +966,7 @@
                     ]
                   },
                   "conditions": {
-                    "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions"
+                    "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions"
                   },
                   "failurePresentation": {
                     "enum": [
@@ -878,7 +976,7 @@
                     ]
                   },
                   "failureReason": {
-                    "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
+                    "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
                   }
                 },
                 "additionalProperties": false
@@ -1337,7 +1435,7 @@
                           ]
                         },
                         "conditions": {
-                          "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions"
+                          "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions"
                         },
                         "failurePresentation": {
                           "enum": [
@@ -1347,7 +1445,7 @@
                           ]
                         },
                         "failureReason": {
-                          "$ref": "#/properties/nodes/items/anyOf/2/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
+                          "$ref": "#/properties/nodes/items/anyOf/3/properties/conditions/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
                         }
                       },
                       "additionalProperties": false
@@ -1356,7 +1454,7 @@
                       "type": "object",
                       "properties": {
                         "effects": {
-                          "$ref": "#/properties/nodes/items/anyOf/3/properties/effects/properties/effects"
+                          "$ref": "#/properties/nodes/items/anyOf/4/properties/effects/properties/effects"
                         }
                       },
                       "additionalProperties": false

@@ -5,6 +5,7 @@ using Arch.System;
 
 using FlickerVoid.Engine.Ai.Paths;
 using FlickerVoid.Engine.Ai.Senses;
+using FlickerVoid.Engine.Animation.Animators;
 using FlickerVoid.Engine.Characters.Movement;
 using FlickerVoid.Engine.Dialogue.Conversations;
 using FlickerVoid.Engine.Runtime.Components;
@@ -18,7 +19,8 @@ using World = Arch.Core.World;
 /// <summary>
 /// Runs residents each fixed step, as the Unreal AI's perception and wandering did: one talking faces whom it talks to, one that sees
 /// someone stops and watches them until it loses sight of them, one that hears a noise turns toward it, and otherwise it walks to a
-/// random point of the ground within its wander radius of home after resting.
+/// random point of the ground within its wander radius of home after resting. Whom it faces it also looks at, where they are looked
+/// at (<see cref="Perceivable.Height"/>), through its <see cref="AnimationTargets.Look"/> target, so a setup's look node turns its head.
 /// </summary>
 public sealed class ResidentSystem : BaseSystem<World, GameTime>
 {
@@ -65,14 +67,17 @@ public sealed class ResidentSystem : BaseSystem<World, GameTime>
                 faced = state.Watching;
             }
 
+            ref AnimationTargets targets = ref World.Get<AnimationTargets>(entity);
             if (faced != Entity.Null && World.IsAlive(faced) && World.Has<Transform>(faced))
             {
                 Vector3 point = World.Get<Transform>(faced).Position;
                 _events.Send(new FaceCommand(entity, point));
+                targets.Targets[AnimationTargets.Look] = new AnimationTarget(point + (Vector3.UnitY * GetLookHeight(faced)), Quaternion.Identity);
                 state.RestLeft = dweller.Resident.RestSeconds;
                 return;
             }
 
+            targets.Targets.Remove(AnimationTargets.Look);
             Wander(dweller, seconds);
         });
     }
@@ -146,6 +151,18 @@ public sealed class ResidentSystem : BaseSystem<World, GameTime>
 
     private bool IsWatching(in ResidentState state) => state.Watching != Entity.Null && World.IsAlive(state.Watching);
 
+    /// <summary>How high above its feet the entity is looked at: its own height to be seen at, else the default one.</summary>
+    private float GetLookHeight(Entity entity)
+    {
+        if (World.TryGet(entity, out Perceivable perceivable))
+        {
+            return perceivable.Height;
+        }
+
+        Perceivable unseen = new();
+        return unseen.Height;
+    }
+
     private void Activate(Entity entity, Resident resident)
     {
         World.TryGet(entity, out Transform transform);
@@ -157,6 +174,12 @@ public sealed class ResidentSystem : BaseSystem<World, GameTime>
         else
         {
             World.Add(entity, state);
+        }
+
+        // Added here, as the update only changes where it looks, so no step moves the resident between archetypes mid-query.
+        if (!World.Has<AnimationTargets>(entity))
+        {
+            World.Add(entity, new AnimationTargets());
         }
     }
 

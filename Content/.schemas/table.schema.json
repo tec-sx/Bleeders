@@ -135,6 +135,58 @@
                         {
                           "properties": {
                             "$type": {
+                              "const": "parameter"
+                            },
+                            "parameter": {
+                              "type": "string"
+                            },
+                            "compare": {
+                              "enum": [
+                                "Equal",
+                                "NotEqual",
+                                "Greater",
+                                "GreaterOrEqual",
+                                "Less",
+                                "LessOrEqual"
+                              ]
+                            },
+                            "value": {
+                              "type": "number"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "animationTag"
+                            },
+                            "tag": {
+                              "type": "string"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "stateDone"
+                            },
+                            "invert": {
+                              "type": "boolean"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
                               "const": "interactorTags"
                             },
                             "required": {

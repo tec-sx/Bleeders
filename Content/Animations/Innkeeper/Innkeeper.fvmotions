@@ -1,0 +1,17 @@
+{
+  "$schema": "../../.schemas/motions.schema.json",
+  "motions": {
+    "Idle": [
+      {
+        "name": "Idle",
+        "plays": "Animations/Innkeeper/Idle.fvclip"
+      }
+    ],
+    "Move": [
+      {
+        "name": "Move",
+        "plays": "Animations/Innkeeper/Move.fvblend"
+      }
+    ]
+  }
+}

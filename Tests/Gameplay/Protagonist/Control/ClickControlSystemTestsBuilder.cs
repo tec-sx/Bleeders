@@ -15,6 +15,7 @@ using FlickerVoid.Engine.Runtime.Loop;
 using FlickerVoid.Engine.Runtime.Scenes;
 using FlickerVoid.Engine.Runtime.Serialization;
 using Bleeders.Gameplay.Protagonist.Control;
+using Bleeders.Gameplay.Tests.Content;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -26,7 +27,8 @@ namespace Bleeders.Gameplay.Tests.Protagonist.Control;
 /// <summary>
 /// Builds a playing game with Bleeders' gameplay in a 100 by 100 pixel window, data files in a temporary content folder, and a
 /// camera looking straight down that clicks land under; the mouse stays in the window's centre, and Shift, bound to
-/// <see cref="WalkControlSystem.Run"/>, is held down on request.
+/// <see cref="WalkControlSystem.Run"/>, is held down on request. With the fox, the game's fox character (its model, clips, setup
+/// and motion map) is built into the folder from the game's content, so <see cref="Fox"/> plays as in the game.
 /// </summary>
 internal sealed class ClickControlSystemTestsBuilder : IDisposable
 {
@@ -39,9 +41,23 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         { "name": "Floor", "components": { "transform": { "position": [0, -0.1, 0] }, "staticBody": { "collider": { "type": "box", "size": [20, 0.2, 20] } } } }
         """;
 
+    /// <summary>The game's fox, 4 m east of the middle, as the street's fox moves and reaches.</summary>
+    public const string Fox = """
+        { "name": "Fox", "components": { "transform": { "position": [4, 0, 0], "scale": [0.012, 0.012, 0.012] }, "meshRenderer": { "mesh": "Fox.glb" },
+          "animator": { "character": "Characters/Fox.fvcharacter" }, "protagonist": {}, "characterMover": { "speed": 1.26, "runSpeed": 2.52 },
+          "interactor": { "reach": 1.6 }, "inventory": {} } }
+        """;
+
+    private static readonly string[] FoxFiles =
+    [
+        "Fox.glb", "Characters/Fox.fvcharacter", "Animations/Fox/Fox.fvanim", "Animations/Fox/Fox.fvmotions", "Animations/Fox/Move.fvblend",
+        "Animations/Fox/Walk.fvclip", "Animations/Fox/Run.fvclip",
+    ];
+
     private readonly string _folder;
     private readonly HashSet<Key> _down = [];
     private DataAssets? _data;
+    private bool _withFox;
 
     public ClickControlSystemTestsBuilder()
     {
@@ -62,6 +78,14 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         return this;
     }
 
+    /// <summary>Gives the content folder the game's fox character as built, and the game the content, so its setup animates it.</summary>
+    public ClickControlSystemTestsBuilder WithFox()
+    {
+        BuiltContent.CopyTo(_folder, FoxFiles);
+        _withFox = true;
+        return this;
+    }
+
     public Game Build()
     {
         IGameWindow window = Substitute.For<IGameWindow>();
@@ -74,6 +98,11 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
         InputActions actions = Game.AddInputActions(input);
         actions.Map = CreateMap();
         ContentManager content = new(_folder);
+        if (_withFox)
+        {
+            Game.Services.AddService<IContentManager>(content);
+        }
+
         _data = new DataAssets(content, Game.Data);
         Game.Services.AddService(_data);
         Game.AddRendering();
@@ -106,6 +135,9 @@ internal sealed class ClickControlSystemTestsBuilder : IDisposable
     }
 
     public void Hold(Key key) => _down.Add(key);
+
+    /// <summary>Runs one fixed step, a sixtieth of a second.</summary>
+    public void Step() => Game.Tick(Game.Loop.FixedStep);
 
     public void Run(float seconds)
     {

@@ -1,0 +1,475 @@
+{
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$format": {
+      "type": "integer"
+    },
+    "extends": {
+      "type": "string"
+    },
+    "prototype": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "Humanoid",
+            "Quadruped",
+            "Volant"
+          ]
+        },
+        "gender": {
+          "enum": [
+            "Male",
+            "Female"
+          ]
+        },
+        "height": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number"
+        },
+        "tail": {
+          "type": "boolean"
+        },
+        "tailSegments": {
+          "type": "integer"
+        },
+        "wingSpan": {
+          "type": "number"
+        },
+        "legs": {
+          "type": "integer"
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clips": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "skeleton": {
+      "type": "string"
+    },
+    "setup": {
+      "type": "string"
+    },
+    "motions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "style": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "preset": {
+          "type": "string"
+        },
+        "values": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "hipSwing": {
+              "type": "number"
+            },
+            "hipLateral": {
+              "type": "number"
+            },
+            "hipBob": {
+              "type": "number"
+            },
+            "spineCompensation": {
+              "type": "number"
+            },
+            "spineLean": {
+              "type": "number"
+            },
+            "armSwing": {
+              "type": "number"
+            },
+            "armStiffness": {
+              "type": "number"
+            },
+            "armAsymmetry": {
+              "type": "number"
+            },
+            "stepWidth": {
+              "type": "number"
+            },
+            "minStepSeparation": {
+              "type": "number"
+            },
+            "legStiffness": {
+              "type": "number"
+            },
+            "randomness": {
+              "type": "number"
+            },
+            "energy": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "Skin",
+              "Joint",
+              "Proxy"
+            ]
+          },
+          "mesh": {
+            "type": "string"
+          },
+          "joint": {
+            "type": "string"
+          },
+          "hides": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "offset": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "shape": {
+            "enum": [
+              "Capsule",
+              "Sphere"
+            ]
+          },
+          "radius": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sockets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "joint": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "lods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "switchBelow": {
+            "type": "number"
+          },
+          "drop": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxWeights": {
+            "type": "integer"
+          },
+          "meshes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "keep": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "off": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ik": {
+      "type": "object",
+      "properties": {
+        "limbs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              },
+              "solver": {
+                "enum": [
+                  "TwoBone",
+                  "ThreeBone",
+                  "Chain"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "animationDriven": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "weightFrom": {
+                "enum": [
+                  "Joint",
+                  "Curve"
+                ]
+              },
+              "weight": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "look": {
+          "type": "object",
+          "properties": {
+            "yaw": {
+              "type": "number"
+            },
+            "pitch": {
+              "type": "number"
+            },
+            "joints": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "eyes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "poses": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "feet": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "string"
+            },
+            "right": {
+              "type": "string"
+            },
+            "lock": {
+              "type": "boolean"
+            },
+            "align": {
+              "type": "boolean"
+            },
+            "pelvis": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "jiggle": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "joints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "enum": [
+              "Cone",
+              "HalfCone",
+              "Hinge",
+              "Spring"
+            ]
+          },
+          "coneAngle": {
+            "type": "number"
+          },
+          "damping": {
+            "type": "number"
+          },
+          "stiffness": {
+            "type": "number"
+          },
+          "length": {
+            "type": "number"
+          },
+          "rate": {
+            "type": "number"
+          },
+          "collides": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "impulses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "joints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "joint": {
+                  "type": "string"
+                },
+                "weight": {
+                  "type": "number"
+                },
+                "delay": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extend": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "skinning": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "DualQuaternion",
+            "Linear",
+            "Mixed"
+          ]
+        },
+        "maxWeights": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

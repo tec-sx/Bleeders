@@ -1,0 +1,40 @@
+{
+  "$schema": "../.schemas/character.schema.json",
+  "$format": 1,
+  "prototype": {
+    "kind": "Humanoid",
+    "gender": "Male",
+    "height": 1.75,
+    "weight": 90,
+    "size": 1,
+    "tail": true,
+    "tailSegments": 6,
+    "wingSpan": 2,
+    "legs": 2,
+    "skipped": [],
+    "clips": "Animations/Innkeeper"
+  },
+  "skeleton": "Engine/Animation/Humanoid.fvskeleton",
+  "setup": "Animations/Innkeeper/Innkeeper.fvanim",
+  "motions": [
+    "Animations/Innkeeper/Innkeeper.fvmotions"
+  ],
+  "parts": {
+    "Body": {
+      "kind": "Skin",
+      "mesh": "Characters/Innkeeper.glb"
+    }
+  },
+  "ik": {
+    "look": {
+      "yaw": 70,
+      "pitch": 35,
+      "joints": {
+        "spine_04": 0.1,
+        "spine_05": 0.15,
+        "neck_01": 0.25,
+        "head": 0.5
+      }
+    }
+  }
+}

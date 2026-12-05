@@ -1,0 +1,30 @@
+{
+  "$schema": "../../.schemas/blend.schema.json",
+  "axes": [
+    {
+      "name": "Speed",
+      "measure": "Speed"
+    }
+  ],
+  "examples": [
+    {
+      "clip": "Animations/Innkeeper/Idle.fvclip",
+      "position": [
+        0
+      ],
+      "rate": 1
+    },
+    {
+      "clip": "Animations/Innkeeper/Walk.fvclip",
+      "position": [],
+      "rate": 1
+    },
+    {
+      "clip": "Animations/Innkeeper/Run.fvclip",
+      "position": [],
+      "rate": 1
+    }
+  ],
+  "sync": "Time",
+  "phases": "Footsteps"
+}

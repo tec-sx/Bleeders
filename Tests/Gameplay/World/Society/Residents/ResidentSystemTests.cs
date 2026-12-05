@@ -3,6 +3,8 @@ using System.Numerics;
 using Arch.Core;
 
 using FlickerVoid.Engine.Ai.Senses;
+using FlickerVoid.Engine.Animation.Animators;
+using FlickerVoid.Engine.Animation.Frames;
 using FlickerVoid.Engine.Characters.Movement;
 using FlickerVoid.Engine.Dialogue.Conversations;
 
@@ -82,5 +84,83 @@ public sealed class ResidentSystemTests : IDisposable
         Vector3 toFox = Vector3.Normalize(new Vector3(-3 - here.X, 0, -3 - here.Z));
         Vector3.Dot(_builder.Forward(), toFox).Should().BeGreaterThan(0.999f);
         _builder.Game.World.Has<Destination>(_builder.Resident).Should().BeFalse();
+    }
+
+    [Fact]
+    public void LooksAtWhoItWatchesWhereTheyAreLookedAt()
+    {
+        _builder.Build(wanderRadius: 0);
+        _builder.AddFox(new Vector3(2, 0, 3));
+
+        _builder.Run(0.5f);
+
+        _builder.LookTarget().Should().Be(new Vector3(2, 0.45f, 3));
+    }
+
+    [Fact]
+    public void LooksAheadAgainOnceItLosesSightOfThem()
+    {
+        _builder.Build(wanderRadius: 0);
+        Entity fox = _builder.AddFox(new Vector3(2, 0, 3));
+        _builder.Run(0.5f);
+
+        _builder.Game.World.Get<FlickerVoid.Engine.Runtime.Components.Transform>(fox).Position = new Vector3(0, 0, -90);
+        _builder.Run(1);
+
+        _builder.LookTarget().Should().BeNull();
+    }
+
+    [Fact]
+    public void LooksAtWhoItTalksTo()
+    {
+        _builder.Build(wanderRadius: 0);
+        Entity fox = _builder.Game.World.Create(new FlickerVoid.Engine.Runtime.Components.Transform { Position = new Vector3(-3, 0, -3) });
+        DialogueSystem dialogue = _builder.Game.Services.GetService<DialogueSystem>()!;
+
+        dialogue.Start(fox, _builder.Resident).Should().BeTrue();
+        _builder.Run(0.5f);
+
+        Perceivable unseen = new();
+        _builder.LookTarget().Should().Be(new Vector3(-3, unseen.Height, -3), "one with no height to be looked at is looked at as high as the default");
+    }
+
+    [Fact]
+    public void TheInnkeepersHeadLooksDownAtTheFoxItWatches()
+    {
+        _builder.WithInnkeeper().Build(wanderRadius: 0);
+        _builder.Run(0.5f);
+        Vector3 ahead = _builder.HeadForward();
+
+        _builder.AddFox(new Vector3(0, 0, 2.5f));
+        _builder.Run(1);
+
+        ahead.Y.Should().BeGreaterThan(-0.1f);
+        _builder.HeadForward().Y.Should().BeLessThan(-0.2f, "it looks down at the fox's head, 0.45 m from the ground");
+    }
+
+    [Fact]
+    public void TheInnkeeperWalksOnItsMachineAndStandsBetweenWalks()
+    {
+        _builder.WithInnkeeper().Build(wanderRadius: 2, rest: 0.5f);
+        AnimationSystem animation = _builder.Game.Services.GetService<AnimationSystem>()!;
+        HashSet<string> walking = [];
+        HashSet<string> resting = [];
+
+        for (int step = 0; step < 6 * 60; step++)
+        {
+            _builder.Run(1 / 60f);
+            string state = animation.FindLogic(_builder.Resident)?.GetState("Body") ?? "";
+            if (_builder.Game.World.Has<Destination>(_builder.Resident))
+            {
+                walking.Add(state);
+            }
+            else
+            {
+                resting.Add(state);
+            }
+        }
+
+        walking.Should().Contain("Move");
+        resting.Should().Contain("Idle");
     }
 }

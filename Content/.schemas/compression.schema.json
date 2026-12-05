@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$format": {
+      "type": "integer"
+    },
+    "largestError": {
+      "type": "number"
+    },
+    "measuredAt": {
+      "type": "number"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "masks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "rate": {
+      "type": "integer"
+    },
+    "removeKeys": {
+      "type": "boolean"
+    },
+    "dropConstant": {
+      "type": "boolean"
+    },
+    "curves": {
+      "enum": [
+        "Keep",
+        "Reduce"
+      ]
+    },
+    "appliesTo": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="../../Source/Gameplay/Bleeders.Gameplay.csproj" />
+    <!-- Builds the game's characters' models and clips, so tests play them as the game does (BuiltContent). -->
+    <ProjectReference Include="$(FlickerVoidEngine)Source/Tools/Builder/FlickerVoid.Tools.Builder.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(FlickerVoidEngine)Source/Engine/Animation/Content/*.fvskeleton" Link="Content/Engine/Animation/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
