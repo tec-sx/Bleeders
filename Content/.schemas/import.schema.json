@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "normals": {
+      "enum": [
+        "Import",
+        "Flat",
+        "Smooth"
+      ]
+    },
+    "smoothingAngle": {
+      "type": "number"
+    }
+  },
+  "additionalProperties": false
+}

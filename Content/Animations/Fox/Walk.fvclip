@@ -1,0 +1,5 @@
+{
+  "$schema": "../../.schemas/clip.schema.json",
+  "source": "Fox.glb#Walk",
+  "speed": 105
+}

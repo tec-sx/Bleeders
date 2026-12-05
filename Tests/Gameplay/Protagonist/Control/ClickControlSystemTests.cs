@@ -22,6 +22,10 @@ public sealed class ClickControlSystemTests : IDisposable
           "inventory": {} } }
         """;
 
+    private const string Runner = """
+        { "name": "Hero", "components": { "transform": { "position": [4, 0, 0] }, "protagonist": {}, "characterMover": { "runSpeed": 5 }, "interactor": {} } }
+        """;
+
     private const string LockedDoor = """
         { "type": "interactable", "offers": [ { "input": "Input.Use", "action": "Interaction.Action.Toggle", "display": { "name": { "key": "Test.Open", "text": "Open" } } } ] }
         """;
@@ -108,6 +112,25 @@ public sealed class ClickControlSystemTests : IDisposable
 
         Vector3 position = _builder.Game.World.Get<Transform>(spawned[2]).Position;
         Vector3.Distance(position, spot).Should().BeLessThan(0.1f);
+    }
+
+    [Theory]
+    [InlineData(false, 2.2f)]
+    [InlineData(true, -1)]
+    public void AClickWithShiftHeldRunsTheProtagonistThere(bool shift, float reached)
+    {
+        _builder.Build();
+        IReadOnlyList<Entity> spawned = _builder.Spawn(string.Join(", ", ClickControlSystemTestsBuilder.Camera, ClickControlSystemTestsBuilder.Floor, Runner));
+        if (shift)
+        {
+            _builder.Hold(Silk.NET.Input.Key.ShiftLeft);
+        }
+
+        _builder.Run(0.1f);
+        _builder.ClickAt(spawned[0], new Vector3(-6, 0, 0));
+        _builder.Run(1);
+
+        _builder.Game.World.Get<Transform>(spawned[2]).Position.X.Should().BeApproximately(reached, 0.15f);
     }
 
     [Fact]

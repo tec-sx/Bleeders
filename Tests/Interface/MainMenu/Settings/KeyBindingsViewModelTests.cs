@@ -26,11 +26,12 @@ public sealed class KeyBindingsViewModelTests : IDisposable
 
         menu.Path.Should().EndWith("CONTROL  /  KEY BINDINGS");
         bindings.Groups.Select(group => group.Title).Should().Equal("WORLD", "MENUS", "GAME");
-        bindings.Groups[0].Rows.Select(row => row.Name).Should().Equal("Walk to, use", "Move", "Scan mode", "Scan", "Get in, get out", "Hand brake");
+        bindings.Groups[0].Rows.Select(row => row.Name).Should().Equal("Walk to, use", "Move", "Run", "Scan mode", "Scan", "Get in, get out", "Hand brake");
         bindings.Groups[1].Rows.Select(row => row.Name).Should().Equal("Hub", "Next page", "Previous page", "Back");
         bindings.Groups[2].Rows.Select(row => row.Name).Should().Equal("Skip", "Quick save", "Quick load");
         KeyBindingsViewModelTestsBuilder.Row(bindings, "Walk to, use").Keys.Should().Equal("MOUSE LEFT");
         KeyBindingsViewModelTestsBuilder.Row(bindings, "Move").Keys.Should().Equal("W", "A", "S", "D");
+        KeyBindingsViewModelTestsBuilder.Row(bindings, "Run").Keys.Should().Equal("SHIFT");
         KeyBindingsViewModelTestsBuilder.Row(bindings, "Back").Keys.Should().Equal("ESC");
         bindings.Rows.Should().OnlyContain(row => !row.IsListening);
     }

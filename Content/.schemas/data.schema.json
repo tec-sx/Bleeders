@@ -344,6 +344,9 @@
             "Interface"
           ]
         },
+        "group": {
+          "type": "string"
+        },
         "spatial": {
           "type": "boolean"
         },
@@ -454,7 +457,7 @@
         "gain": {
           "type": "number"
         },
-        "tracks": {
+        "layers": {
           "type": "array",
           "items": {
             "type": "object",
@@ -465,20 +468,50 @@
               "icon": {
                 "type": "string"
               },
-              "loop": {
+              "group": {
                 "type": "string"
               },
-              "bars": {
-                "type": "integer"
+              "clips": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sound": {
+                      "type": "string"
+                    },
+                    "bar": {
+                      "type": "number"
+                    },
+                    "bars": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
               },
-              "fillIn": {
-                "type": "string"
+              "fills": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "cue": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "In",
+                        "Out"
+                      ]
+                    },
+                    "sound": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
               },
               "tempo": {
                 "type": "number"
-              },
-              "fillOut": {
-                "type": "string"
               },
               "gain": {
                 "type": "number"
@@ -496,9 +529,6 @@
               },
               "triggers": {
                 "type": "array"
-              },
-              "byRequest": {
-                "type": "boolean"
               },
               "when": {
                 "type": "object",
@@ -561,7 +591,7 @@
                                   ]
                                 },
                                 "conditions": {
-                                  "$ref": "#/properties/tracks/items/properties/when/properties/conditions"
+                                  "$ref": "#/properties/layers/items/properties/when/properties/conditions"
                                 },
                                 "failurePresentation": {
                                   "enum": [
@@ -837,32 +867,10 @@
                     ]
                   },
                   "failureReason": {
-                    "$ref": "#/properties/tracks/items/properties/when/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
+                    "$ref": "#/properties/layers/items/properties/when/properties/conditions/items/anyOf/1/properties/set/properties/failureReason"
                   }
                 },
                 "additionalProperties": false
-              },
-              "start": {
-                "enum": [
-                  "None",
-                  "Beat",
-                  "Bar",
-                  "Phrase"
-                ]
-              },
-              "stop": {
-                "enum": [
-                  "None",
-                  "Beat",
-                  "Bar",
-                  "Phrase"
-                ]
-              },
-              "phase": {
-                "enum": [
-                  "Locked",
-                  "FromStart"
-                ]
               },
               "fadeIn": {
                 "type": "number"
@@ -870,8 +878,25 @@
               "fadeOut": {
                 "type": "number"
               },
-              "scatter": {
-                "type": "string"
+              "scatters": {
+                "type": "boolean"
+              },
+              "scatterSounds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "scatterOrder": {
+                "enum": [
+                  "Random",
+                  "Forward",
+                  "Backward",
+                  "PingPong"
+                ]
+              },
+              "scatterSeed": {
+                "type": "integer"
               },
               "everyMin": {
                 "type": "number"
@@ -889,7 +914,49 @@
             "additionalProperties": false
           }
         },
-        "notifies": {
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "color": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "bar": {
+                "type": "number"
+              },
+              "bars": {
+                "type": "number"
+              },
+              "triggers": {
+                "type": "array"
+              },
+              "leave": {
+                "enum": [
+                  "Bar",
+                  "Phrase",
+                  "End"
+                ]
+              },
+              "enter": {
+                "enum": [
+                  "Start",
+                  "SamePosition"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "markers": {
           "type": "array",
           "items": {
             "type": "object",
@@ -900,57 +967,56 @@
               "bar": {
                 "type": "number"
               },
-              "track": {
+              "layer": {
                 "type": "string"
-              },
-              "repeat": {
-                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
               },
               "sound": {
                 "type": "string"
               },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "bar": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
               "gain": {
                 "type": "number"
-              }
-            },
-            "additionalProperties": false
-          }
-        },
-        "sections": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
               },
-              "bars": {
-                "type": "integer"
-              }
-            },
-            "additionalProperties": false
-          }
-        },
-        "continuePoints": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
+              "bus": {
+                "enum": [
+                  "Master",
+                  "Music",
+                  "Ambience",
+                  "Effects",
+                  "Dialogue",
+                  "Interface",
+                  null
+                ]
               },
-              "bar": {
-                "type": "number"
+              "triggers": {
+                "type": "array"
               }
             },
             "additionalProperties": false
           }
-        },
-        "fillIn": {
-          "type": "string"
-        },
-        "fillOut": {
-          "type": "string"
         },
         "$schema": {
           "type": "string"
@@ -1046,6 +1112,9 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "icon": {
+                    "type": "string"
                   }
                 },
                 "additionalProperties": false
@@ -1539,7 +1608,7 @@
                             "$type": {
                               "const": "playMusic"
                             },
-                            "cue": {
+                            "music": {
                               "type": "string"
                             }
                           },
@@ -1548,21 +1617,32 @@
                         {
                           "properties": {
                             "$type": {
-                              "const": "playStinger"
+                              "const": "playMusicShot"
                             },
-                            "file": {
+                            "shot": {
                               "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "askMusic"
                             },
-                            "quantize": {
-                              "enum": [
-                                "None",
-                                "Beat",
-                                "Bar",
-                                "Phrase"
-                              ]
+                            "tag": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "properties": {
+                            "$type": {
+                              "const": "releaseMusic"
                             },
-                            "gain": {
-                              "type": "number"
+                            "tag": {
+                              "type": "string"
                             }
                           },
                           "additionalProperties": false
@@ -1848,6 +1928,9 @@
             },
             "longDescription": {
               "$ref": "#/properties/offers/items/properties/display/properties/longDescription"
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -1932,6 +2015,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -2029,6 +2115,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -2481,6 +2570,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -3049,7 +3141,7 @@
                       "$type": {
                         "const": "playMusic"
                       },
-                      "cue": {
+                      "music": {
                         "type": "string"
                       }
                     },
@@ -3058,21 +3150,32 @@
                   {
                     "properties": {
                       "$type": {
-                        "const": "playStinger"
+                        "const": "playMusicShot"
                       },
-                      "file": {
+                      "shot": {
                         "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "askMusic"
                       },
-                      "quantize": {
-                        "enum": [
-                          "None",
-                          "Beat",
-                          "Bar",
-                          "Phrase"
-                        ]
+                      "tag": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "releaseMusic"
                       },
-                      "gain": {
-                        "type": "number"
+                      "tag": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -3399,6 +3502,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -3492,6 +3598,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -3588,6 +3697,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -3640,6 +3752,21 @@
                 "properties": {
                   "$type": {
                     "const": "usable"
+                  },
+                  "label": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
                   },
                   "useConditions": {
                     "type": "object",
@@ -4130,7 +4257,7 @@
                                 "$type": {
                                   "const": "playMusic"
                                 },
-                                "cue": {
+                                "music": {
                                   "type": "string"
                                 }
                               },
@@ -4139,21 +4266,32 @@
                             {
                               "properties": {
                                 "$type": {
-                                  "const": "playStinger"
+                                  "const": "playMusicShot"
                                 },
-                                "file": {
+                                "shot": {
                                   "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "askMusic"
                                 },
-                                "quantize": {
-                                  "enum": [
-                                    "None",
-                                    "Beat",
-                                    "Bar",
-                                    "Phrase"
-                                  ]
+                                "tag": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "releaseMusic"
                                 },
-                                "gain": {
-                                  "type": "number"
+                                "tag": {
+                                  "type": "string"
                                 }
                               },
                               "additionalProperties": false
@@ -4546,6 +4684,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -4990,6 +5131,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -5606,7 +5750,7 @@
                       "$type": {
                         "const": "playMusic"
                       },
-                      "cue": {
+                      "music": {
                         "type": "string"
                       }
                     },
@@ -5615,21 +5759,32 @@
                   {
                     "properties": {
                       "$type": {
-                        "const": "playStinger"
+                        "const": "playMusicShot"
                       },
-                      "file": {
+                      "shot": {
                         "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "askMusic"
                       },
-                      "quantize": {
-                        "enum": [
-                          "None",
-                          "Beat",
-                          "Bar",
-                          "Phrase"
-                        ]
+                      "tag": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "releaseMusic"
                       },
-                      "gain": {
-                        "type": "number"
+                      "tag": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -5953,6 +6108,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -6133,7 +6291,7 @@
                       "$type": {
                         "const": "playMusic"
                       },
-                      "cue": {
+                      "music": {
                         "type": "string"
                       }
                     },
@@ -6142,21 +6300,32 @@
                   {
                     "properties": {
                       "$type": {
-                        "const": "playStinger"
+                        "const": "playMusicShot"
                       },
-                      "file": {
+                      "shot": {
                         "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "askMusic"
                       },
-                      "quantize": {
-                        "enum": [
-                          "None",
-                          "Beat",
-                          "Bar",
-                          "Phrase"
-                        ]
+                      "tag": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "releaseMusic"
                       },
-                      "gain": {
-                        "type": "number"
+                      "tag": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -6456,6 +6625,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -7037,7 +7209,7 @@
                       "$type": {
                         "const": "playMusic"
                       },
-                      "cue": {
+                      "music": {
                         "type": "string"
                       }
                     },
@@ -7046,21 +7218,32 @@
                   {
                     "properties": {
                       "$type": {
-                        "const": "playStinger"
+                        "const": "playMusicShot"
                       },
-                      "file": {
+                      "shot": {
                         "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "askMusic"
                       },
-                      "quantize": {
-                        "enum": [
-                          "None",
-                          "Beat",
-                          "Bar",
-                          "Phrase"
-                        ]
+                      "tag": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "$type": {
+                        "const": "releaseMusic"
                       },
-                      "gain": {
-                        "type": "number"
+                      "tag": {
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false
@@ -7360,6 +7543,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -7840,6 +8026,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false
@@ -8421,7 +8610,7 @@
                                 "$type": {
                                   "const": "playMusic"
                                 },
-                                "cue": {
+                                "music": {
                                   "type": "string"
                                 }
                               },
@@ -8430,21 +8619,32 @@
                             {
                               "properties": {
                                 "$type": {
-                                  "const": "playStinger"
+                                  "const": "playMusicShot"
                                 },
-                                "file": {
+                                "shot": {
                                   "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "askMusic"
                                 },
-                                "quantize": {
-                                  "enum": [
-                                    "None",
-                                    "Beat",
-                                    "Bar",
-                                    "Phrase"
-                                  ]
+                                "tag": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "properties": {
+                                "$type": {
+                                  "const": "releaseMusic"
                                 },
-                                "gain": {
-                                  "type": "number"
+                                "tag": {
+                                  "type": "string"
                                 }
                               },
                               "additionalProperties": false
@@ -8750,6 +8950,9 @@
                 }
               },
               "additionalProperties": false
+            },
+            "icon": {
+              "type": "string"
             }
           },
           "additionalProperties": false

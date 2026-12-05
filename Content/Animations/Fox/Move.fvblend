@@ -1,0 +1,11 @@
+{
+  "$schema": "../../.schemas/blend.schema.json",
+  "axes": [
+    { "name": "Speed", "measure": "Speed" }
+  ],
+  "examples": [
+    { "clip": "Fox.glb#Survey", "position": [ 0 ] },
+    { "clip": "Animations/Fox/Walk.fvclip" },
+    { "clip": "Animations/Fox/Run.fvclip" }
+  ]
+}

@@ -23,8 +23,8 @@ using Silk.NET.Maths;
 namespace Bleeders.Gameplay.Tests.Protagonist.Control;
 
 /// <summary>
-/// Builds a playing game with Bleeders' gameplay, input actions whose map binds W, A, S and D to <see cref="WalkControlSystem.Move"/>,
-/// and keys held down on request.
+/// Builds a playing game with Bleeders' gameplay, input actions whose map binds W, A, S and D to <see cref="WalkControlSystem.Move"/>
+/// and Shift to <see cref="WalkControlSystem.Run"/>, and keys held down on request.
 /// </summary>
 internal sealed class WalkControlSystemTestsBuilder : IDisposable
 {
@@ -35,7 +35,7 @@ internal sealed class WalkControlSystemTestsBuilder : IDisposable
         """;
 
     public const string Fox = """
-        { "name": "Fox", "components": { "transform": {}, "protagonist": {}, "characterMover": { "speed": 2 }, "interactor": {} } }
+        { "name": "Fox", "components": { "transform": {}, "protagonist": {}, "characterMover": { "speed": 2, "runSpeed": 5 }, "interactor": {} } }
         """;
 
     private readonly string _folder;
@@ -109,8 +109,11 @@ internal sealed class WalkControlSystemTestsBuilder : IDisposable
         move.Bindings.Add(new InputBinding { Key = Key.S, Value = new Vector2(0, -1) });
         move.Bindings.Add(new InputBinding { Key = Key.A, Value = new Vector2(-1, 0) });
         move.Bindings.Add(new InputBinding { Key = Key.D, Value = new Vector2(1, 0) });
+        InputActionDefinition run = new() { Id = WalkControlSystem.Run };
+        run.Bindings.Add(new InputBinding { Key = Key.ShiftLeft });
         InputMap map = new();
         map.Actions.Add(move);
+        map.Actions.Add(run);
         return map;
     }
 }

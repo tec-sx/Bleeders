@@ -43,6 +43,7 @@
     "Input.QuickLoad",
     "Input.QuickSave",
     "Input.Reset",
+    "Input.Run",
     "Input.Scan",
     "Input.ScanMode",
     "Input.Second",

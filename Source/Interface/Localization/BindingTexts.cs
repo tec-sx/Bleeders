@@ -18,6 +18,8 @@ public static class BindingTexts
 
     public static LocalizedText Move { get; } = new("Binding.Move", "Move", "A key binding: walking with keys, one for each way.");
 
+    public static LocalizedText Run { get; } = new("Binding.Run", "Run", "A key binding: running instead of walking, held with the keys or while clicking.");
+
     public static LocalizedText ScanMode { get; } = new("Binding.ScanMode", "Scan mode", "A key binding: turning scan mode on and off.");
 
     public static LocalizedText Scan { get; } = new("Binding.Scan", "Scan", "A key binding: scanning what scan mode focuses, held.");
@@ -73,7 +75,7 @@ public static class BindingTexts
     /// <summary>Every text above, as the module declares them.</summary>
     public static IReadOnlyList<LocalizedText> All { get; } =
     [
-        World, Menus, Game, Use, Move, ScanMode, Scan, Drive, HandBrake, Hub, NextPage, PreviousPage, Back, Skip, QuickSave, QuickLoad,
+        World, Menus, Game, Use, Move, Run, ScanMode, Scan, Drive, HandBrake, Hub, NextPage, PreviousPage, Back, Skip, QuickSave, QuickLoad,
         Navigate, Accept, Sections, Reset, Delete, Up, Down, Left, Right, PressAKey, PressAKeyFor, TakenBy, Bind, AnyKey, Keep,
     ];
 }

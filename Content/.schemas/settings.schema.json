@@ -14,6 +14,11 @@
       "type": "boolean",
       "default": true
     },
+    "r.GpuLightClusters": {
+      "description": "Sorts the lights into the light clusters on the GPU each frame, else on the CPU.",
+      "type": "boolean",
+      "default": true
+    },
     "r.Probes": {
       "description": "Lights the scene with its irradiance probes.",
       "type": "boolean",
@@ -59,10 +64,30 @@
       "type": "boolean",
       "default": true
     },
+    "r.SkinWeights": {
+      "description": "The most joints that move a skinned vertex: 1, 2, 4 or 8, the strongest kept; fewer cost less.",
+      "type": "number",
+      "default": 8
+    },
     "r.VSync": {
       "description": "Waits for the display\u0027s refresh before showing each frame of the game window, capping the frame rate at it.",
       "type": "boolean",
       "default": false
+    },
+    "window.Mode": {
+      "description": "How the game window shows: Windowed, Borderless (over the whole display) or Fullscreen (the display at window.Size).",
+      "type": "string",
+      "enum": [
+        "Windowed",
+        "Borderless",
+        "Fullscreen"
+      ],
+      "default": "Windowed"
+    },
+    "window.Size": {
+      "description": "The game window\u0027s size in a frame or fullscreen, such as 1920x1080; a borderless window takes its display\u0027s.",
+      "type": "string",
+      "default": "1280x720"
     },
     "audio.Master": {
       "description": "The volume of everything, from 0 to 1.",
@@ -91,6 +116,21 @@
     },
     "audio.Interface": {
       "description": "The volume of the interface\u0027s sounds, from 0 to 1.",
+      "type": "number",
+      "default": 1
+    },
+    "audio.LimiterInput": {
+      "description": "The decibels the whole mix is raised or lowered by before the limiter, from -24 to 24.",
+      "type": "number",
+      "default": 0
+    },
+    "audio.LimiterCeiling": {
+      "description": "The loudest the mix may get, in decibels from -24 to 0.",
+      "type": "number",
+      "default": -0.1
+    },
+    "ui.Size": {
+      "description": "The interface\u0027s size, from 0.75 to 1.25 of the size that fits it to the window.",
       "type": "number",
       "default": 1
     }

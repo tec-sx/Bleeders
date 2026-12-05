@@ -61,6 +61,24 @@ public sealed class WalkControlSystemTests : IDisposable
         position.X.Should().BeApproximately(-position.Z, 0.05f);
     }
 
+    [Fact]
+    public void ShiftRunsTheFoxAtItsRunSpeedAndLettingGoWalksItAgain()
+    {
+        _builder.Build();
+        IReadOnlyList<Entity> entities = _builder.Spawn(WalkControlSystemTestsBuilder.Camera + "," + WalkControlSystemTestsBuilder.Fox);
+        _builder.Hold(Key.D);
+        _builder.Hold(Key.ShiftLeft);
+
+        _builder.Run(1);
+        float ran = _builder.Game.World.Get<Transform>(entities[1]).Position.X;
+        _builder.Release(Key.ShiftLeft);
+        _builder.Run(1);
+        float walked = _builder.Game.World.Get<Transform>(entities[1]).Position.X - ran;
+
+        ran.Should().BeApproximately(5, 0.25f, "the keys take a step or two to be read, at 5 m/s");
+        walked.Should().BeApproximately(2, 0.15f);
+    }
+
     [Theory]
     [InlineData(-90)]
     [InlineData(-30)]
